@@ -65,8 +65,7 @@ function getHandler(channel: string): (...args: unknown[]) => unknown {
 const PROFILE_CACHES = [
   { dir: 'Cache', label: 'Cache' },
   { dir: 'Code Cache', label: 'Code Cache' },
-  { dir: 'GPUCache', label: 'GPU Cache' },
-  { dir: 'Service Worker', label: 'Service Worker Cache' }
+  { dir: 'GPUCache', label: 'GPU Cache' }
 ]
 const SHARED_CACHES = [{ dir: 'GrShaderCache', label: 'Skia Shader Cache' }]
 

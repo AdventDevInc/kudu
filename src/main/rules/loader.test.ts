@@ -76,7 +76,6 @@ describe('buildCleanerPaths', () => {
           { dir: 'Cache', label: 'Cache' },
           { dir: 'Code Cache', label: 'Code Cache' },
           { dir: 'GpuCache', label: 'GPU Cache' },
-          { dir: 'Service Worker/CacheStorage', label: 'Service Worker Cache' },
         ],
         shared: [{ dir: 'GrShaderCache', label: 'Skia Shader Cache' }],
       },

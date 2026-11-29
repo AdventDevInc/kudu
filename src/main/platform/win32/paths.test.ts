@@ -146,7 +146,7 @@ describe('win32 paths', () => {
         expect(profile).toContain('Cache\\Cache_Data')
         expect(profile).toContain('Code Cache')
         expect(profile).toContain('GPUCache')
-        expect(profile).toContain('Service Worker\\CacheStorage')
+        expect(profile).not.toContain('Service Worker\\CacheStorage')
         expect(profile).toContain('Shared Dictionary\\cache')
         // Shader and CRX caches sit beside the profiles, not inside them (issue #265)
         expect(b.sharedCaches.map((c) => c.dir)).toEqual(

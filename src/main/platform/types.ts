@@ -33,6 +33,9 @@ export interface CleanTarget {
 
 export interface BrowserPathConfig {
   chrome: BrowserPaths
+  chromeBeta: BrowserPaths
+  chromeDev: BrowserPaths
+  chromeCanary: BrowserPaths
   edge: BrowserPaths
   brave: BrowserPaths
   opera: BrowserPaths

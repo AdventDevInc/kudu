@@ -6,6 +6,7 @@
 import { homedir, tmpdir } from 'os'
 import type { ManagedCleanupAction } from '../../shared/types'
 import path from 'path'
+import { linuxRuleRoots } from './xdg-paths'
 import type {
   CleanTarget,
   BrowserPathConfig,
@@ -148,9 +149,7 @@ function buildVariables(platform: 'win32' | 'darwin' | 'linux'): Record<string, 
     case 'linux':
       return {
         HOME,
-        CONFIG: sep.join(HOME, '.config'),
-        CACHE: sep.join(HOME, '.cache'),
-        LOCAL_SHARE: sep.join(HOME, '.local', 'share'),
+        ...linuxRuleRoots(HOME),
         TMPDIR: tmpdir(),
       }
   }
@@ -261,6 +260,9 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
       return {
         chrome: config.chrome,
+        chromeBeta: config.chromeBeta,
+        chromeDev: config.chromeDev,
+        chromeCanary: config.chromeCanary,
         edge: config.edge,
         brave: config.brave,
         opera: config.opera,

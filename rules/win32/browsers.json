@@ -6,7 +6,6 @@
       { "dir": "Cache/Cache_Data", "label": "Cache" },
       { "dir": "Code Cache", "label": "Code Cache" },
       { "dir": "GPUCache", "label": "GPU Cache" },
-      { "dir": "Service Worker/CacheStorage", "label": "Service Worker Cache" },
       { "dir": "Shared Dictionary/cache", "label": "Shared Dictionary Cache", "description": "Chromium shared-compression dictionary cache; downloaded content rebuilt on demand" },
       { "dir": "DawnWebGPUCache", "label": "WebGPU Shader Cache", "description": "Dawn's compiled WebGPU shaders — rebuilt on demand" },
       { "dir": "DawnGraphiteCache", "label": "Graphite Shader Cache", "description": "Dawn/Skia Graphite pipeline cache — rebuilt on demand" }
@@ -23,6 +22,9 @@
   },
   "chromium": [
     { "key": "chrome", "base": "${LOCALAPPDATA}/Google/Chrome/User Data" },
+    { "key": "chromeBeta", "base": "${LOCALAPPDATA}/Google/Chrome Beta/User Data" },
+    { "key": "chromeDev", "base": "${LOCALAPPDATA}/Google/Chrome Dev/User Data" },
+    { "key": "chromeCanary", "base": "${LOCALAPPDATA}/Google/Chrome SxS/User Data" },
     { "key": "edge", "base": "${LOCALAPPDATA}/Microsoft/Edge/User Data" },
     { "key": "brave", "base": "${LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data" },
     { "key": "opera", "base": "${APPDATA}/Opera Software/Opera Stable" },

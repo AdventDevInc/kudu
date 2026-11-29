@@ -109,9 +109,9 @@ Built-in rules should use template variables instead of machine-specific hardcod
 | Variable | Resolves to |
 |----------|-------------|
 | `${HOME}` | `/home/<username>` |
-| `${CONFIG}` | `~/.config` |
-| `${CACHE}` | `~/.cache` |
-| `${LOCAL_SHARE}` | `~/.local/share` |
+| `${CONFIG}` | `$XDG_CONFIG_HOME`, default `~/.config` |
+| `${CACHE}` | `$XDG_CACHE_HOME`, default `~/.cache` |
+| `${LOCAL_SHARE}` | `$XDG_DATA_HOME`, default `~/.local/share` |
 | `${TMPDIR}` | System temp directory |
 
 ### 4. JSON Format Rules

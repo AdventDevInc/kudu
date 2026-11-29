@@ -109,6 +109,18 @@ describe('scanDirectory recency guard', () => {
     expect(existsSync(replacement)).toBe(true)
   })
 
+  it.each(['User Temp Files', 'System Temp Files', 'SYSTEM Account Temp Files'])(
+    'keeps Godot files under the app rule when scanning %s',
+    async (subcategory) => {
+      const rule = windowsRules.cleanTargets.find((item) => item.subcategory === subcategory)!
+      file('Godot/editor/keep.txt', 120)
+      touchDir('Godot/editor', 120)
+      touchDir('Godot', 120)
+      const ordinary = file('ordinary.tmp', 120)
+      expect(paths(await scanSystemTarget({ ...rule, path: testDir }))).toEqual([ordinary])
+    }
+  )
+
   it('leaves macOS logs assigned to more specific rules out of the broad scan', async () => {
     const rule = macRules.cleanTargets.find((item) => item.subcategory === 'User Logs')!
     for (const name of ['Claude', 'Adobe', 'DiagnosticReports']) file(name + '/old.log', 120)
