@@ -82,6 +82,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
   let totalSize = 0
   let totalItems = 0
   let totalCleaned = 0
+  let deferredRegistryFixes = 0
   let totalSpaceSaved = 0
   let cleanedFrom: string | undefined
   let cleanedTo: string | undefined
@@ -211,7 +212,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       }
 
       // ── Registry fixes ──
-      if (taskType === 'registry') {
+      if (taskType === 'registry' && !startedTasks.has(taskType)) {
         try {
           markStarted(taskType)
           const entries = await window.kudu.registryScan()
@@ -221,11 +222,14 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
           if (found > 0) categoryResults.Registry = category
           if (payload.autoApply) {
             const ids = entries.filter((entry) => entry.selected === true).map((entry) => entry.id)
-            for (let offset = 0; offset < ids.length; offset += REGISTRY_FIX_BATCH_SIZE) {
+            // Each registryFix call rotates backups. Keep one backup generation per run.
+            const batch = ids.slice(0, REGISTRY_FIX_BATCH_SIZE)
+            deferredRegistryFixes = ids.length - batch.length
+            if (deferredRegistryFixes) status = 'partial'
+            if (batch.length) {
               await assertAllowed()
-              const batch = ids.slice(offset, offset + REGISTRY_FIX_BATCH_SIZE)
               const result = await window.kudu.registryFix(batch)
-              category.cleaned += result.fixed
+              category.cleaned = result.fixed
               totalCleaned += result.fixed
               if (result.failed || result.fixed < batch.length) status = 'partial'
             }
@@ -322,9 +326,12 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
     await window.kudu.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
     refreshSettings()
 
-    const desc = payload.autoApply
+    let desc = payload.autoApply
       ? `Cleaned ${formatNumber(totalCleaned)} items (${formatBytes(totalSpaceSaved)}).`
       : `Found ${formatNumber(totalItems)} items (${formatBytes(totalSize)}) that can be cleaned.`
+    if (deferredRegistryFixes) {
+      desc += ` Deferred ${formatNumber(deferredRegistryFixes)} registry fixes for a later scan.`
+    }
     if (status === 'success')
       toast.success(`"${payload.scheduleName}" complete`, { description: desc })
     else toast.warning(`"${payload.scheduleName}" completed with issues`, { description: desc })
