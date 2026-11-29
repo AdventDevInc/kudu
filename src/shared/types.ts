@@ -133,6 +133,8 @@ export interface ScanItem {
   selected: boolean
   /** Revalidate this age cutoff immediately before deleting a scanned item. */
   recencyCutoff?: number
+  /** An allowlisted regular file must never turn into a recursive directory deletion. */
+  regularFileOnly?: boolean
   /** An optional performance cache reset which can slow the next launch. */
   cacheReset?: boolean
   /** An optional native maintenance operation; its reclaimable size is unknown. */
