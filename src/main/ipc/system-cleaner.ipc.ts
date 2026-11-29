@@ -1,16 +1,8 @@
-import { isWindowsRollback } from '../../shared/rollback-policy'
-import { applyCacheResetPolicy } from '../services/cache-reset-policy'
-import { scanManagedCleanup } from '../services/managed-cleanup'
+import { scanSystemTarget } from '../services/system-clean-target'
 import { ipcMain } from 'electron'
 import { IPC } from '../../shared/channels'
 import { getPlatform } from '../platform'
-import {
-  scanDirectory,
-  scanFile,
-  scanMultipleDirectories,
-  resolveChildSubdirs,
-  cleanItems
-} from '../services/file-utils'
+import { scanFile, cleanItems } from '../services/file-utils'
 import { cacheItems, clearCachedCategory } from '../services/scan-cache'
 import { isAdmin } from '../services/elevation'
 import { getSettings } from '../services/settings-store'
@@ -28,14 +20,10 @@ export function registerSystemCleanerIpc(getWindow: WindowGetter): void {
     const elevated = isAdmin()
     const platform = getPlatform()
     const targets = platform.paths.systemCleanTargets()
-    const protectedEventLogs = platform.paths.protectedEventLogs()
     const configuredRecency = getSettings().cleaner.skipRecentMinutes
     const skipRecentMinutes = Number.isFinite(configuredRecency)
       ? Math.max(0, configuredRecency)
       : 60
-
-    // Find the event logs target path for filtering
-    const eventLogsTarget = targets.find((t) => t.subcategory === 'Event Log Archives')
 
     // Skip admin-only targets when not elevated so we can report them
     const skippedForElevation: string[] = []
@@ -49,42 +37,7 @@ export function registerSystemCleanerIpc(getWindow: WindowGetter): void {
       }
 
       try {
-        // For targets with childSubdir, scan path/*/childSubdir instead of path directly
-        // e.g. Flatpak: scan ~/.var/app/*/cache instead of ~/.var/app
-        let result: ScanResult
-        const recency = {
-          skipRecentMinutes,
-          deepRecencyCheck: target.deepRecencyCheck === true
-        }
-        if (target.cleanupAction) {
-          result = await scanManagedCleanup(
-            target.cleanupAction,
-            category,
-            target.subcategory,
-            target.path
-          )
-        } else if (target.childSubdir) {
-          const childPaths = await resolveChildSubdirs([target.path], target.childSubdir)
-          result = await scanMultipleDirectories(childPaths, category, target.subcategory, recency)
-        } else {
-          result = await scanDirectory(target.path, category, target.subcategory, recency)
-        }
-
-        // Exclude protected event logs so boot trace data survives cleaning
-        if (eventLogsTarget && target.path === eventLogsTarget.path) {
-          result.items = result.items.filter((item) => {
-            const fileName = item.path.split(/[\\/]/).pop()?.toLowerCase() || ''
-            return !protectedEventLogs.some((p) => fileName === p)
-          })
-          result.totalSize = result.items.reduce((s, item) => s + item.size, 0)
-          result.itemCount = result.items.length
-        }
-
-        applyCacheResetPolicy(result, target.cacheReset)
-        if (isWindowsRollback(target)) {
-          result.descriptionKey = 'windowsRollbackWarning'
-          for (const item of result.items) item.selected = false
-        }
+        const result = await scanSystemTarget(target, skipRecentMinutes)
         if (result.items.length > 0) {
           cacheItems(result.items)
           results.push(result)
