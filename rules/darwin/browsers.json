@@ -7,7 +7,6 @@
       { "dir": "Code Cache", "label": "Code Cache" },
       { "dir": "GPUCache", "label": "GPU Cache" },
       { "dir": "Shared Dictionary/cache", "label": "Shared Dictionary Cache", "description": "Chromium shared-compression dictionary cache; downloaded content rebuilt on demand" },
-      { "dir": "Service Worker/CacheStorage", "label": "Service Worker Cache" },
       { "dir": "DawnWebGPUCache", "label": "WebGPU Shader Cache", "description": "Dawn's compiled WebGPU shaders — rebuilt on demand" },
       { "dir": "DawnGraphiteCache", "label": "Graphite Shader Cache", "description": "Dawn/Skia Graphite pipeline cache — rebuilt on demand" }
     ],
@@ -23,6 +22,9 @@
   },
   "chromium": [
     { "key": "chrome", "base": "${APP_SUPPORT}/Google/Chrome", "cache": "${CACHES}/Google/Chrome" },
+    { "key": "chromeBeta", "base": "${APP_SUPPORT}/Google/Chrome Beta", "cache": "${CACHES}/Google/Chrome Beta" },
+    { "key": "chromeDev", "base": "${APP_SUPPORT}/Google/Chrome Dev", "cache": "${CACHES}/Google/Chrome Dev" },
+    { "key": "chromeCanary", "base": "${APP_SUPPORT}/Google/Chrome Canary", "cache": "${CACHES}/Google/Chrome Canary" },
     { "key": "edge", "base": "${APP_SUPPORT}/Microsoft Edge", "cache": "${CACHES}/Microsoft Edge" },
     { "key": "brave", "base": "${APP_SUPPORT}/BraveSoftware/Brave-Browser", "cache": "${CACHES}/BraveSoftware/Brave-Browser" },
     { "key": "opera", "base": "${APP_SUPPORT}/com.operasoftware.Opera", "cache": "${CACHES}/com.operasoftware.Opera" },

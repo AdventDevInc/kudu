@@ -226,17 +226,23 @@
 | Brave | ✅ | ✅ | ✅ |
 | catsxp | ✅ | ✅ | ✅ |
 | Google Chrome | ✅ | ✅ | ✅ |
+| Google Chrome Beta | ✅ | ✅ | ✅ |
+| Google Chrome Canary | ✅ | ✅ | ✅ |
+| Google Chrome Dev | ✅ | ✅ | ✅ |
 | Chromium | ✅ | ✅ | ✅ |
 | cromite | ✅ | ✅ | ✅ |
 | Microsoft Edge | ✅ | ✅ | ✅ |
 | Firefox | ✅ | ✅ | ✅ |
+| Floorp | ✅ | ✅ | ✅ |
 | helium | ✅ | ✅ | ✅ |
+| LibreWolf | ✅ | ✅ | ✅ |
 | Opera | ✅ | ✅ | ✅ |
 | Opera GX | ✅ | ✅ | ✅ |
 | Safari | ❌ | ✅ | ❌ |
 | supermium | ✅ | ✅ | ✅ |
 | thorium | ✅ | ✅ | ✅ |
 | Vivaldi | ✅ | ✅ | ✅ |
+| Waterfox | ✅ | ✅ | ✅ |
 
 ## Database Optimization Targets
 
