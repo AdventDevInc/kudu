@@ -1,5 +1,10 @@
 import type { ScanResult } from '@shared/types'
 
+/** Broad actions may include a cache reset only after its group or item was chosen. */
+export function bulkCleanerItems(result: ScanResult, selected?: Set<string>) {
+  return result.items.filter((item) => !item.cacheReset || selected?.has(item.id))
+}
+
 /** Filter the complete scan inventory before applying display pagination. */
 export function filterCleanerResults(
   results: ScanResult[],

@@ -78,10 +78,6 @@ describe('parity: win32 JSON rules vs hardcoded paths', () => {
     expect(fromJson.steamLibraries()).toEqual(hardcoded.steamLibraries())
   })
 
-  it('steamRedistPatterns match', () => {
-    expect(fromJson.steamRedistPatterns()).toEqual(hardcoded.steamRedistPatterns())
-  })
-
   it('trashPath match', () => {
     expect(fromJson.trashPath()).toEqual(hardcoded.trashPath())
   })

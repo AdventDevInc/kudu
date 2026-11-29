@@ -2,10 +2,6 @@
   "$schema": "../schema/rules.schema.json",
   "type": "steam",
   "libraries": [
-    "${APP_SUPPORT}/Steam/steamapps"
-  ],
-  "redistPatterns": [
-    "_CommonRedist", "DirectX", "dotNetFx", "vcredist",
-    "DXSETUP", "UE4PrereqSetup", "Redist"
+    "${APP_SUPPORT}/Steam"
   ]
 }

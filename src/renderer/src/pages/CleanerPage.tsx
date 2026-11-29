@@ -35,7 +35,7 @@ import { EmptyState } from '@/components/shared/EmptyState'
 import { CleanSummary } from '@/components/cleaner/CleanSummary'
 import { cn, formatBytes, formatNumber } from '@/lib/utils'
 import { cleanInBatches } from '@/lib/cleaner-batches'
-import { filterCleanerResults, splitSearchHighlight } from '@/lib/cleaner-results'
+import { bulkCleanerItems, filterCleanerResults, splitSearchHighlight } from '@/lib/cleaner-results'
 import { useScanStore } from '@/stores/scan-store'
 import { useStatsStore } from '@/stores/stats-store'
 import { useHistoryStore } from '@/stores/history-store'
@@ -688,7 +688,7 @@ export function CleanerPage() {
   // Privacy traces remain a deliberate group-by-group opt-in.
   const bulkSelectableIds = visibleResults
     .filter((result) => result.category !== CleanerType.PrivacyTraces && !isWindowsRollback(result))
-    .flatMap((result) => result.items.map((item) => item.id))
+    .flatMap((result) => bulkCleanerItems(result).map((item) => item.id))
   const highlight = (text: string) =>
     splitSearchHighlight(text, searchQuery).map((part, index) =>
       part.match ? (
@@ -832,7 +832,7 @@ export function CleanerPage() {
                   // Privacy traces are opt-in per item: no clean-everything shortcut.
                   if (isProtected || cat.type === CleanerType.PrivacyTraces) return
                   const ids = categoryResults(cat.type).flatMap((r) =>
-                    r.items.map((item) => item.id)
+                    bulkCleanerItems(r, store.selectedItems).map((item) => item.id)
                   )
                   openContextMenu(e, t(cat.labelKey), ids)
                 }}

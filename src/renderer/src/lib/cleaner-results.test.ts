@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ScanResult } from '@shared/types'
-import { filterCleanerResults, splitSearchHighlight } from './cleaner-results'
+import { bulkCleanerItems, filterCleanerResults, splitSearchHighlight } from './cleaner-results'
 
 function result(
   category: string,
@@ -27,6 +27,13 @@ function result(
 }
 
 const labels = (entry: ScanResult) => (entry.category === 'system' ? 'System' : 'Applications')
+
+it('keeps unchosen shader resets out of select-in-view and category clean', () => {
+  const gaming = result('gaming', 'Gaming', ['launcher', 'shader', 'second shader'])
+  gaming.items[1].cacheReset = gaming.items[2].cacheReset = true
+  expect(bulkCleanerItems(gaming)).toEqual([gaming.items[0]])
+  expect(bulkCleanerItems(gaming, new Set([gaming.items[1].id]))).toEqual(gaming.items.slice(0, 2))
+})
 
 describe('Cleaner result search', () => {
   it('finds a full-path match beyond the first 50 rows and reports only matching size/count', () => {

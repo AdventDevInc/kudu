@@ -105,8 +105,7 @@ describe('buildCleanerPaths', () => {
     },
     steam: {
       type: 'steam',
-      libraries: ['${HOME}/.steam/steamapps'],
-      redistPatterns: ['_CommonRedist', 'vcredist'],
+      libraries: ['${HOME}/.steam/steam'],
     },
     databases: {
       type: 'databases',
@@ -198,9 +197,8 @@ describe('buildCleanerPaths', () => {
     expect(paths.gpuCachePaths()).toHaveLength(1)
   })
 
-  it('resolves steamLibraries and redistPatterns', () => {
+  it('resolves steamLibraries', () => {
     expect(paths.steamLibraries()).toHaveLength(1)
-    expect(paths.steamRedistPatterns()).toContain('_CommonRedist')
   })
 
   it('resolves trashPath', () => {

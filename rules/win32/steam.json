@@ -7,12 +7,5 @@
     "D:/SteamLibrary",
     "E:/SteamLibrary",
     "F:/SteamLibrary"
-  ],
-  "redistPatterns": [
-    "_CommonRedist", "CommonRedist", "__installer", "__Installer",
-    "_Redist", "Redist", "redist", "DirectX", "directx",
-    "vcredist", "VCRedist", "DotNetFX", "dotnetfx",
-    "UE4PrereqSetup", "xnafx", "DXSETUP", "Mono",
-    "WindowsNoEditor/Engine/Extras/Redist"
   ]
 }

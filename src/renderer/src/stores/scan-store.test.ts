@@ -82,6 +82,19 @@ describe('scan-store', () => {
     expect(useScanStore.getState().selectedItems.has('second')).toBe(false)
   })
 
+  it('requires fresh explicit selection of Steam shader resets after every scan', () => {
+    const reset = makeResult('gaming', 'Game — Shader Cache', [{ id: 'reset', size: 100 }])
+    Object.assign(reset.items[0], { selected: false, cacheReset: true })
+    const store = useScanStore.getState()
+    store.setResults([reset])
+    store.selectAll('gaming')
+    expect(useScanStore.getState().getSelectedIds()).toEqual([])
+    store.toggleSubcategory(reset)
+    expect(useScanStore.getState().getSelectedIds()).toEqual(['reset'])
+    store.setResults([reset])
+    expect(useScanStore.getState().getSelectedIds()).toEqual([])
+  })
+
   it('setResults populates results and auto-selects items', () => {
     const results = [
       makeResult('system', 'temp', [

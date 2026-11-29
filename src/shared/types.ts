@@ -133,6 +133,8 @@ export interface ScanItem {
   selected: boolean
   /** Revalidate this age cutoff immediately before deleting a scanned item. */
   recencyCutoff?: number
+  /** The scan used a canonical path. Skip deletion if an ancestor now redirects it. */
+  requireCanonicalPath?: boolean
   /** An optional performance cache reset which can slow the next launch. */
   cacheReset?: boolean
   /** An optional native maintenance operation; its reclaimable size is unknown. */

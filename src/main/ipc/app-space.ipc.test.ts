@@ -6,7 +6,6 @@ const mocks = vi.hoisted(() => ({
   scan: vi.fn(),
   scanDirectory: vi.fn(),
   shaders: vi.fn(),
-  redistributables: vi.fn(),
   launchers: [] as AppCacheDef[],
   gpu: [] as AppCacheDef[],
   safari: null as { cache: string } | null,
@@ -27,6 +26,7 @@ vi.mock('../platform', () => ({
         { id: 'slack', name: 'Slack', paths: ['trusted-cache'] },
         { id: 'native', name: 'Native Tool', paths: ['native'], cleanupAction: 'uv-prune' }
       ],
+      steamLibraries: () => [],
       gamingPaths: () => mocks.launchers,
       gpuCachePaths: () => mocks.gpu,
       browserPaths: () => ({
@@ -39,9 +39,8 @@ vi.mock('../platform', () => ({
     }
   })
 }))
-vi.mock('./gaming-cleaner.ipc', () => ({
-  scanSteamShaderCaches: mocks.shaders,
-  scanSteamRedistributables: mocks.redistributables
+vi.mock('../services/steam-shader-cache', () => ({
+  scanSteamShaderCaches: mocks.shaders
 }))
 vi.mock('../services/program-uninstaller', () => ({ getInstalledProgramsFull: mocks.inventory }))
 vi.mock('../services/file-utils', () => ({
@@ -83,7 +82,6 @@ beforeEach(() => {
   mocks.launchers = []
   mocks.gpu = []
   mocks.shaders.mockResolvedValue([])
-  mocks.redistributables.mockResolvedValue([])
   registerAppSpaceIpc()
   mocks.inventory.mockResolvedValue([])
   mocks.scan.mockResolvedValue(result('fresh'))
@@ -130,22 +128,6 @@ describe('App Space IPC safety', () => {
       { ...firstGame, items: [{ ...firstGame.items[0], id: 'shader-fresh' }] },
       { ...secondGame, items: [{ ...secondGame.items[0], id: 'second-fresh' }] }
     ])
-    const redist: ScanResult = {
-      ...result('redist-old'),
-      category: 'gaming',
-      subcategory: 'First Game - Redistributables',
-      group: 'Redistributables',
-      items: [
-        {
-          ...result('redist-old').items[0],
-          path: 'steam/common/First Game/_CommonRedist',
-          category: 'gaming'
-        }
-      ]
-    }
-    mocks.redistributables
-      .mockResolvedValueOnce([redist])
-      .mockResolvedValueOnce([{ ...redist, items: [{ ...redist.items[0], id: 'redist-fresh' }] }])
     mocks.inventory.mockResolvedValue([
       { id: 'steam', displayName: 'Steam', publisher: 'Valve', estimatedSize: 1024 }
     ])
@@ -154,10 +136,6 @@ describe('App Space IPC safety', () => {
     expect(
       report.entries.find((entry) => entry.name === 'Steam per-game shader caches')?.cacheBytes
     ).toBe(256)
-    expect(
-      report.entries.find((entry) => entry.name === 'Steam game redistributable installers')
-        ?.cacheBytes
-    ).toBe(150)
     expect(report.entries.find((entry) => entry.name === 'NVIDIA Shader Cache')?.cacheBytes).toBe(
       128
     )
@@ -168,13 +146,12 @@ describe('App Space IPC safety', () => {
     expect(mocks.cache).not.toHaveBeenCalled()
     const review = (await invoke(
       IPC.APP_SPACE_REVIEW,
-      ['gaming:steam:per-game-shaders', 'gaming:steam:game-redistributables'],
+      ['gaming:steam:per-game-shaders'],
       null
     )) as AppSpaceReview
     expect(review.results.flatMap((entry) => entry.items.map((item) => item.id))).toEqual([
       'shader-fresh',
-      'second-fresh',
-      'redist-fresh'
+      'second-fresh'
     ])
     expect(
       review.results
@@ -185,9 +162,10 @@ describe('App Space IPC safety', () => {
             entry.items.every((item) => item.cacheReset === true && item.selected === false)
         )
     ).toBe(true)
-    expect(review.results[2].subcategory).toBe('First Game - Redistributables')
     expect(mocks.shaders).toHaveBeenCalledTimes(2)
-    expect(mocks.redistributables).toHaveBeenCalledTimes(2)
+    await expect(
+      invoke(IPC.APP_SPACE_REVIEW, ['gaming:steam:game-redistributables'], null)
+    ).rejects.toThrow('Unknown cleanup rule')
   })
   it('matches launcher scan options and deduplicates overlapping gaming sources in overview and fresh review', async () => {
     mocks.launchers = [{ id: 'steam', name: 'Steam Launcher', paths: ['steam/shadercache'] }]
