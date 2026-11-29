@@ -68,7 +68,6 @@ export interface AppRulesJson {
 export interface SteamRulesJson {
   type: 'steam'
   libraries: string[]
-  redistPatterns: string[]
 }
 
 export interface DatabaseRulesJson {
@@ -111,7 +110,6 @@ export interface CleanerPaths {
   gamingPaths(): AppCacheDef[]
   gpuCachePaths(): AppCacheDef[]
   steamLibraries(): string[]
-  steamRedistPatterns(): string[]
   trashPath(): string | null
   databaseOptimizeTargets(): DatabaseTarget[]
 }
@@ -344,14 +342,6 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
     steamLibraries(): string[] {
       return resolvePathArray(json.steam.libraries, vars, platform)
-    },
-
-    steamRedistPatterns(): string[] {
-      // Redist patterns may contain backslash-separated paths on win32
-      return json.steam.redistPatterns.map((p) => {
-        if (platform === 'win32') return p.replace(/\//g, '\\')
-        return p
-      })
     },
 
     trashPath(): string | null {

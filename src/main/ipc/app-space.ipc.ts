@@ -1,4 +1,4 @@
-import { scanSteamShaderCaches, scanSteamRedistributables } from './gaming-cleaner.ipc'
+import { scanSteamShaderCaches } from '../services/steam-shader-cache'
 import { AppSpaceHandoffs } from '../services/app-space-handoffs'
 import { ipcMain } from 'electron'
 import { readdir } from 'fs/promises'
@@ -58,20 +58,12 @@ async function getRules(): Promise<SpaceRule[]> {
   }
   // Aggregate source rows say exactly what is reviewed; never attribute all
   // game files to the Steam installation or an individual game's app inventory.
-  rules.push(
-    {
-      id: 'gaming:steam:per-game-shaders',
-      name: 'Steam per-game shader caches',
-      category: CleanerType.Gaming,
-      scan: () => scanSteamShaderCaches(CleanerType.Gaming)
-    },
-    {
-      id: 'gaming:steam:game-redistributables',
-      name: 'Steam game redistributable installers',
-      category: CleanerType.Gaming,
-      scan: () => scanSteamRedistributables(CleanerType.Gaming)
-    }
-  )
+  rules.push({
+    id: 'gaming:steam:per-game-shaders',
+    name: 'Steam per-game shader caches',
+    category: CleanerType.Gaming,
+    scan: () => scanSteamShaderCaches(paths.steamLibraries())
+  })
   const browsers = paths.browserPaths()
   for (const browser of chromiumBrowsers(browsers)) {
     rules.push({

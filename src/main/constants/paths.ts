@@ -297,34 +297,3 @@ export const UNINSTALL_LEFTOVER_DIRS = [
   { id: 'programfiles-x86', name: 'Program Files (x86)', path: PROGRAMFILES_X86 },
   { id: 'programdata', name: 'ProgramData', path: PROGRAMDATA }
 ]
-
-// Known redistributable folder names found inside game directories
-export const STEAM_REDIST_PATTERNS = [
-  '_CommonRedist',
-  'CommonRedist',
-  '__installer',
-  '__Installer',
-  '_Redist',
-  'Redist',
-  'redist',
-  'DirectX',
-  'directx',
-  'vcredist',
-  'VCRedist',
-  'DotNetFX',
-  'dotnetfx',
-  'UE4PrereqSetup',
-  'xnafx',
-  'DXSETUP',
-  'Mono',
-  'WindowsNoEditor\\Engine\\Extras\\Redist'
-]
-
-// Default Steam library locations to scan for redistributables
-export const DEFAULT_STEAM_LIBRARIES = [
-  join(PROGRAMFILES_X86, 'Steam'),
-  join(PROGRAMFILES, 'Steam'),
-  'D:\\SteamLibrary',
-  'E:\\SteamLibrary',
-  'F:\\SteamLibrary'
-]

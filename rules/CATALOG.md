@@ -8,10 +8,10 @@
 
 | Metric | Count |
 |--------|-------|
-| Unique app rules | 186 |
-| 🪟 Windows rules | 174 |
-| 🍎 macOS rules | 104 |
-| 🐧 Linux rules | 100 |
+| Unique app rules | 185 |
+| 🪟 Windows rules | 173 |
+| 🍎 macOS rules | 103 |
+| 🐧 Linux rules | 99 |
 
 ## AI Tools
 
@@ -201,7 +201,6 @@
 | Roblox | ✅ | ✅ | ❌ |
 | Rockstar Games Launcher | ✅ | ❌ | ❌ |
 | Steam Launcher | ✅ | ✅ | ✅ |
-| Steam Shader Pre-Cache | ✅ | ✅ | ✅ |
 | Ubisoft Connect | ✅ | ❌ | ❌ |
 | Valorant | ✅ | ❌ | ❌ |
 | Xbox App | ✅ | ❌ | ❌ |

@@ -39,7 +39,7 @@
   "personalNote": "I tuoi documenti, progetti, salvataggi e dati personali delle app non vengono misurati qui. Le righe delle origini del Pulitore possono rappresentare strumenti condivisi, programmi di installazione di giochi o app non più installate.",
   "review": "Esamina i file",
   "preparing": "Preparazione della revisione...",
-  "reviewNote": "Controlla di nuovo queste regole e apre una nuova revisione del Pulitore. Scegli tu cosa rimuovere. La cache potrebbe essere ricreata, alcune regole potrebbero reimpostare lo stato dell'app e i programmi di installazione dei componenti ridistribuibili dei giochi potrebbero essere necessari di nuovo per le riparazioni.",
+  "reviewNote": "Controlla di nuovo queste regole e apre una nuova revisione di Cleaner. Scegli tu cosa rimuovere. Le cache potrebbero essere ricreate e alcune regole potrebbero reimpostare lo stato dell'app.",
   "manageApp": "Gestisci app installata",
   "scanError": "Impossibile analizzare lo spazio delle app. Riprova.",
   "reviewError": "Impossibile preparare una nuova revisione della pulizia. Prova ad aggiornare l'analisi.",

@@ -355,7 +355,7 @@
 
     "SteamRules": {
       "type": "object",
-      "required": ["type", "libraries", "redistPatterns"],
+      "required": ["type", "libraries"],
       "additionalProperties": false,
       "properties": {
         "$schema": { "type": "string" },
@@ -363,11 +363,6 @@
         "libraries": {
           "type": "array",
           "items": { "$ref": "#/definitions/TemplatePath" }
-        },
-        "redistPatterns": {
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 },
-          "description": "Known redistributable folder name patterns"
         }
       }
     },

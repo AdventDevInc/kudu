@@ -28,6 +28,12 @@ function result(
 
 const labels = (entry: ScanResult) => (entry.category === 'system' ? 'System' : 'Applications')
 
+it('keeps unchosen shader resets out of select-in-view and category clean', () => {
+  const gaming = result('gaming', 'Gaming', ['launcher', 'shader', 'second shader'])
+  gaming.items[1].cacheReset = gaming.items[2].cacheReset = true
+  expect(bulkCleanIds(gaming)).toEqual([gaming.items[0].id])
+})
+
 describe('Cleaner result search', () => {
   it('finds a full-path match beyond the first 50 rows and reports only matching size/count', () => {
     const inventory = result(

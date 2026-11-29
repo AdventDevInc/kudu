@@ -1,5 +1,6 @@
 import { scanSystemTarget } from './services/system-clean-target'
 import { isWindowsRollback } from '../shared/rollback-policy'
+import { scanGaming } from './services/gaming-scan'
 import { flushCliOutput } from './services/cli-output'
 import { app } from 'electron'
 import { existsSync } from 'fs'
@@ -331,40 +332,6 @@ async function scanApp(): Promise<ScanResult[]> {
   for (const appDef of getPlatform().paths.appPaths()) {
     try {
       const result = await scanAppRule(appDef, category)
-      if (result.items.length > 0) {
-        cacheItems(result.items)
-        results.push(result)
-      }
-    } catch {
-      /* skip */
-    }
-  }
-  return results
-}
-
-async function scanGaming(): Promise<ScanResult[]> {
-  const results: ScanResult[] = []
-  const category = CleanerType.Gaming
-  for (const launcher of getPlatform().paths.gamingPaths()) {
-    try {
-      const result = await scanAppRule(launcher, category, {
-        directoryItems: true,
-        group: 'Launcher Caches'
-      })
-      if (result.items.length > 0) {
-        cacheItems(result.items)
-        results.push(result)
-      }
-    } catch {
-      /* skip */
-    }
-  }
-  for (const gpu of getPlatform().paths.gpuCachePaths()) {
-    try {
-      const result = await scanAppRule(gpu, category, {
-        directoryItems: true,
-        group: 'GPU Shader Caches'
-      })
       if (result.items.length > 0) {
         cacheItems(result.items)
         results.push(result)

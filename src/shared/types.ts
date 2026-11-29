@@ -135,6 +135,8 @@ export interface ScanItem {
   selected: boolean
   /** Revalidate this age cutoff immediately before deleting a scanned item. */
   recencyCutoff?: number
+  /** The scan used a canonical path. Skip deletion if an ancestor now redirects it. */
+  requireCanonicalPath?: boolean
   /** Direct-file rules may never delete a directory that replaced the matched file. */
   regularFileOnly?: boolean
   /** An optional performance cache reset which can slow the next launch. */

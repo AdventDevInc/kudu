@@ -5,7 +5,7 @@ import { chmod, rm, rmdir, stat, lstat, readdir, open, realpath } from 'fs/promi
 import { createReceipt } from './cleanup-receipts'
 import { constants, existsSync } from 'fs'
 import type { Dirent, Stats } from 'fs'
-import { dirname, join, resolve, sep } from 'path'
+import { dirname, join, relative, resolve, sep } from 'path'
 import { isDeletionRoot } from './deletion-path-policy'
 import { randomUUID, randomBytes } from 'crypto'
 import type {
@@ -651,11 +651,18 @@ async function cleanItemsNow(
     // A deep-recency scan may collapse a settled tree to one directory item.
     // Recheck it after any audit enumeration and immediately before recursive
     // deletion so files created or updated since the scan remain protected.
-    const retentionFailure = await revalidateRecencyItem(item, rootInfo)
-    if (retentionFailure) {
-      receipt.add(item, 'skipped', retentionFailure)
+    let skipReason: string | null = await revalidateRecencyItem(item, rootInfo)
+    if (!skipReason && item.requireCanonicalPath) {
+      try {
+        if (relative(item.path, await realpath(item.path)) !== '') skipReason = 'path-changed'
+      } catch {
+        skipReason = 'path-changed'
+      }
+    }
+    if (skipReason) {
+      receipt.add(item, 'skipped', skipReason)
       filesSkipped++
-      errors.push({ path: item.path, reason: retentionFailure })
+      errors.push({ path: item.path, reason: skipReason })
       consumedIds.push(item.id)
       if (onProgress) {
         onProgress(filesDeleted + filesSkipped, validIds.length, item.path, totalCleaned)
@@ -1191,7 +1198,7 @@ export async function scanDirectoriesAsItems(
   const cutoff = Date.now() - (Number.isFinite(configured) ? Math.max(0, configured) : 60) * 60_000
   const ctx: RecencyScan = {
     cutoff,
-    exclusions: getSettings().exclusions,
+    exclusions: await expandExclusions(getSettings().exclusions),
     remaining: MAX_RECENCY_ITEMS
   }
   for (const dirPath of dirPaths) {

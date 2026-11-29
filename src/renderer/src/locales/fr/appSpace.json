@@ -39,7 +39,7 @@
   "personalNote": "Vos documents, projets, sauvegardes et données personnelles d’application ne sont pas mesurés ici. Les lignes de source du nettoyeur peuvent représenter des outils partagés, des programmes d’installation de jeux ou des applications qui ne sont plus installées.",
   "review": "Examiner les fichiers",
   "preparing": "Préparation de l’examen...",
-  "reviewNote": "Vérifie à nouveau ces règles et ouvre un nouvel examen du nettoyeur. Vous choisissez ce qu’il faut supprimer. Le cache peut être recréé, certaines règles peuvent réinitialiser l’état de l’application, et les programmes d’installation redistribuables de jeux peuvent être à nouveau nécessaires pour les réparations.",
+  "reviewNote": "Vérifie à nouveau ces règles et ouvre un nouvel examen du Nettoyeur. Vous choisissez ce qu’il faut supprimer. Les caches peuvent être reconstruits et certaines règles peuvent réinitialiser l’état de l’application.",
   "manageApp": "Gérer l’application installée",
   "scanError": "L’espace des applications n’a pas pu être analysé. Réessayez.",
   "reviewError": "Impossible de préparer un nouvel examen du nettoyage. Essayez d’actualiser l’analyse.",

@@ -180,11 +180,8 @@ export interface PlatformPaths {
   /** Directories to scan for uninstall leftovers */
   uninstallLeftoverDirs(): UninstallLeftoverDir[]
 
-  /** Steam library locations for redistributable scanning */
+  /** Steam library roots containing a steamapps directory */
   steamLibraries(): string[]
-
-  /** Known redistributable folder patterns (platform-independent but kept here for consistency) */
-  steamRedistPatterns(): string[]
 
   /** Trash / Recycle Bin path (for CLI scan/clean) */
   trashPath(): string | null

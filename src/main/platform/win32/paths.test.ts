@@ -386,14 +386,6 @@ describe('win32 paths', () => {
     })
   })
 
-  describe('steamRedistPatterns', () => {
-    it('includes _CommonRedist and vcredist', () => {
-      const patterns = paths.steamRedistPatterns()
-      expect(patterns).toContain('_CommonRedist')
-      expect(patterns).toContain('vcredist')
-    })
-  })
-
   describe('trashPath', () => {
     it('returns null on Windows (managed via COM)', () => {
       expect(paths.trashPath()).toBeNull()

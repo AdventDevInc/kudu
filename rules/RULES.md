@@ -26,7 +26,7 @@ Each platform has 8 files:
 | `gpu-cache.json` | GPU shader caches (NVIDIA, AMD, Intel, Mesa) |
 | `system.json` | System temp files, logs, crash dumps |
 | `databases.json` | SQLite databases to vacuum-optimize |
-| `steam.json` | Steam library paths and redistributable patterns |
+| `steam.json` | Steam library roots for optional per-game shader resets. Secondary libraries are read from `steamapps/libraryfolders.vdf`. Game installs and redistributables are preserved. |
 | `misc.json` | Protected event logs and trash path |
 
 ## Quick Start: Use the CLI Generator

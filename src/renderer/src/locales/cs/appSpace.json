@@ -39,7 +39,7 @@
   "personalNote": "Vaše dokumenty, projekty, uložené pozice a osobní data aplikací se zde neměří. Řádky zdrojů čištění mohou představovat sdílené nástroje, instalační programy her nebo aplikace, které už nejsou nainstalované.",
   "review": "Zkontrolovat soubory",
   "preparing": "Připravuje se kontrola...",
-  "reviewNote": "Znovu prověří tato pravidla a otevře novou kontrolu v modulu Čištění. Sami si zvolíte, co odstranit. Mezipaměť se může znovu vytvořit, některá pravidla mohou obnovit stav aplikace a instalační programy herních redistribuovatelných balíčků mohou být znovu potřeba k opravám.",
+  "reviewNote": "Znovu zkontroluje tato pravidla a otevře nové posouzení modulu Cleaner. Vy rozhodnete, co odstranit. Mezipaměti se mohou znovu vytvořit a některá pravidla mohou obnovit stav aplikace.",
   "manageApp": "Spravovat nainstalovanou aplikaci",
   "scanError": "Místo aplikací se nepodařilo analyzovat. Zkuste to znovu.",
   "reviewError": "Nepodařilo se připravit novou kontrolu čištění. Zkuste obnovit analýzu.",

@@ -39,7 +39,7 @@
   "personalNote": "Belgeleriniz, projeleriniz, kayıt dosyalarınız ve kişisel uygulama verileriniz burada ölçülmez. Temizleyici kaynağı satırları, paylaşılan araçları, oyun yükleyicilerini veya artık yüklü olmayan uygulamaları temsil edebilir.",
   "review": "Dosyaları incele",
   "preparing": "İnceleme hazırlanıyor...",
-  "reviewNote": "Bu kuralları yeniden denetler ve yeni bir Temizleyici incelemesi açar. Neleri kaldıracağınıza siz karar verirsiniz. Önbellek yeniden oluşturulabilir, bazı kurallar uygulama durumunu sıfırlayabilir ve oyun yeniden dağıtılabilir yükleyicilerine onarım için yeniden ihtiyaç duyulabilir.",
+  "reviewNote": "Bu kuralları yeniden denetler ve yeni bir Cleaner incelemesi açar. Nelerin kaldırılacağını siz seçersiniz. Önbellekler yeniden oluşturulabilir ve bazı kurallar uygulama durumunu sıfırlayabilir.",
   "manageApp": "Yüklü uygulamayı yönet",
   "scanError": "Uygulama alanı analiz edilemedi. Tekrar deneyin.",
   "reviewError": "Yeni bir temizleme incelemesi hazırlanamadı. Analizi yenilemeyi deneyin.",
