@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "إدارة الإعلانات المخصصة واقتراحات App Store",
+      "searchLabel": "Safari وSpotlight",
+      "searchDescription": "إدارة اقتراحات البحث والتحميل المسبق للصفحات",
+      "syncDescription": "إدارة Handoff وتحليلات iCloud ومزامنة علامات تبويب Safari",
+      "servicesLabel": "المشاركة",
+      "servicesDescription": "اختر من يمكنه اكتشاف جهاز Mac الخاص بك عبر AirDrop",
+      "aiDescription": "إدارة Siri والإملاء وApple Intelligence",
+      "browserLabel": "خصوصية المتصفح",
+      "browserDescription": "مراجعة إعدادات خصوصية Safari والإبلاغ عن بيانات المتصفح",
+      "kernelLabel": "أمان النظام",
+      "kernelDescription": "مراجعة Gatekeeper وأحداث Apple البعيدة وتنشيط الشبكة وإعدادات تسجيل الدخول",
+      "networkDescription": "إدارة جدار حماية التطبيقات ووضع التخفي وإعادة توجيه IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "تحقق من تفاصيل الخطأ ووافق على مطالبة كلمة مرور macOS إذا طُلب ذلك.",
+      "ipcCallFailed": "تعذر على Kudu تطبيق إعدادات الخصوصية."
+    },
+    "serviceManager": {
+      "pageDescription": "راجع خدمات الخلفية على جهاز Mac وأدرها",
+      "emptyStateTitle": "فحص خدمات الخلفية",
+      "emptyStateDescription": "راجع خدمات الجهات الخارجية المسجلة باستخدام launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "افتح Kudu عند تسجيل الدخول إلى جهاز Mac الخاص بك",
+    "backupFolderDesc": "يفتح مركز الاسترداد هذا المجلد عند مراجعة ملفات النسخ الاحتياطي. يؤدي اختيار مجلد مختلف إلى ترك الملفات الحالية في مكانها.",
+    "protectRecycleBinLabel": "حماية سلة المهملات",
+    "protectRecycleBinDesc": "تخطي سلة المهملات أثناء التنظيف حتى تتمكن من استرداد الملفات المحذوفة لاحقًا"
+  },
+  "startup": {
+    "confirmRemoveDescription": "سيؤدي هذا إلى إزالة عنصر بدء التشغيل هذا نهائيًا. ولن يفتح البرنامج بعد الآن عند تسجيل الدخول."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "سلة المهملات"
+  },
+  "duplicates": {
+    "excludePatterns": "استبعاد المجلدات حسب الاسم، بما في ذلك الموجودة على محركات الأقراص الخارجية",
+    "recycleBin": "سلة المهملات",
+    "confirmRecycleDesc": "سيتم نقل {{count}} من الملفات ({{size}}) إلى سلة المهملات."
+  },
+  "emptyFolders": {
+    "excludePatterns": "استبعاد المجلدات حسب الاسم، بما في ذلك الموجودة على محركات الأقراص الخارجية",
+    "recycleBin": "سلة المهملات",
+    "confirmRecycleDesc": "سيتم نقل {{count}} من المجلدات الفارغة إلى سلة المهملات."
+  },
+  "largeFiles": {
+    "excludePatterns": "استبعاد المجلدات حسب الاسم، بما في ذلك الموجودة على محركات الأقراص الخارجية",
+    "recycleBin": "سلة المهملات",
+    "confirmRecycleDesc": "سيتم نقل {{count}} من الملفات ({{size}}) إلى سلة المهملات."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "سلة المهملات"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "سلة المهملات"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "النظام والمتصفحات وسلة المهملات يوميًا في الساعة 8 صباحًا",
+      "monthlyDeepMaintenanceDescription": "تنظيف كامل وتحديثات البرامج في اليوم الأول من كل شهر الساعة 10 صباحًا"
+    },
+    "dialog": {
+      "autoApplyDescription": "تنظيف الملفات وتثبيت التحديثات تلقائيًا من دون تأكيد."
+    },
+    "advanced": {
+      "workflowHint": "تُشغَّل المهام من الأعلى إلى الأسفل. ينطبق تقييد الفئة فقط على نتائج الفحص المطابقة مستقبلًا. وتُطبَّق مهمة سلة المهملات على سلة المهملات بالكامل."
+    }
+  },
+  "downloads": {
+    "safety": "هذه ملفاتك الشخصية. لا يتم تحديد أي شيء تلقائيًا. لن تُنقل إلى سلة المهملات إلا الملفات التي تختارها.",
+    "binSpace": "يتم تحرير مساحة القرص عند إفراغ سلة المهملات."
+  },
+  "history": {
+    "emptyStateDescription": "نظّف الملفات في منظف النظام أو طبّق الإعدادات في درع الخصوصية لرؤية نشاطك هنا.",
+    "recovery": {
+      "limits": "الاستعادة التلقائية لإعدادات النظام غير متاحة على macOS. لا يمكن استرداد الملفات المحذوفة نهائيًا من هنا.",
+      "backups": "ملفات النسخ الاحتياطي",
+      "removeDescription": "هل تريد إزالة سجل الاسترداد هذا من السجل المحلي؟ سيتم الاحتفاظ بإعداداتك وملفات النسخ الاحتياطي."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "ملفات النسخ الاحتياطي"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "يقدّم Kudu تقارير عن جدار الحماية وتشفير القرص وتحديثات البرامج وإعدادات الأمان الأخرى على جهاز Mac الخاص بك كل 30 دقيقة."
+  },
+  "updates": {
+    "pageDescription": "حافظ على تحديث البرامج على جهاز Mac الخاص بك"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "تعتمد القراءات على المستشعرات المتوفرة على جهاز Mac الخاص بك. تظهر درجات حرارة محركات الأقراص ضمن صحة القرص."
+    }
+  }
+}

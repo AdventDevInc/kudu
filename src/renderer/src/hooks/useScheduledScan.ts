@@ -153,6 +153,10 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
         if (taskType === 'cleaner:recycleBin' && protectRecycleBin) continue
         const task = CLEANER_TASKS[taskType]
         if (!task) continue
+        const label =
+          taskType === 'cleaner:recycleBin' && window.kudu.platform === 'darwin'
+            ? 'Trash'
+            : task.label
         try {
           const scanned = await task.scan()
           markStarted(taskType)
@@ -188,14 +192,14 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
               const saved = cleanResult?.totalCleaned ?? 0
               totalCleaned += cleaned
               totalSpaceSaved += saved
-              categoryResults[task.label] = { found, cleaned, size: saved }
+              categoryResults[label] = { found, cleaned, size: saved }
             } catch (error) {
               if (error instanceof ScheduleConditionChanged) throw error
               status = 'partial'
-              categoryResults[task.label] = { found, cleaned: 0, size: 0 }
+              categoryResults[label] = { found, cleaned: 0, size: 0 }
             }
           } else if (found > 0) {
-            categoryResults[task.label] = { found, cleaned: 0, size }
+            categoryResults[label] = { found, cleaned: 0, size }
           }
         } catch (error) {
           if (error instanceof ScheduleConditionChanged) throw error

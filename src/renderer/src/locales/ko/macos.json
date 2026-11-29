@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "개인 맞춤형 광고 및 App Store 제안을 관리합니다",
+      "searchLabel": "Safari 및 Spotlight",
+      "searchDescription": "검색 제안 및 페이지 사전 로드를 관리합니다",
+      "syncDescription": "Handoff, iCloud 분석 및 Safari 탭 동기화를 관리합니다",
+      "servicesLabel": "공유",
+      "servicesDescription": "AirDrop으로 Mac을 검색할 수 있는 대상을 선택합니다",
+      "aiDescription": "Siri, 받아쓰기 및 Apple Intelligence를 관리합니다",
+      "browserLabel": "브라우저 개인 정보 보호",
+      "browserDescription": "Safari 개인 정보 보호 설정 및 브라우저 데이터 보고를 검토합니다",
+      "kernelLabel": "시스템 보안",
+      "kernelDescription": "Gatekeeper, 원격 Apple 이벤트, 네트워크 깨우기 및 로그인 설정을 검토합니다",
+      "networkDescription": "응용 프로그램 방화벽, 스텔스 모드 및 IP 전달을 관리합니다"
+    },
+    "privacy": {
+      "applyFailedDescription": "오류 세부 정보를 확인하고 요청이 있으면 macOS 암호 프롬프트를 승인하세요.",
+      "ipcCallFailed": "Kudu에서 개인 정보 보호 설정을 적용할 수 없습니다."
+    },
+    "serviceManager": {
+      "pageDescription": "Mac의 백그라운드 서비스를 검토하고 관리합니다",
+      "emptyStateTitle": "백그라운드 서비스 검사",
+      "emptyStateDescription": "launchd에 등록된 타사 서비스를 검토합니다."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Mac에 로그인할 때 Kudu를 엽니다",
+    "backupFolderDesc": "복구 센터는 백업 파일을 검토할 때 이 폴더를 엽니다. 다른 폴더를 선택해도 기존 파일은 현재 위치에 그대로 유지됩니다.",
+    "protectRecycleBinLabel": "휴지통 보호",
+    "protectRecycleBinDesc": "정리 중에는 휴지통을 건너뛰어 삭제된 파일을 계속 복구할 수 있도록 합니다"
+  },
+  "startup": {
+    "confirmRemoveDescription": "이 시작 프로그램 항목이 영구적으로 제거됩니다. 로그인할 때 더 이상 이 프로그램이 열리지 않습니다."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "휴지통"
+  },
+  "duplicates": {
+    "excludePatterns": "외장 드라이브를 포함하여 이름으로 폴더를 제외합니다",
+    "recycleBin": "휴지통",
+    "confirmRecycleDesc": "{{count}}개 파일({{size}})이 휴지통으로 이동됩니다."
+  },
+  "emptyFolders": {
+    "excludePatterns": "외장 드라이브를 포함하여 이름으로 폴더를 제외합니다",
+    "recycleBin": "휴지통",
+    "confirmRecycleDesc": "{{count}}개의 빈 폴더가 휴지통으로 이동됩니다."
+  },
+  "largeFiles": {
+    "excludePatterns": "외장 드라이브를 포함하여 이름으로 폴더를 제외합니다",
+    "recycleBin": "휴지통",
+    "confirmRecycleDesc": "{{count}}개 파일({{size}})이 휴지통으로 이동됩니다."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "휴지통"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "휴지통"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "매일 오전 8시에 시스템, 브라우저 및 휴지통 정리",
+      "monthlyDeepMaintenanceDescription": "매월 1일 오전 10시에 전체 정리 및 소프트웨어 업데이트"
+    },
+    "dialog": {
+      "autoApplyDescription": "확인 없이 파일을 자동으로 정리하고 업데이트를 설치합니다."
+    },
+    "advanced": {
+      "workflowHint": "작업은 위에서 아래로 실행됩니다. 범주 제한은 이후 일치하는 검사 결과에만 적용됩니다. 휴지통 작업은 전체 휴지통에 적용됩니다."
+    }
+  },
+  "downloads": {
+    "safety": "이 파일들은 사용자의 개인 파일입니다. 자동으로 선택되는 항목은 없습니다. 사용자가 선택한 파일만 휴지통으로 이동됩니다.",
+    "binSpace": "휴지통을 비우면 디스크 공간이 확보됩니다."
+  },
+  "history": {
+    "emptyStateDescription": "시스템 클리너에서 파일을 정리하거나 Privacy Shield에서 설정을 적용하면 여기에서 활동 내역을 확인할 수 있습니다.",
+    "recovery": {
+      "limits": "macOS에서는 시스템 설정의 자동 복원이 지원되지 않습니다. 영구적으로 삭제된 파일은 여기에서 복구할 수 없습니다.",
+      "backups": "백업 파일",
+      "removeDescription": "이 복구 기록을 로컬 기록에서 제거하시겠습니까? 설정과 백업 파일은 유지됩니다."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "백업 파일"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu는 30분마다 Mac의 방화벽, 디스크 암호화, 소프트웨어 업데이트 및 기타 보안 설정을 보고합니다."
+  },
+  "updates": {
+    "pageDescription": "Mac의 소프트웨어를 최신 상태로 유지합니다"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "측정값은 Mac에서 사용할 수 있는 센서에 따라 달라집니다. 드라이브 온도는 디스크 상태에서 표시됩니다."
+    }
+  }
+}

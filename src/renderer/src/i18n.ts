@@ -2,6 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { resources, namespaces } from './locales'
 import { matchLocaleToLanguage } from '@shared/languages'
+import { applyMacTranslations } from './locales/platform'
 
 // First paint happens before the settings round-trip below resolves, so seed
 // the language from the browser locale (which Electron derives from the OS).
@@ -24,6 +25,8 @@ i18n.use(initReactI18next).init({
     useSuspense: false
   }
 })
+
+if (window.kudu?.platform === 'darwin') applyMacTranslations(i18n, resources)
 
 // Sync language from persisted settings
 window.kudu

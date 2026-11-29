@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Beheer gepersonaliseerde advertenties en suggesties in de App Store",
+      "searchLabel": "Safari en Spotlight",
+      "searchDescription": "Beheer zoeksuggesties en het vooraf laden van pagina's",
+      "syncDescription": "Beheer Handoff, iCloud-analyses en het synchroniseren van Safari-tabbladen",
+      "servicesLabel": "Delen",
+      "servicesDescription": "Kies wie uw Mac kan ontdekken met AirDrop",
+      "aiDescription": "Beheer Siri, Dicteren en Apple Intelligence",
+      "browserLabel": "Browserprivacy",
+      "browserDescription": "Controleer de privacy-instellingen van Safari en rapportage van browsergegevens",
+      "kernelLabel": "Systeembeveiliging",
+      "kernelDescription": "Controleer Gatekeeper, externe Apple-gebeurtenissen, netwerkactivering en inloginstellingen",
+      "networkDescription": "Beheer de applicatiefirewall, stealthmodus en IP-doorsturing"
+    },
+    "privacy": {
+      "applyFailedDescription": "Controleer de foutdetails en keur de macOS-wachtwoordprompt goed als daarom wordt gevraagd.",
+      "ipcCallFailed": "Kudu kon de privacy-instellingen niet toepassen."
+    },
+    "serviceManager": {
+      "pageDescription": "Controleer en beheer achtergrondservices op uw Mac",
+      "emptyStateTitle": "Achtergrondservices scannen",
+      "emptyStateDescription": "Controleer services van derden die bij launchd zijn geregistreerd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Open Kudu wanneer u zich aanmeldt op uw Mac",
+    "backupFolderDesc": "Herstelcentrum opent deze map wanneer u back-upbestanden bekijkt. Als u een andere map kiest, blijven bestaande bestanden op hun huidige locatie.",
+    "protectRecycleBinLabel": "Prullenmand beschermen",
+    "protectRecycleBinDesc": "Sla de Prullenmand over tijdens het opschonen, zodat u verwijderde bestanden nog kunt herstellen"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Hiermee wordt dit opstartitem permanent verwijderd. Het programma wordt niet langer geopend wanneer u zich aanmeldt."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Prullenmand"
+  },
+  "duplicates": {
+    "excludePatterns": "Sluit mappen op naam uit, ook op externe schijven",
+    "recycleBin": "Prullenmand",
+    "confirmRecycleDesc": "{{count}} bestanden ({{size}}) worden naar de Prullenmand verplaatst."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Sluit mappen op naam uit, ook op externe schijven",
+    "recycleBin": "Prullenmand",
+    "confirmRecycleDesc": "{{count}} lege mappen worden naar de Prullenmand verplaatst."
+  },
+  "largeFiles": {
+    "excludePatterns": "Sluit mappen op naam uit, ook op externe schijven",
+    "recycleBin": "Prullenmand",
+    "confirmRecycleDesc": "{{count}} bestanden ({{size}}) worden naar de Prullenmand verplaatst."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Prullenmand"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Prullenmand"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Systeem, browsers en Prullenmand dagelijks om 08:00",
+      "monthlyDeepMaintenanceDescription": "Volledige opschoning en software-updates op de 1e om 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Bestanden automatisch opschonen en updates installeren zonder bevestiging."
+    },
+    "advanced": {
+      "workflowHint": "Taken worden van boven naar beneden uitgevoerd. Een categoriebeperking geldt alleen voor toekomstige overeenkomende scanresultaten. De taak Prullenmand geldt voor de volledige Prullenmand."
+    }
+  },
+  "downloads": {
+    "safety": "Dit zijn uw persoonlijke bestanden. Er wordt niets automatisch geselecteerd. Alleen de bestanden die u kiest, worden naar de Prullenmand verplaatst.",
+    "binSpace": "Schijfruimte komt vrij wanneer u de Prullenmand leegt."
+  },
+  "history": {
+    "emptyStateDescription": "Schoon bestanden op in Systeemopschoner of pas instellingen toe in Privacy Shield om hier uw activiteit te zien.",
+    "recovery": {
+      "limits": "Automatisch herstellen van systeeminstellingen is niet beschikbaar op macOS. Permanent verwijderde bestanden kunnen hier niet worden hersteld.",
+      "backups": "Back-upbestanden",
+      "removeDescription": "Dit herstelrecord uit de lokale geschiedenis verwijderen? Uw instellingen en back-upbestanden blijven behouden."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Back-upbestanden"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu rapporteert elke 30 minuten over de firewall, schijfversleuteling, software-updates en andere beveiligingsinstellingen van uw Mac."
+  },
+  "updates": {
+    "pageDescription": "Houd software op uw Mac up-to-date"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Metingen zijn afhankelijk van de sensoren die beschikbaar zijn op uw Mac. Schijftemperaturen worden weergegeven onder Schijfstatus."
+    }
+  }
+}

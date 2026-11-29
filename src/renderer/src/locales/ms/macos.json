@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Urus iklan diperibadikan dan cadangan App Store",
+      "searchLabel": "Safari & Spotlight",
+      "searchDescription": "Urus cadangan carian dan pramuat halaman",
+      "syncDescription": "Urus Handoff, analitik iCloud dan penyegerakan tab Safari",
+      "servicesLabel": "Perkongsian",
+      "servicesDescription": "Pilih siapa yang boleh menemui Mac anda dengan AirDrop",
+      "aiDescription": "Urus Siri, Dikte dan Apple Intelligence",
+      "browserLabel": "Privasi Pelayar",
+      "browserDescription": "Semak tetapan privasi Safari dan pelaporan data pelayar",
+      "kernelLabel": "Keselamatan Sistem",
+      "kernelDescription": "Semak Gatekeeper, acara Apple jauh, bangun rangkaian dan tetapan log masuk",
+      "networkDescription": "Urus firewall aplikasi, mod siluman dan pemajuan IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Semak butiran ralat dan luluskan gesaan kata laluan macOS jika diminta.",
+      "ipcCallFailed": "Kudu tidak dapat menggunakan tetapan privasi."
+    },
+    "serviceManager": {
+      "pageDescription": "Semak dan urus perkhidmatan latar belakang pada Mac anda",
+      "emptyStateTitle": "Imbas Perkhidmatan Latar Belakang",
+      "emptyStateDescription": "Semak perkhidmatan pihak ketiga yang didaftarkan dengan launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Buka Kudu apabila anda log masuk ke Mac anda",
+    "backupFolderDesc": "Pusat Pemulihan membuka folder ini apabila anda menyemak fail sandaran. Memilih folder lain akan membiarkan fail sedia ada kekal di lokasi asalnya.",
+    "protectRecycleBinLabel": "Lindungi Trash",
+    "protectRecycleBinDesc": "Langkau Trash semasa pembersihan supaya anda masih boleh memulihkan fail yang dipadam"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Ini akan mengalih keluar entri permulaan ini secara kekal. Ia tidak lagi akan membuka program apabila anda log masuk."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Trash"
+  },
+  "duplicates": {
+    "excludePatterns": "Kecualikan folder mengikut nama, termasuk pada pemacu luaran",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} fail ({{size}}) akan dipindahkan ke Trash."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Kecualikan folder mengikut nama, termasuk pada pemacu luaran",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} folder kosong akan dipindahkan ke Trash."
+  },
+  "largeFiles": {
+    "excludePatterns": "Kecualikan folder mengikut nama, termasuk pada pemacu luaran",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} fail ({{size}}) akan dipindahkan ke Trash."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Trash"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Trash"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistem, pelayar dan Trash setiap hari pada 8 pagi",
+      "monthlyDeepMaintenanceDescription": "Pembersihan penuh dan kemas kini perisian pada hari pertama setiap bulan pada 10 pagi"
+    },
+    "dialog": {
+      "autoApplyDescription": "Bersihkan fail dan pasang kemas kini secara automatik tanpa pengesahan."
+    },
+    "advanced": {
+      "workflowHint": "Tugas dijalankan dari atas ke bawah. Sekatan kategori hanya terpakai pada hasil imbasan sepadan yang akan datang. Tugas Trash terpakai pada keseluruhan Trash."
+    }
+  },
+  "downloads": {
+    "safety": "Ini ialah fail peribadi anda. Tiada apa-apa dipilih secara automatik. Hanya fail yang anda pilih akan dipindahkan ke Trash.",
+    "binSpace": "Ruang cakera dibebaskan apabila anda mengosongkan Trash."
+  },
+  "history": {
+    "emptyStateDescription": "Bersihkan fail dalam Pembersih Sistem atau gunakan tetapan dalam Privacy Shield untuk melihat aktiviti anda di sini.",
+    "recovery": {
+      "limits": "Pemulihan automatik tetapan sistem tidak tersedia pada macOS. Fail yang dipadam secara kekal tidak boleh dipulihkan di sini.",
+      "backups": "Fail sandaran",
+      "removeDescription": "Alih keluar rekod pemulihan ini daripada sejarah setempat? Tetapan dan fail sandaran anda akan dikekalkan."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Fail sandaran"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu melaporkan status firewall, penyulitan cakera, kemas kini perisian dan tetapan keselamatan lain pada Mac anda setiap 30 minit."
+  },
+  "updates": {
+    "pageDescription": "Pastikan perisian pada Mac anda sentiasa dikemas kini"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Bacaan bergantung pada sensor yang tersedia pada Mac anda. Suhu pemacu dipaparkan di bawah Kesihatan Cakera."
+    }
+  }
+}

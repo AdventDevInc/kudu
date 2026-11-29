@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Spravujte personalizované reklamy a návrhy v App Store",
+      "searchLabel": "Safari a Spotlight",
+      "searchDescription": "Spravujte návrhy vyhledávání a předběžné načítání stránek",
+      "syncDescription": "Spravujte Handoff, analytiku iCloud a synchronizaci panelů Safari",
+      "servicesLabel": "Sdílení",
+      "servicesDescription": "Zvolte, kdo může objevit váš Mac přes AirDrop",
+      "aiDescription": "Spravujte Siri, Dikci a Apple Intelligence",
+      "browserLabel": "Soukromí prohlížeče",
+      "browserDescription": "Zkontrolujte nastavení soukromí Safari a hlášení dat prohlížeče",
+      "kernelLabel": "Zabezpečení systému",
+      "kernelDescription": "Zkontrolujte Gatekeeper, vzdálené Apple události, probouzení po síti a nastavení přihlášení",
+      "networkDescription": "Spravujte aplikační firewall, režim stealth a předávání IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Zkontrolujte podrobnosti chyby a v případě potřeby potvrďte výzvu k zadání hesla v macOS.",
+      "ipcCallFailed": "Kudu nemohl použít nastavení soukromí."
+    },
+    "serviceManager": {
+      "pageDescription": "Zkontrolujte a spravujte služby na pozadí na svém Macu",
+      "emptyStateTitle": "Prohledat služby na pozadí",
+      "emptyStateDescription": "Zkontrolujte služby třetích stran zaregistrované v launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Otevřít Kudu při přihlášení k Macu",
+    "backupFolderDesc": "Centrum obnovení otevře tuto složku při kontrole záložních souborů. Pokud zvolíte jinou složku, stávající soubory zůstanou na svém místě.",
+    "protectRecycleBinLabel": "Chránit Koš",
+    "protectRecycleBinDesc": "Při čištění přeskočit Koš, abyste mohli stále obnovit odstraněné soubory"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Tato položka po spuštění bude trvale odstraněna. Program se již nebude otevírat při přihlášení."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Koš"
+  },
+  "duplicates": {
+    "excludePatterns": "Vyloučit složky podle názvu, včetně složek na externích discích",
+    "recycleBin": "Koš",
+    "confirmRecycleDesc": "{{count}} souborů ({{size}}) bude přesunuto do Koše."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Vyloučit složky podle názvu, včetně složek na externích discích",
+    "recycleBin": "Koš",
+    "confirmRecycleDesc": "{{count}} prázdných složek bude přesunuto do Koše."
+  },
+  "largeFiles": {
+    "excludePatterns": "Vyloučit složky podle názvu, včetně složek na externích discích",
+    "recycleBin": "Koš",
+    "confirmRecycleDesc": "{{count}} souborů ({{size}}) bude přesunuto do Koše."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Koš"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Koš"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Systém, prohlížeče a Koš denně v 8:00",
+      "monthlyDeepMaintenanceDescription": "Úplné čištění a aktualizace softwaru 1. den v měsíci v 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Automaticky vyčistit soubory a nainstalovat aktualizace bez potvrzení."
+    },
+    "advanced": {
+      "workflowHint": "Úlohy se spouštějí shora dolů. Omezení kategorie se vztahuje pouze na budoucí odpovídající výsledky skenování. Úloha Koš se vztahuje na celý Koš."
+    }
+  },
+  "downloads": {
+    "safety": "Toto jsou vaše osobní soubory. Nic není vybráno automaticky. Do Koše budou přesunuty pouze soubory, které vyberete.",
+    "binSpace": "Místo na disku se uvolní po vysypání Koše."
+  },
+  "history": {
+    "emptyStateDescription": "Vyčistěte soubory v Čištění systému nebo použijte nastavení v Ochrana soukromí, aby se zde zobrazila vaše aktivita.",
+    "recovery": {
+      "limits": "Automatické obnovení nastavení systému není v macOS k dispozici. Trvale odstraněné soubory zde nelze obnovit.",
+      "backups": "Záložní soubory",
+      "removeDescription": "Odstranit tento záznam obnovení z místní historie? Vaše nastavení a záložní soubory budou zachovány."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Záložní soubory"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu každých 30 minut hlásí stav firewallu, šifrování disku, aktualizací softwaru a dalších nastavení zabezpečení na vašem Macu."
+  },
+  "updates": {
+    "pageDescription": "Udržujte software na svém Macu aktuální"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Naměřené hodnoty závisí na senzorech dostupných na vašem Macu. Teploty disků se zobrazují v části Stav disku."
+    }
+  }
+}

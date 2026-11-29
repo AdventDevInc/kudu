@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Gestisci gli annunci personalizzati e i suggerimenti dell’App Store",
+      "searchLabel": "Safari e Spotlight",
+      "searchDescription": "Gestisci i suggerimenti di ricerca e il precaricamento delle pagine",
+      "syncDescription": "Gestisci Handoff, le analisi di iCloud e la sincronizzazione delle schede di Safari",
+      "servicesLabel": "Condivisione",
+      "servicesDescription": "Scegli chi può individuare il tuo Mac con AirDrop",
+      "aiDescription": "Gestisci Siri, Dettatura e Apple Intelligence",
+      "browserLabel": "Privacy del browser",
+      "browserDescription": "Controlla le impostazioni sulla privacy di Safari e la segnalazione dei dati del browser",
+      "kernelLabel": "Sicurezza del sistema",
+      "kernelDescription": "Controlla Gatekeeper, gli eventi Apple remoti, il riattivamento via rete e le impostazioni di accesso",
+      "networkDescription": "Gestisci il firewall delle applicazioni, la modalità invisibile e l’inoltro IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Controlla i dettagli dell’errore e approva la richiesta della password di macOS, se richiesta.",
+      "ipcCallFailed": "Kudu non è riuscito ad applicare le impostazioni sulla privacy."
+    },
+    "serviceManager": {
+      "pageDescription": "Controlla e gestisci i servizi in background sul tuo Mac",
+      "emptyStateTitle": "Analizza i servizi in background",
+      "emptyStateDescription": "Controlla i servizi di terze parti registrati con launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Apri Kudu quando accedi al tuo Mac",
+    "backupFolderDesc": "Centro di ripristino apre questa cartella quando controlli i file di backup. Se scegli una cartella diversa, i file esistenti rimarranno dove si trovano.",
+    "protectRecycleBinLabel": "Proteggi il Cestino",
+    "protectRecycleBinDesc": "Salta il Cestino durante la pulizia, così potrai ancora recuperare i file eliminati"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Questa operazione rimuoverà definitivamente questo elemento di avvio. Il programma non verrà più aperto quando accedi."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Cestino"
+  },
+  "duplicates": {
+    "excludePatterns": "Escludi le cartelle per nome, anche sulle unità esterne",
+    "recycleBin": "Cestino",
+    "confirmRecycleDesc": "{{count}} file ({{size}}) verranno spostati nel Cestino."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Escludi le cartelle per nome, anche sulle unità esterne",
+    "recycleBin": "Cestino",
+    "confirmRecycleDesc": "{{count}} cartelle vuote verranno spostate nel Cestino."
+  },
+  "largeFiles": {
+    "excludePatterns": "Escludi le cartelle per nome, anche sulle unità esterne",
+    "recycleBin": "Cestino",
+    "confirmRecycleDesc": "{{count}} file ({{size}}) verranno spostati nel Cestino."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Cestino"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Cestino"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistema, browser e Cestino ogni giorno alle 8:00",
+      "monthlyDeepMaintenanceDescription": "Pulizia completa e aggiornamenti software il giorno 1 di ogni mese alle 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Pulisci automaticamente i file e installa gli aggiornamenti senza conferma."
+    },
+    "advanced": {
+      "workflowHint": "Le attività vengono eseguite dall’alto verso il basso. Una limitazione di categoria si applica solo ai futuri risultati di scansione corrispondenti. L’attività Cestino si applica all’intero Cestino."
+    }
+  },
+  "downloads": {
+    "safety": "Questi sono i tuoi file personali. Nulla viene selezionato automaticamente. Solo i file che scegli verranno spostati nel Cestino.",
+    "binSpace": "Lo spazio su disco viene liberato quando svuoti il Cestino."
+  },
+  "history": {
+    "emptyStateDescription": "Pulisci i file in Pulizia sistema o applica le impostazioni in Scudo privacy per visualizzare qui la tua attività.",
+    "recovery": {
+      "limits": "Il ripristino automatico delle impostazioni di sistema non è disponibile su macOS. I file eliminati definitivamente non possono essere recuperati qui.",
+      "backups": "File di backup",
+      "removeDescription": "Rimuovere questo record di ripristino dalla cronologia locale? Le impostazioni e i file di backup verranno mantenuti."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "File di backup"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu segnala ogni 30 minuti lo stato del firewall, della crittografia del disco, degli aggiornamenti software e di altre impostazioni di sicurezza del tuo Mac."
+  },
+  "updates": {
+    "pageDescription": "Mantieni aggiornato il software sul tuo Mac"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Le letture dipendono dai sensori disponibili sul tuo Mac. Le temperature delle unità vengono visualizzate in Integrità disco."
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Hantera personanpassade annonser och förslag i App Store",
+      "searchLabel": "Safari och Spotlight",
+      "searchDescription": "Hantera sökförslag och förinläsning av sidor",
+      "syncDescription": "Hantera Handoff, iCloud-analys och synkronisering av Safari-flikar",
+      "servicesLabel": "Delning",
+      "servicesDescription": "Välj vem som kan upptäcka din Mac med AirDrop",
+      "aiDescription": "Hantera Siri, Diktering och Apple Intelligence",
+      "browserLabel": "Webbläsarsekretess",
+      "browserDescription": "Granska sekretessinställningar för Safari och rapportering av webbläsardata",
+      "kernelLabel": "Systemsäkerhet",
+      "kernelDescription": "Granska Gatekeeper, fjärrstyrda Apple-händelser, nätverksväckning och inloggningsinställningar",
+      "networkDescription": "Hantera programbrandväggen, smygläge och IP-vidarebefordran"
+    },
+    "privacy": {
+      "applyFailedDescription": "Kontrollera felinformationen och godkänn lösenordsdialogrutan i macOS om du uppmanas att göra det.",
+      "ipcCallFailed": "Kudu kunde inte tillämpa sekretessinställningarna."
+    },
+    "serviceManager": {
+      "pageDescription": "Granska och hantera bakgrundstjänster på din Mac",
+      "emptyStateTitle": "Skanna bakgrundstjänster",
+      "emptyStateDescription": "Granska tjänster från tredje part som har registrerats med launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Öppna Kudu när du loggar in på din Mac",
+    "backupFolderDesc": "Återställningscenter öppnar den här mappen när du granskar säkerhetskopior. Om du väljer en annan mapp lämnas befintliga filer där de är.",
+    "protectRecycleBinLabel": "Skydda Papperskorgen",
+    "protectRecycleBinDesc": "Hoppa över Papperskorgen vid rensning så att du fortfarande kan återställa borttagna filer"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Detta tar bort den här autostartposten permanent. Programmet kommer inte längre att öppnas när du loggar in."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Papperskorgen"
+  },
+  "duplicates": {
+    "excludePatterns": "Undanta mappar efter namn, även på externa enheter",
+    "recycleBin": "Papperskorgen",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttas till Papperskorgen."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Undanta mappar efter namn, även på externa enheter",
+    "recycleBin": "Papperskorgen",
+    "confirmRecycleDesc": "{{count}} tomma mappar flyttas till Papperskorgen."
+  },
+  "largeFiles": {
+    "excludePatterns": "Undanta mappar efter namn, även på externa enheter",
+    "recycleBin": "Papperskorgen",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttas till Papperskorgen."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Papperskorgen"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Papperskorgen"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, webbläsare och Papperskorgen dagligen kl. 08.00",
+      "monthlyDeepMaintenanceDescription": "Fullständig rensning och programuppdateringar den 1:a kl. 10.00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Rensa filer och installera uppdateringar automatiskt utan bekräftelse."
+    },
+    "advanced": {
+      "workflowHint": "Uppgifter körs uppifrån och ned. En kategoribegränsning gäller endast framtida matchande skanningsresultat. Uppgiften för Papperskorgen gäller hela Papperskorgen."
+    }
+  },
+  "downloads": {
+    "safety": "Det här är dina personliga filer. Ingenting väljs automatiskt. Endast de filer du väljer flyttas till Papperskorgen.",
+    "binSpace": "Diskutrymme frigörs när du tömmer Papperskorgen."
+  },
+  "history": {
+    "emptyStateDescription": "Rensa filer i System Cleaner eller tillämpa inställningar i Privacy Shield för att se din aktivitet här.",
+    "recovery": {
+      "limits": "Automatisk återställning av systeminställningar är inte tillgänglig på macOS. Permanent borttagna filer kan inte återställas här.",
+      "backups": "Säkerhetskopior",
+      "removeDescription": "Ta bort den här återställningsposten från den lokala historiken? Dina inställningar och säkerhetskopior behålls."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Säkerhetskopior"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu rapporterar om brandväggen, diskkrypteringen, programuppdateringarna och andra säkerhetsinställningar på din Mac var 30:e minut."
+  },
+  "updates": {
+    "pageDescription": "Håll programvaran på din Mac uppdaterad"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Avläsningarna beror på vilka sensorer som finns tillgängliga på din Mac. Enhetstemperaturer visas under Diskhälsa."
+    }
+  }
+}

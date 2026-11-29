@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Personalisierte Werbung und App Store-Vorschläge verwalten",
+      "searchLabel": "Safari & Spotlight",
+      "searchDescription": "Suchvorschläge und das Vorladen von Seiten verwalten",
+      "syncDescription": "Handoff, iCloud-Analysen und die Synchronisierung von Safari-Tabs verwalten",
+      "servicesLabel": "Freigabe",
+      "servicesDescription": "Wählen Sie aus, wer Ihren Mac über AirDrop finden kann",
+      "aiDescription": "Siri, Diktierfunktion und Apple Intelligence verwalten",
+      "browserLabel": "Browser-Datenschutz",
+      "browserDescription": "Safari-Datenschutzeinstellungen und die Übermittlung von Browserdaten prüfen",
+      "kernelLabel": "Systemsicherheit",
+      "kernelDescription": "Gatekeeper, entfernte Apple-Ereignisse, Netzwerkaktivierung und Anmeldeeinstellungen prüfen",
+      "networkDescription": "Anwendungsfirewall, Tarnmodus und IP-Weiterleitung verwalten"
+    },
+    "privacy": {
+      "applyFailedDescription": "Prüfen Sie die Fehlerdetails und bestätigen Sie bei Aufforderung die macOS-Kennwortabfrage.",
+      "ipcCallFailed": "Kudu konnte die Datenschutzeinstellungen nicht anwenden."
+    },
+    "serviceManager": {
+      "pageDescription": "Hintergrunddienste auf Ihrem Mac prüfen und verwalten",
+      "emptyStateTitle": "Hintergrunddienste scannen",
+      "emptyStateDescription": "Mit launchd registrierte Dienste von Drittanbietern prüfen."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Kudu öffnen, wenn Sie sich an Ihrem Mac anmelden",
+    "backupFolderDesc": "Das Wiederherstellungscenter öffnet diesen Ordner, wenn Sie Sicherungsdateien prüfen. Wenn Sie einen anderen Ordner auswählen, bleiben vorhandene Dateien an ihrem aktuellen Speicherort.",
+    "protectRecycleBinLabel": "Papierkorb schützen",
+    "protectRecycleBinDesc": "Den Papierkorb bei der Bereinigung überspringen, damit Sie gelöschte Dateien weiterhin wiederherstellen können"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Dadurch wird dieser Starteintrag dauerhaft entfernt. Das Programm wird dann nicht mehr geöffnet, wenn Sie sich anmelden."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Papierkorb"
+  },
+  "duplicates": {
+    "excludePatterns": "Ordner nach Namen ausschließen, auch auf externen Laufwerken",
+    "recycleBin": "Papierkorb",
+    "confirmRecycleDesc": "{{count}} Dateien ({{size}}) werden in den Papierkorb verschoben."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Ordner nach Namen ausschließen, auch auf externen Laufwerken",
+    "recycleBin": "Papierkorb",
+    "confirmRecycleDesc": "{{count}} leere Ordner werden in den Papierkorb verschoben."
+  },
+  "largeFiles": {
+    "excludePatterns": "Ordner nach Namen ausschließen, auch auf externen Laufwerken",
+    "recycleBin": "Papierkorb",
+    "confirmRecycleDesc": "{{count}} Dateien ({{size}}) werden in den Papierkorb verschoben."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Papierkorb"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Papierkorb"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, Browser und Papierkorb täglich um 8:00 Uhr",
+      "monthlyDeepMaintenanceDescription": "Vollständige Bereinigung und Software-Updates am 1. des Monats um 10:00 Uhr"
+    },
+    "dialog": {
+      "autoApplyDescription": "Dateien automatisch bereinigen und Updates ohne Bestätigung installieren."
+    },
+    "advanced": {
+      "workflowHint": "Aufgaben werden von oben nach unten ausgeführt. Eine Kategorieeinschränkung gilt nur für zukünftige passende Scanergebnisse. Die Papierkorb-Aufgabe gilt für den gesamten Papierkorb."
+    }
+  },
+  "downloads": {
+    "safety": "Dies sind Ihre persönlichen Dateien. Es wird nichts automatisch ausgewählt. Nur die von Ihnen ausgewählten Dateien werden in den Papierkorb verschoben.",
+    "binSpace": "Speicherplatz wird freigegeben, wenn Sie den Papierkorb leeren."
+  },
+  "history": {
+    "emptyStateDescription": "Bereinigen Sie Dateien in System Cleaner oder wenden Sie Einstellungen in Privacy Shield an, damit Ihre Aktivitäten hier angezeigt werden.",
+    "recovery": {
+      "limits": "Die automatische Wiederherstellung von Systemeinstellungen ist unter macOS nicht verfügbar. Dauerhaft gelöschte Dateien können hier nicht wiederhergestellt werden.",
+      "backups": "Sicherungsdateien",
+      "removeDescription": "Diesen Wiederherstellungseintrag aus dem lokalen Verlauf entfernen? Ihre Einstellungen und Sicherungsdateien bleiben erhalten."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Sicherungsdateien"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu meldet alle 30 Minuten den Status der Firewall, der Festplattenverschlüsselung, der Software-Updates und anderer Sicherheitseinstellungen Ihres Mac."
+  },
+  "updates": {
+    "pageDescription": "Software auf Ihrem Mac auf dem neuesten Stand halten"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Die Messwerte hängen von den auf Ihrem Mac verfügbaren Sensoren ab. Laufwerkstemperaturen werden unter Festplattenzustand angezeigt."
+    }
+  }
+}

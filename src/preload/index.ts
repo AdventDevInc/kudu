@@ -109,6 +109,7 @@ import type {
 } from '../shared/types'
 
 const api = {
+  platform: process.platform as PlatformInfo['platform'],
   customFoldersPick: (): Promise<string | null> => ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_PICK),
   customFoldersList: (): Promise<CustomFolder[]> => ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_LIST),
   customFoldersAdd: (name: string, path: string): Promise<CustomFolder[]> =>

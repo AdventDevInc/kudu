@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Gerir anúncios personalizados e sugestões da App Store",
+      "searchLabel": "Safari e Spotlight",
+      "searchDescription": "Gerir sugestões de pesquisa e pré-carregamento de páginas",
+      "syncDescription": "Gerir Handoff, análises do iCloud e sincronização de separadores do Safari",
+      "servicesLabel": "Partilha",
+      "servicesDescription": "Escolha quem pode descobrir o seu Mac com AirDrop",
+      "aiDescription": "Gerir Siri, Ditado e Apple Intelligence",
+      "browserLabel": "Privacidade do navegador",
+      "browserDescription": "Rever definições de privacidade do Safari e comunicação de dados do navegador",
+      "kernelLabel": "Segurança do sistema",
+      "kernelDescription": "Rever Gatekeeper, eventos remotos da Apple, ativação de rede e definições de início de sessão",
+      "networkDescription": "Gerir a firewall de aplicações, o modo furtivo e o encaminhamento de IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Verifique os detalhes do erro e autorize o pedido de palavra-passe do macOS, se solicitado.",
+      "ipcCallFailed": "O Kudu não conseguiu aplicar as definições de privacidade."
+    },
+    "serviceManager": {
+      "pageDescription": "Reveja e gira os serviços em segundo plano no seu Mac",
+      "emptyStateTitle": "Analisar serviços em segundo plano",
+      "emptyStateDescription": "Reveja os serviços de terceiros registados no launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Abrir o Kudu quando iniciar sessão no seu Mac",
+    "backupFolderDesc": "O Centro de Recuperação abre esta pasta quando revê os ficheiros de cópia de segurança. Se escolher uma pasta diferente, os ficheiros existentes permanecem onde estão.",
+    "protectRecycleBinLabel": "Proteger o Lixo",
+    "protectRecycleBinDesc": "Ignorar o Lixo durante a limpeza para que ainda possa recuperar ficheiros eliminados"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Isto irá remover permanentemente esta entrada de arranque. O programa deixará de ser aberto quando iniciar sessão."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Lixo"
+  },
+  "duplicates": {
+    "excludePatterns": "Excluir pastas por nome, incluindo em unidades externas",
+    "recycleBin": "Lixo",
+    "confirmRecycleDesc": "{{count}} ficheiros ({{size}}) serão movidos para o Lixo."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Excluir pastas por nome, incluindo em unidades externas",
+    "recycleBin": "Lixo",
+    "confirmRecycleDesc": "{{count}} pastas vazias serão movidas para o Lixo."
+  },
+  "largeFiles": {
+    "excludePatterns": "Excluir pastas por nome, incluindo em unidades externas",
+    "recycleBin": "Lixo",
+    "confirmRecycleDesc": "{{count}} ficheiros ({{size}}) serão movidos para o Lixo."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Lixo"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Lixo"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistema, navegadores e Lixo diariamente às 8:00",
+      "monthlyDeepMaintenanceDescription": "Limpeza completa e atualizações de software no dia 1 às 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Limpar ficheiros e instalar atualizações automaticamente sem confirmação."
+    },
+    "advanced": {
+      "workflowHint": "As tarefas são executadas de cima para baixo. Uma restrição de categoria aplica-se apenas a resultados de análise correspondentes no futuro. A tarefa do Lixo aplica-se a todo o Lixo."
+    }
+  },
+  "downloads": {
+    "safety": "Estes são os seus ficheiros pessoais. Nada é selecionado automaticamente. Apenas os ficheiros que escolher serão movidos para o Lixo.",
+    "binSpace": "O espaço em disco é libertado quando esvazia o Lixo."
+  },
+  "history": {
+    "emptyStateDescription": "Limpe ficheiros no Limpeza do Sistema ou aplique definições no Escudo de Privacidade para ver a sua atividade aqui.",
+    "recovery": {
+      "limits": "A restauração automática das definições do sistema não está disponível no macOS. Os ficheiros eliminados permanentemente não podem ser recuperados aqui.",
+      "backups": "Ficheiros de cópia de segurança",
+      "removeDescription": "Remover este registo de recuperação do histórico local? As suas definições e ficheiros de cópia de segurança serão mantidos."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Ficheiros de cópia de segurança"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "O Kudu comunica o estado da firewall, da encriptação do disco, das atualizações de software e de outras definições de segurança do seu Mac a cada 30 minutos."
+  },
+  "updates": {
+    "pageDescription": "Mantenha o software no seu Mac atualizado"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "As leituras dependem dos sensores disponíveis no seu Mac. As temperaturas das unidades aparecem em Estado do Disco."
+    }
+  }
+}

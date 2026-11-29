@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "管理個人化廣告與 App Store 建議",
+      "searchLabel": "Safari 與 Spotlight",
+      "searchDescription": "管理搜尋建議與頁面預先載入",
+      "syncDescription": "管理 Handoff、iCloud 分析與 Safari 分頁同步",
+      "servicesLabel": "共享",
+      "servicesDescription": "選擇誰可以透過 AirDrop 探索您的 Mac",
+      "aiDescription": "管理 Siri、聽寫與 Apple Intelligence",
+      "browserLabel": "瀏覽器隱私",
+      "browserDescription": "檢視 Safari 隱私設定與瀏覽器資料回報",
+      "kernelLabel": "系統安全性",
+      "kernelDescription": "檢視 Gatekeeper、遠端 Apple 事件、網路喚醒與登入設定",
+      "networkDescription": "管理應用程式防火牆、隱形模式與 IP 轉送"
+    },
+    "privacy": {
+      "applyFailedDescription": "請檢查錯誤詳細資料，並在系統要求時核准 macOS 密碼提示。",
+      "ipcCallFailed": "Kudu 無法套用隱私設定。"
+    },
+    "serviceManager": {
+      "pageDescription": "檢視並管理 Mac 上的背景服務",
+      "emptyStateTitle": "掃描背景服務",
+      "emptyStateDescription": "檢視已向 launchd 註冊的第三方服務。"
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "登入 Mac 時開啟 Kudu",
+    "backupFolderDesc": "當您檢視備份檔案時，復原中心會開啟此資料夾。選擇其他資料夾不會移動現有檔案。",
+    "protectRecycleBinLabel": "保護垃圾桶",
+    "protectRecycleBinDesc": "清理時略過垃圾桶，讓您仍可還原已刪除的檔案"
+  },
+  "startup": {
+    "confirmRemoveDescription": "這將永久移除此啟動項目。登入時將不再開啟此程式。"
+  },
+  "cleaner": {
+    "categoryRecycleBin": "垃圾桶"
+  },
+  "duplicates": {
+    "excludePatterns": "依名稱排除資料夾，包括外接磁碟上的資料夾",
+    "recycleBin": "垃圾桶",
+    "confirmRecycleDesc": "{{count}} 個檔案（{{size}}）將移至垃圾桶。"
+  },
+  "emptyFolders": {
+    "excludePatterns": "依名稱排除資料夾，包括外接磁碟上的資料夾",
+    "recycleBin": "垃圾桶",
+    "confirmRecycleDesc": "{{count}} 個空白資料夾將移至垃圾桶。"
+  },
+  "largeFiles": {
+    "excludePatterns": "依名稱排除資料夾，包括外接磁碟上的資料夾",
+    "recycleBin": "垃圾桶",
+    "confirmRecycleDesc": "{{count}} 個檔案（{{size}}）將移至垃圾桶。"
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "垃圾桶"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "垃圾桶"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "每天上午 8 點清理系統、瀏覽器與垃圾桶",
+      "monthlyDeepMaintenanceDescription": "每月 1 日上午 10 點進行完整清理與軟體更新"
+    },
+    "dialog": {
+      "autoApplyDescription": "自動清理檔案並安裝更新，無需確認。"
+    },
+    "advanced": {
+      "workflowHint": "工作會由上而下執行。類別限制僅適用於之後符合條件的掃描結果。垃圾桶工作會套用至整個垃圾桶。"
+    }
+  },
+  "downloads": {
+    "safety": "這些是您的個人檔案。不會自動選取任何項目。只有您選擇的檔案會移至垃圾桶。",
+    "binSpace": "清空垃圾桶後即可釋放磁碟空間。"
+  },
+  "history": {
+    "emptyStateDescription": "在系統清理工具中清理檔案，或在隱私防護中套用設定，即可在此查看您的活動。",
+    "recovery": {
+      "limits": "macOS 不提供系統設定的自動還原功能。永久刪除的檔案也無法在此復原。",
+      "backups": "備份檔案",
+      "removeDescription": "要從本機歷程記錄中移除此復原記錄嗎？您的設定與備份檔案將會保留。"
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "備份檔案"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu 每 30 分鐘會回報您 Mac 的防火牆、磁碟加密、軟體更新及其他安全性設定。"
+  },
+  "updates": {
+    "pageDescription": "讓 Mac 上的軟體保持在最新狀態"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "讀數取決於 Mac 上可用的感測器。磁碟溫度會顯示在磁碟健康狀態下。"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "パーソナライズド広告と App Store の提案を管理します",
+      "searchLabel": "Safari と Spotlight",
+      "searchDescription": "検索候補とページの先読みを管理します",
+      "syncDescription": "Handoff、iCloud 分析、Safari タブの同期を管理します",
+      "servicesLabel": "共有",
+      "servicesDescription": "AirDrop で Mac を検出できる相手を選択します",
+      "aiDescription": "Siri、音声入力、Apple Intelligence を管理します",
+      "browserLabel": "ブラウザーのプライバシー",
+      "browserDescription": "Safari のプライバシー設定とブラウザーデータの報告を確認します",
+      "kernelLabel": "システムセキュリティ",
+      "kernelDescription": "Gatekeeper、リモート Apple イベント、ネットワークスリープ解除、ログイン設定を確認します",
+      "networkDescription": "アプリケーションファイアウォール、ステルスモード、IP 転送を管理します"
+    },
+    "privacy": {
+      "applyFailedDescription": "エラーの詳細を確認し、求められた場合は macOS のパスワードプロンプトを承認してください。",
+      "ipcCallFailed": "Kudu はプライバシー設定を適用できませんでした。"
+    },
+    "serviceManager": {
+      "pageDescription": "Mac 上のバックグラウンドサービスを確認して管理します",
+      "emptyStateTitle": "バックグラウンドサービスをスキャン",
+      "emptyStateDescription": "launchd に登録されているサードパーティ製サービスを確認します。"
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Mac にログインしたときに Kudu を開きます",
+    "backupFolderDesc": "バックアップファイルを確認するときに、Recovery Centre はこのフォルダーを開きます。別のフォルダーを選択しても、既存のファイルは現在の場所に残ります。",
+    "protectRecycleBinLabel": "ゴミ箱を保護",
+    "protectRecycleBinDesc": "クリーニング時にゴミ箱をスキップして、削除したファイルを引き続き復元できるようにします"
+  },
+  "startup": {
+    "confirmRemoveDescription": "このスタートアップ項目は完全に削除されます。ログイン時にこのプログラムは起動しなくなります。"
+  },
+  "cleaner": {
+    "categoryRecycleBin": "ゴミ箱"
+  },
+  "duplicates": {
+    "excludePatterns": "外部ドライブ上のフォルダーを含め、名前でフォルダーを除外します",
+    "recycleBin": "ゴミ箱",
+    "confirmRecycleDesc": "{{count}} 個のファイル（{{size}}）がゴミ箱に移動されます。"
+  },
+  "emptyFolders": {
+    "excludePatterns": "外部ドライブ上のフォルダーを含め、名前でフォルダーを除外します",
+    "recycleBin": "ゴミ箱",
+    "confirmRecycleDesc": "{{count}} 個の空のフォルダーがゴミ箱に移動されます。"
+  },
+  "largeFiles": {
+    "excludePatterns": "外部ドライブ上のフォルダーを含め、名前でフォルダーを除外します",
+    "recycleBin": "ゴミ箱",
+    "confirmRecycleDesc": "{{count}} 個のファイル（{{size}}）がゴミ箱に移動されます。"
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "ゴミ箱"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "ゴミ箱"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "毎日午前 8 時にシステム、ブラウザー、ゴミ箱を実行",
+      "monthlyDeepMaintenanceDescription": "毎月 1 日の午前 10 時に完全なクリーンアップとソフトウェア更新を実行"
+    },
+    "dialog": {
+      "autoApplyDescription": "確認なしでファイルを自動的にクリーンアップし、更新をインストールします。"
+    },
+    "advanced": {
+      "workflowHint": "タスクは上から下へ順に実行されます。カテゴリの制限は、今後一致するスキャン結果にのみ適用されます。ゴミ箱タスクはゴミ箱全体に適用されます。"
+    }
+  },
+  "downloads": {
+    "safety": "これらは個人用ファイルです。自動的には何も選択されません。選択したファイルだけがゴミ箱に移動されます。",
+    "binSpace": "ゴミ箱を空にするとディスク領域が解放されます。"
+  },
+  "history": {
+    "emptyStateDescription": "System Cleaner でファイルをクリーンアップするか、Privacy Shield で設定を適用すると、ここにアクティビティが表示されます。",
+    "recovery": {
+      "limits": "macOS ではシステム設定の自動復元は利用できません。完全に削除されたファイルはここでは復元できません。",
+      "backups": "バックアップファイル",
+      "removeDescription": "この復元記録をローカル履歴から削除しますか？設定とバックアップファイルは保持されます。"
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "バックアップファイル"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu は 30 分ごとに、Mac のファイアウォール、ディスク暗号化、ソフトウェア更新、その他のセキュリティ設定を報告します。"
+  },
+  "updates": {
+    "pageDescription": "Mac 上のソフトウェアを最新の状態に保ちます"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "表示される値は、Mac で利用可能なセンサーによって異なります。ドライブの温度は Disk Health に表示されます。"
+    }
+  }
+}
