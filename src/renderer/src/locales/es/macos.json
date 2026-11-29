@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Gestiona los anuncios personalizados y las sugerencias de App Store",
+      "searchLabel": "Safari y Spotlight",
+      "searchDescription": "Gestiona las sugerencias de búsqueda y la precarga de páginas",
+      "syncDescription": "Gestiona Handoff, los análisis de iCloud y la sincronización de pestañas de Safari",
+      "servicesLabel": "Compartir",
+      "servicesDescription": "Elige quién puede descubrir tu Mac con AirDrop",
+      "aiDescription": "Gestiona Siri, Dictado y Apple Intelligence",
+      "browserLabel": "Privacidad del navegador",
+      "browserDescription": "Revisa la configuración de privacidad de Safari y los informes de datos del navegador",
+      "kernelLabel": "Seguridad del sistema",
+      "kernelDescription": "Revisa Gatekeeper, los eventos remotos de Apple, la activación de red y la configuración de inicio de sesión",
+      "networkDescription": "Gestiona el firewall de aplicaciones, el modo oculto y el reenvío de IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Consulta los detalles del error y aprueba la solicitud de contraseña de macOS si se te pide.",
+      "ipcCallFailed": "Kudu no pudo aplicar la configuración de privacidad."
+    },
+    "serviceManager": {
+      "pageDescription": "Revisa y gestiona los servicios en segundo plano de tu Mac",
+      "emptyStateTitle": "Analizar servicios en segundo plano",
+      "emptyStateDescription": "Revisa los servicios de terceros registrados con launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Abrir Kudu al iniciar sesión en tu Mac",
+    "backupFolderDesc": "El Centro de recuperación abre esta carpeta cuando revisas los archivos de copia de seguridad. Si eliges una carpeta diferente, los archivos existentes permanecerán donde están.",
+    "protectRecycleBinLabel": "Proteger la Papelera",
+    "protectRecycleBinDesc": "Omitir la Papelera durante la limpieza para que aún puedas recuperar los archivos eliminados"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Esto eliminará permanentemente esta entrada de inicio. El programa ya no se abrirá cuando inicies sesión."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Papelera"
+  },
+  "duplicates": {
+    "excludePatterns": "Excluir carpetas por nombre, incluidas las de unidades externas",
+    "recycleBin": "Papelera",
+    "confirmRecycleDesc": "{{count}} archivos ({{size}}) se moverán a la Papelera."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Excluir carpetas por nombre, incluidas las de unidades externas",
+    "recycleBin": "Papelera",
+    "confirmRecycleDesc": "{{count}} carpetas vacías se moverán a la Papelera."
+  },
+  "largeFiles": {
+    "excludePatterns": "Excluir carpetas por nombre, incluidas las de unidades externas",
+    "recycleBin": "Papelera",
+    "confirmRecycleDesc": "{{count}} archivos ({{size}}) se moverán a la Papelera."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Papelera"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Papelera"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistema, navegadores y Papelera todos los días a las 8:00",
+      "monthlyDeepMaintenanceDescription": "Limpieza completa y actualizaciones de software el día 1 a las 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Limpiar archivos e instalar actualizaciones automáticamente sin confirmación."
+    },
+    "advanced": {
+      "workflowHint": "Las tareas se ejecutan de arriba abajo. Una restricción de categoría solo se aplica a futuros resultados de análisis coincidentes. La tarea de la Papelera se aplica a toda la Papelera."
+    }
+  },
+  "downloads": {
+    "safety": "Estos son tus archivos personales. No se selecciona nada automáticamente. Solo los archivos que elijas se moverán a la Papelera.",
+    "binSpace": "El espacio en disco se libera cuando vacías la Papelera."
+  },
+  "history": {
+    "emptyStateDescription": "Limpia archivos en el Limpiador del sistema o aplica configuraciones en Escudo de privacidad para ver aquí tu actividad.",
+    "recovery": {
+      "limits": "La restauración automática de la configuración del sistema no está disponible en macOS. Los archivos eliminados permanentemente no se pueden recuperar aquí.",
+      "backups": "Archivos de copia de seguridad",
+      "removeDescription": "¿Quitar este registro de recuperación del historial local? Se conservarán tu configuración y tus archivos de copia de seguridad."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Archivos de copia de seguridad"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu informa sobre el firewall, el cifrado de disco, las actualizaciones de software y otras configuraciones de seguridad de tu Mac cada 30 minutos."
+  },
+  "updates": {
+    "pageDescription": "Mantén actualizado el software de tu Mac"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Las lecturas dependen de los sensores disponibles en tu Mac. Las temperaturas de las unidades aparecen en Estado del disco."
+    }
+  }
+}

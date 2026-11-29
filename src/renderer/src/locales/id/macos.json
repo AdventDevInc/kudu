@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Kelola iklan yang dipersonalisasi dan saran App Store",
+      "searchLabel": "Safari & Spotlight",
+      "searchDescription": "Kelola saran pencarian dan pramuat halaman",
+      "syncDescription": "Kelola Handoff, analitik iCloud, dan sinkronisasi tab Safari",
+      "servicesLabel": "Berbagi",
+      "servicesDescription": "Pilih siapa yang dapat menemukan Mac Anda dengan AirDrop",
+      "aiDescription": "Kelola Siri, Dikte, dan Apple Intelligence",
+      "browserLabel": "Privasi Browser",
+      "browserDescription": "Tinjau pengaturan privasi Safari dan pelaporan data browser",
+      "kernelLabel": "Keamanan Sistem",
+      "kernelDescription": "Tinjau Gatekeeper, peristiwa Apple jarak jauh, aktivasi jaringan, dan pengaturan masuk",
+      "networkDescription": "Kelola firewall aplikasi, mode siluman, dan penerusan IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Periksa detail kesalahan dan setujui permintaan kata sandi macOS jika diminta.",
+      "ipcCallFailed": "Kudu tidak dapat menerapkan pengaturan privasi."
+    },
+    "serviceManager": {
+      "pageDescription": "Tinjau dan kelola layanan latar belakang di Mac Anda",
+      "emptyStateTitle": "Pindai Layanan Latar Belakang",
+      "emptyStateDescription": "Tinjau layanan pihak ketiga yang terdaftar dengan launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Buka Kudu saat Anda masuk ke Mac",
+    "backupFolderDesc": "Pusat Pemulihan membuka folder ini saat Anda meninjau file cadangan. Memilih folder lain akan membiarkan file yang ada tetap di lokasinya.",
+    "protectRecycleBinLabel": "Lindungi Trash",
+    "protectRecycleBinDesc": "Lewati Trash saat pembersihan agar Anda tetap dapat memulihkan file yang dihapus"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Ini akan menghapus entri startup ini secara permanen. Program tidak akan lagi dibuka saat Anda masuk."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Trash"
+  },
+  "duplicates": {
+    "excludePatterns": "Kecualikan folder berdasarkan nama, termasuk pada drive eksternal",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} file ({{size}}) akan dipindahkan ke Trash."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Kecualikan folder berdasarkan nama, termasuk pada drive eksternal",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} folder kosong akan dipindahkan ke Trash."
+  },
+  "largeFiles": {
+    "excludePatterns": "Kecualikan folder berdasarkan nama, termasuk pada drive eksternal",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} file ({{size}}) akan dipindahkan ke Trash."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Trash"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Trash"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistem, browser, dan Trash setiap hari pukul 08.00",
+      "monthlyDeepMaintenanceDescription": "Pembersihan penuh dan pembaruan perangkat lunak pada tanggal 1 pukul 10.00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Bersihkan file dan instal pembaruan secara otomatis tanpa konfirmasi."
+    },
+    "advanced": {
+      "workflowHint": "Tugas dijalankan dari atas ke bawah. Pembatasan kategori hanya berlaku untuk hasil pemindaian yang cocok berikutnya. Tugas Trash berlaku untuk seluruh Trash."
+    }
+  },
+  "downloads": {
+    "safety": "Ini adalah file pribadi Anda. Tidak ada yang dipilih secara otomatis. Hanya file yang Anda pilih yang akan dipindahkan ke Trash.",
+    "binSpace": "Ruang disk akan dibebaskan saat Anda mengosongkan Trash."
+  },
+  "history": {
+    "emptyStateDescription": "Bersihkan file di Pembersih Sistem atau terapkan pengaturan di Privacy Shield untuk melihat aktivitas Anda di sini.",
+    "recovery": {
+      "limits": "Pemulihan otomatis pengaturan sistem tidak tersedia di macOS. File yang dihapus secara permanen tidak dapat dipulihkan di sini.",
+      "backups": "File cadangan",
+      "removeDescription": "Hapus catatan pemulihan ini dari riwayat lokal? Pengaturan dan file cadangan Anda akan tetap disimpan."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "File cadangan"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu melaporkan firewall, enkripsi disk, pembaruan perangkat lunak, dan pengaturan keamanan lainnya di Mac Anda setiap 30 menit."
+  },
+  "updates": {
+    "pageDescription": "Jaga agar perangkat lunak di Mac Anda tetap terbaru"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Pembacaan bergantung pada sensor yang tersedia di Mac Anda. Suhu drive ditampilkan di Kesehatan Disk."
+    }
+  }
+}

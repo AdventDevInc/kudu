@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Administrer personlige annoncer og forslag i App Store",
+      "searchLabel": "Safari og Spotlight",
+      "searchDescription": "Administrer søgeforslag og forudindlæsning af sider",
+      "syncDescription": "Administrer Handoff, iCloud-analyse og synkronisering af Safari-faner",
+      "servicesLabel": "Deling",
+      "servicesDescription": "Vælg, hvem der kan finde din Mac med AirDrop",
+      "aiDescription": "Administrer Siri, Diktering og Apple Intelligence",
+      "browserLabel": "Browserbeskyttelse",
+      "browserDescription": "Gennemgå Safari-indstillinger for anonymitet og rapportering af browserdata",
+      "kernelLabel": "Systemsikkerhed",
+      "kernelDescription": "Gennemgå Gatekeeper, eksterne Apple-begivenheder, netværksaktivering og loginindstillinger",
+      "networkDescription": "Administrer programfirewall, stealth-tilstand og IP-videresendelse"
+    },
+    "privacy": {
+      "applyFailedDescription": "Kontrollér fejloplysningerne, og godkend macOS-adgangskodeprompten, hvis du bliver bedt om det.",
+      "ipcCallFailed": "Kudu kunne ikke anvende indstillingerne for anonymitet."
+    },
+    "serviceManager": {
+      "pageDescription": "Gennemgå og administrer baggrundstjenester på din Mac",
+      "emptyStateTitle": "Scan baggrundstjenester",
+      "emptyStateDescription": "Gennemgå tredjepartstjenester, der er registreret med launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Åbn Kudu, når du logger ind på din Mac",
+    "backupFolderDesc": "Recovery Centre åbner denne mappe, når du gennemgår sikkerhedskopifiler. Hvis du vælger en anden mappe, bliver eksisterende filer liggende, hvor de er.",
+    "protectRecycleBinLabel": "Beskyt Papirkurv",
+    "protectRecycleBinDesc": "Spring Papirkurv over under rensning, så du stadig kan gendanne slettede filer"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Dette vil permanent fjerne dette startelement. Programmet åbnes ikke længere, når du logger ind."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Papirkurv"
+  },
+  "duplicates": {
+    "excludePatterns": "Udelad mapper efter navn, også på eksterne drev",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttes til Papirkurv."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Udelad mapper efter navn, også på eksterne drev",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} tomme mapper flyttes til Papirkurv."
+  },
+  "largeFiles": {
+    "excludePatterns": "Udelad mapper efter navn, også på eksterne drev",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttes til Papirkurv."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Papirkurv"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Papirkurv"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, browsere og Papirkurv dagligt kl. 08.00",
+      "monthlyDeepMaintenanceDescription": "Fuld rensning og softwareopdateringer den 1. kl. 10.00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Rens automatisk filer, og installer opdateringer uden bekræftelse."
+    },
+    "advanced": {
+      "workflowHint": "Opgaver køres fra top til bund. En kategoribegrænsning gælder kun for fremtidige matchende scanningsresultater. Papirkurv-opgaven gælder for hele Papirkurv."
+    }
+  },
+  "downloads": {
+    "safety": "Dette er dine personlige filer. Intet vælges automatisk. Kun de filer, du vælger, flyttes til Papirkurv.",
+    "binSpace": "Diskplads frigøres, når du tømmer Papirkurv."
+  },
+  "history": {
+    "emptyStateDescription": "Rens filer i System Cleaner, eller anvend indstillinger i Privacy Shield for at se din aktivitet her.",
+    "recovery": {
+      "limits": "Automatisk gendannelse af systemindstillinger er ikke tilgængelig på macOS. Permanent slettede filer kan ikke gendannes her.",
+      "backups": "Sikkerhedskopifiler",
+      "removeDescription": "Fjern denne gendannelsespost fra den lokale historik? Dine indstillinger og sikkerhedskopifiler bevares."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Sikkerhedskopifiler"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu rapporterer om din Macs firewall, diskkryptering, softwareopdateringer og andre sikkerhedsindstillinger hvert 30. minut."
+  },
+  "updates": {
+    "pageDescription": "Hold softwaren på din Mac opdateret"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Målingerne afhænger af de sensorer, der er tilgængelige på din Mac. Drevtemperaturer vises under Disk Health."
+    }
+  }
+}

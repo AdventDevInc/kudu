@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Személyre szabott hirdetések és App Store-javaslatok kezelése",
+      "searchLabel": "Safari és Spotlight",
+      "searchDescription": "Keresési javaslatok és oldal-előtöltés kezelése",
+      "syncDescription": "A Handoff, az iCloud-elemzések és a Safari lapok szinkronizálásának kezelése",
+      "servicesLabel": "Megosztás",
+      "servicesDescription": "Válassza ki, hogy ki fedezheti fel a Macjét az AirDrop segítségével",
+      "aiDescription": "A Siri, a Diktálás és az Apple Intelligence kezelése",
+      "browserLabel": "Böngészőadatvédelem",
+      "browserDescription": "A Safari adatvédelmi beállításainak és a böngészőadat-jelentéseknek az áttekintése",
+      "kernelLabel": "Rendszerbiztonság",
+      "kernelDescription": "A Gatekeeper, a távoli Apple-események, a hálózati ébresztés és a bejelentkezési beállítások áttekintése",
+      "networkDescription": "Az alkalmazásfal, a lopakodó mód és az IP-továbbítás kezelése"
+    },
+    "privacy": {
+      "applyFailedDescription": "Ellenőrizze a hiba részleteit, és ha szükséges, hagyja jóvá a macOS jelszókérését.",
+      "ipcCallFailed": "A Kudu nem tudta alkalmazni az adatvédelmi beállításokat."
+    },
+    "serviceManager": {
+      "pageDescription": "A Macen futó háttérszolgáltatások áttekintése és kezelése",
+      "emptyStateTitle": "Háttérszolgáltatások vizsgálata",
+      "emptyStateDescription": "A launchd szolgáltatásban regisztrált külső szolgáltatások áttekintése."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "A Kudu megnyitása, amikor bejelentkezik a Macre",
+    "backupFolderDesc": "A Helyreállítási központ ezt a mappát nyitja meg, amikor áttekinti a biztonsági mentési fájlokat. Másik mappa kiválasztása esetén a meglévő fájlok a jelenlegi helyükön maradnak.",
+    "protectRecycleBinLabel": "Kuka védelme",
+    "protectRecycleBinDesc": "A Kuka kihagyása tisztítás közben, hogy a törölt fájlokat továbbra is helyre lehessen állítani"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Ez véglegesen eltávolítja ezt az automatikusan induló bejegyzést. A program többé nem nyílik meg, amikor bejelentkezik."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Kuka"
+  },
+  "duplicates": {
+    "excludePatterns": "Mappák kizárása név alapján, beleértve a külső meghajtókon lévőket is",
+    "recycleBin": "Kuka",
+    "confirmRecycleDesc": "{{count}} fájl ({{size}}) a Kukába kerül."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Mappák kizárása név alapján, beleértve a külső meghajtókon lévőket is",
+    "recycleBin": "Kuka",
+    "confirmRecycleDesc": "{{count}} üres mappa a Kukába kerül."
+  },
+  "largeFiles": {
+    "excludePatterns": "Mappák kizárása név alapján, beleértve a külső meghajtókon lévőket is",
+    "recycleBin": "Kuka",
+    "confirmRecycleDesc": "{{count}} fájl ({{size}}) a Kukába kerül."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Kuka"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Kuka"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Rendszer, böngészők és Kuka naponta 8:00-kor",
+      "monthlyDeepMaintenanceDescription": "Teljes tisztítás és szoftverfrissítések minden hónap 1-jén 10:00-kor"
+    },
+    "dialog": {
+      "autoApplyDescription": "Fájlok automatikus tisztítása és frissítések telepítése megerősítés nélkül."
+    },
+    "advanced": {
+      "workflowHint": "A feladatok fentről lefelé futnak. A kategóriakorlátozás csak a jövőbeli, egyező vizsgálati eredményekre vonatkozik. A Kuka feladat a teljes Kukára vonatkozik."
+    }
+  },
+  "downloads": {
+    "safety": "Ezek az Ön személyes fájljai. Semmi sincs automatikusan kijelölve. Csak az Ön által kiválasztott fájlok kerülnek a Kukába.",
+    "binSpace": "A lemezterület a Kuka ürítésekor szabadul fel."
+  },
+  "history": {
+    "emptyStateDescription": "Tisztítson fájlokat a Rendszertisztítóban, vagy alkalmazzon beállításokat az Adatvédelmi pajzsban, hogy itt lássa a tevékenységét.",
+    "recovery": {
+      "limits": "A rendszerbeállítások automatikus visszaállítása macOS rendszeren nem érhető el. A véglegesen törölt fájlok itt nem állíthatók helyre.",
+      "backups": "Biztonsági mentési fájlok",
+      "removeDescription": "Eltávolítja ezt a helyreállítási bejegyzést a helyi előzményekből? A beállításai és a biztonsági mentési fájlok megmaradnak."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Biztonsági mentési fájlok"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "A Kudu 30 percenként jelentést küld a Mac tűzfaláról, lemeztitkosításáról, szoftverfrissítéseiről és egyéb biztonsági beállításairól."
+  },
+  "updates": {
+    "pageDescription": "Tartsa naprakészen a Macen lévő szoftvereket"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Az értékek a Macen elérhető érzékelőktől függenek. A meghajtó hőmérsékletei a Lemez állapota alatt jelennek meg."
+    }
+  }
+}

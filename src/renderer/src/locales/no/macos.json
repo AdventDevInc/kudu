@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Administrer personlig tilpassede annonser og App Store-forslag",
+      "searchLabel": "Safari og Spotlight",
+      "searchDescription": "Administrer søkeforslag og forhåndslasting av sider",
+      "syncDescription": "Administrer Handoff, iCloud-analyse og synkronisering av Safari-faner",
+      "servicesLabel": "Deling",
+      "servicesDescription": "Velg hvem som kan oppdage Mac-en din med AirDrop",
+      "aiDescription": "Administrer Siri, Diktering og Apple Intelligence",
+      "browserLabel": "Personvern i nettleser",
+      "browserDescription": "Se gjennom personverninnstillinger i Safari og rapportering av nettleserdata",
+      "kernelLabel": "Systemsikkerhet",
+      "kernelDescription": "Se gjennom Gatekeeper, eksterne Apple-hendelser, nettverksvekking og innloggingsinnstillinger",
+      "networkDescription": "Administrer programbrannmuren, stealth-modus og IP-videresending"
+    },
+    "privacy": {
+      "applyFailedDescription": "Kontroller feildetaljene og godkjenn passordforespørselen fra macOS hvis du blir bedt om det.",
+      "ipcCallFailed": "Kudu kunne ikke bruke personverninnstillingene."
+    },
+    "serviceManager": {
+      "pageDescription": "Se gjennom og administrer bakgrunnstjenester på Mac-en din",
+      "emptyStateTitle": "Skann bakgrunnstjenester",
+      "emptyStateDescription": "Se gjennom tredjepartstjenester som er registrert med launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Åpne Kudu når du logger på Mac-en din",
+    "backupFolderDesc": "Gjenopprettingssenter åpner denne mappen når du ser gjennom sikkerhetskopifiler. Hvis du velger en annen mappe, blir eksisterende filer liggende der de er.",
+    "protectRecycleBinLabel": "Beskytt Papirkurv",
+    "protectRecycleBinDesc": "Hopp over Papirkurv under opprydding, slik at du fortsatt kan gjenopprette slettede filer"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Dette vil fjerne denne oppstartsoppføringen permanent. Programmet vil ikke lenger åpnes når du logger på."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Papirkurv"
+  },
+  "duplicates": {
+    "excludePatterns": "Utelat mapper etter navn, også på eksterne stasjoner",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttes til Papirkurv."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Utelat mapper etter navn, også på eksterne stasjoner",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} tomme mapper flyttes til Papirkurv."
+  },
+  "largeFiles": {
+    "excludePatterns": "Utelat mapper etter navn, også på eksterne stasjoner",
+    "recycleBin": "Papirkurv",
+    "confirmRecycleDesc": "{{count}} filer ({{size}}) flyttes til Papirkurv."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Papirkurv"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Papirkurv"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, nettlesere og Papirkurv daglig kl. 08.00",
+      "monthlyDeepMaintenanceDescription": "Full opprydding og programvareoppdateringer den 1. hver måned kl. 10.00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Rydd opp i filer og installer oppdateringer automatisk uten bekreftelse."
+    },
+    "advanced": {
+      "workflowHint": "Oppgaver kjøres fra topp til bunn. En kategoribegrensning gjelder bare for fremtidige samsvarende skanneresultater. Oppgaven for Papirkurv gjelder hele Papirkurv."
+    }
+  },
+  "downloads": {
+    "safety": "Dette er dine personlige filer. Ingenting velges automatisk. Bare filene du velger, flyttes til Papirkurv.",
+    "binSpace": "Diskplass frigjøres når du tømmer Papirkurv."
+  },
+  "history": {
+    "emptyStateDescription": "Rydd opp i filer i System Cleaner eller bruk innstillinger i Privacy Shield for å se aktiviteten din her.",
+    "recovery": {
+      "limits": "Automatisk gjenoppretting av systeminnstillinger er ikke tilgjengelig på macOS. Filer som er slettet permanent, kan ikke gjenopprettes her.",
+      "backups": "Sikkerhetskopifiler",
+      "removeDescription": "Fjerne denne gjenopprettingsoppføringen fra lokal historikk? Innstillingene og sikkerhetskopifilene dine beholdes."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Sikkerhetskopifiler"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu rapporterer om Mac-ens brannmur, diskkryptering, programvareoppdateringer og andre sikkerhetsinnstillinger hvert 30. minutt."
+  },
+  "updates": {
+    "pageDescription": "Hold programvaren på Mac-en din oppdatert"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Målingene avhenger av sensorene som er tilgjengelige på Mac-en din. Stasjonstemperaturer vises under Disk Health."
+    }
+  }
+}

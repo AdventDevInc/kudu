@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "ניהול פרסומות מותאמות אישית והצעות ב-App Store",
+      "searchLabel": "Safari ו-Spotlight",
+      "searchDescription": "ניהול הצעות חיפוש וטעינה מראש של דפים",
+      "syncDescription": "ניהול Handoff, ניתוחי iCloud וסנכרון כרטיסיות Safari",
+      "servicesLabel": "שיתוף",
+      "servicesDescription": "בחרו מי יוכל לגלות את ה-Mac שלכם באמצעות AirDrop",
+      "aiDescription": "ניהול Siri, הכתבה ו-Apple Intelligence",
+      "browserLabel": "פרטיות הדפדפן",
+      "browserDescription": "סקירת הגדרות הפרטיות של Safari ודיווח נתוני הדפדפן",
+      "kernelLabel": "אבטחת המערכת",
+      "kernelDescription": "סקירת Gatekeeper, אירועי Apple מרחוק, התעוררות דרך הרשת והגדרות ההתחברות",
+      "networkDescription": "ניהול חומת האש של היישומים, מצב הסתרה והעברת IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "בדקו את פרטי השגיאה ואשרו את בקשת הסיסמה של macOS אם תתבקשו.",
+      "ipcCallFailed": "Kudu לא הצליח להחיל את הגדרות הפרטיות."
+    },
+    "serviceManager": {
+      "pageDescription": "סקירה וניהול של שירותי רקע ב-Mac שלכם",
+      "emptyStateTitle": "סריקת שירותי רקע",
+      "emptyStateDescription": "סקירת שירותים של צד שלישי הרשומים ב-launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "פתיחת Kudu בעת הכניסה ל-Mac שלכם",
+    "backupFolderDesc": "מרכז השחזור פותח תיקייה זו כאשר אתם סוקרים קובצי גיבוי. בחירה בתיקייה אחרת תשאיר את הקבצים הקיימים במיקומם.",
+    "protectRecycleBinLabel": "הגנה על האשפה",
+    "protectRecycleBinDesc": "דילוג על האשפה במהלך הניקוי כדי שעדיין תוכלו לשחזר קבצים שנמחקו"
+  },
+  "startup": {
+    "confirmRemoveDescription": "פעולה זו תסיר לצמיתות את פריט ההפעלה הזה. התוכנית לא תיפתח עוד בעת הכניסה."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "אשפה"
+  },
+  "duplicates": {
+    "excludePatterns": "החרגת תיקיות לפי שם, כולל בכוננים חיצוניים",
+    "recycleBin": "אשפה",
+    "confirmRecycleDesc": "{{count}} קבצים ({{size}}) יועברו לאשפה."
+  },
+  "emptyFolders": {
+    "excludePatterns": "החרגת תיקיות לפי שם, כולל בכוננים חיצוניים",
+    "recycleBin": "אשפה",
+    "confirmRecycleDesc": "{{count}} תיקיות ריקות יועברו לאשפה."
+  },
+  "largeFiles": {
+    "excludePatterns": "החרגת תיקיות לפי שם, כולל בכוננים חיצוניים",
+    "recycleBin": "אשפה",
+    "confirmRecycleDesc": "{{count}} קבצים ({{size}}) יועברו לאשפה."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "אשפה"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "אשפה"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "מערכת, דפדפנים ואשפה מדי יום בשעה 8:00",
+      "monthlyDeepMaintenanceDescription": "ניקוי מלא ועדכוני תוכנה ב-1 בכל חודש בשעה 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "ניקוי קבצים והתקנת עדכונים באופן אוטומטי ללא אישור."
+    },
+    "advanced": {
+      "workflowHint": "המשימות פועלות מלמעלה למטה. הגבלת קטגוריה חלה רק על תוצאות סריקה תואמות עתידיות. משימת האשפה חלה על כל האשפה."
+    }
+  },
+  "downloads": {
+    "safety": "אלה הקבצים האישיים שלכם. שום דבר לא נבחר באופן אוטומטי. רק הקבצים שתבחרו יועברו לאשפה.",
+    "binSpace": "שטח דיסק מתפנה כאשר מרוקנים את האשפה."
+  },
+  "history": {
+    "emptyStateDescription": "נקו קבצים במנקה המערכת או החילו הגדרות במגן הפרטיות כדי לראות כאן את הפעילות שלכם.",
+    "recovery": {
+      "limits": "שחזור אוטומטי של הגדרות מערכת אינו זמין ב-macOS. לא ניתן לשחזר כאן קבצים שנמחקו לצמיתות.",
+      "backups": "קובצי גיבוי",
+      "removeDescription": "להסיר את רשומת השחזור הזו מההיסטוריה המקומית? ההגדרות וקובצי הגיבוי שלכם יישמרו."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "קובצי גיבוי"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu מדווח על חומת האש, הצפנת הדיסק, עדכוני התוכנה והגדרות אבטחה אחרות של ה-Mac שלכם כל 30 דקות."
+  },
+  "updates": {
+    "pageDescription": "שמירה על עדכניות התוכנה ב-Mac שלכם"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "הקריאות תלויות בחיישנים הזמינים ב-Mac שלכם. טמפרטורות כוננים מופיעות תחת תקינות הדיסק."
+    }
+  }
+}

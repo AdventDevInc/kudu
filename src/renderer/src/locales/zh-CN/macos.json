@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "管理个性化广告和 App Store 建议",
+      "searchLabel": "Safari 与 Spotlight",
+      "searchDescription": "管理搜索建议和页面预加载",
+      "syncDescription": "管理 Handoff、iCloud 分析和 Safari 标签页同步",
+      "servicesLabel": "共享",
+      "servicesDescription": "选择谁可以通过 AirDrop 发现您的 Mac",
+      "aiDescription": "管理 Siri、听写和 Apple Intelligence",
+      "browserLabel": "浏览器隐私",
+      "browserDescription": "查看 Safari 隐私设置和浏览器数据报告",
+      "kernelLabel": "系统安全",
+      "kernelDescription": "查看 Gatekeeper、远程 Apple 事件、网络唤醒和登录设置",
+      "networkDescription": "管理应用程序防火墙、隐身模式和 IP 转发"
+    },
+    "privacy": {
+      "applyFailedDescription": "请检查错误详情，并在需要时批准 macOS 密码提示。",
+      "ipcCallFailed": "Kudu 无法应用隐私设置。"
+    },
+    "serviceManager": {
+      "pageDescription": "查看并管理 Mac 上的后台服务",
+      "emptyStateTitle": "扫描后台服务",
+      "emptyStateDescription": "查看已向 launchd 注册的第三方服务。"
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "登录 Mac 时打开 Kudu",
+    "backupFolderDesc": "恢复中心会在您查看备份文件时打开此文件夹。选择其他文件夹不会移动现有文件。",
+    "protectRecycleBinLabel": "保护废纸篓",
+    "protectRecycleBinDesc": "清理时跳过废纸篓，以便您仍可恢复已删除的文件"
+  },
+  "startup": {
+    "confirmRemoveDescription": "这将永久移除此启动项。登录时将不再打开该程序。"
+  },
+  "cleaner": {
+    "categoryRecycleBin": "废纸篓"
+  },
+  "duplicates": {
+    "excludePatterns": "按名称排除文件夹，包括外部驱动器上的文件夹",
+    "recycleBin": "废纸篓",
+    "confirmRecycleDesc": "{{count}} 个文件（{{size}}）将被移至废纸篓。"
+  },
+  "emptyFolders": {
+    "excludePatterns": "按名称排除文件夹，包括外部驱动器上的文件夹",
+    "recycleBin": "废纸篓",
+    "confirmRecycleDesc": "{{count}} 个空文件夹将被移至废纸篓。"
+  },
+  "largeFiles": {
+    "excludePatterns": "按名称排除文件夹，包括外部驱动器上的文件夹",
+    "recycleBin": "废纸篓",
+    "confirmRecycleDesc": "{{count}} 个文件（{{size}}）将被移至废纸篓。"
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "废纸篓"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "废纸篓"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "每天上午 8:00 清理系统、浏览器和废纸篓",
+      "monthlyDeepMaintenanceDescription": "每月 1 日上午 10:00 执行完整清理和软件更新"
+    },
+    "dialog": {
+      "autoApplyDescription": "自动清理文件并安装更新，无需确认。"
+    },
+    "advanced": {
+      "workflowHint": "任务按从上到下的顺序运行。类别限制仅适用于之后匹配到的扫描结果。废纸篓任务适用于整个废纸篓。"
+    }
+  },
+  "downloads": {
+    "safety": "这些是您的个人文件。系统不会自动选择任何内容。只有您选择的文件才会被移至废纸篓。",
+    "binSpace": "清空废纸篓后会释放磁盘空间。"
+  },
+  "history": {
+    "emptyStateDescription": "在系统清理器中清理文件，或在隐私防护中应用设置后，您的活动将显示在此处。",
+    "recovery": {
+      "limits": "macOS 不支持自动还原系统设置。已被永久删除的文件无法在此恢复。",
+      "backups": "备份文件",
+      "removeDescription": "要从本地历史记录中移除此恢复记录吗？您的设置和备份文件将会保留。"
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "备份文件"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu 每 30 分钟报告一次您的 Mac 的防火墙、磁盘加密、软件更新和其他安全设置。"
+  },
+  "updates": {
+    "pageDescription": "让 Mac 上的软件保持最新"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "读数取决于您的 Mac 上可用的传感器。驱动器温度显示在磁盘健康下。"
+    }
+  }
+}

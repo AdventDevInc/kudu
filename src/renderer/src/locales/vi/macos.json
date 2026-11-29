@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Quản lý quảng cáo được cá nhân hóa và gợi ý trên App Store",
+      "searchLabel": "Safari & Spotlight",
+      "searchDescription": "Quản lý gợi ý tìm kiếm và tải trước trang",
+      "syncDescription": "Quản lý Handoff, phân tích iCloud và đồng bộ tab Safari",
+      "servicesLabel": "Chia sẻ",
+      "servicesDescription": "Chọn ai có thể phát hiện máy Mac của bạn bằng AirDrop",
+      "aiDescription": "Quản lý Siri, Chính tả và Apple Intelligence",
+      "browserLabel": "Quyền riêng tư trình duyệt",
+      "browserDescription": "Xem lại cài đặt quyền riêng tư của Safari và báo cáo dữ liệu trình duyệt",
+      "kernelLabel": "Bảo mật hệ thống",
+      "kernelDescription": "Xem lại Gatekeeper, sự kiện Apple từ xa, đánh thức qua mạng và cài đặt đăng nhập",
+      "networkDescription": "Quản lý tường lửa ứng dụng, chế độ ẩn và chuyển tiếp IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Kiểm tra chi tiết lỗi và chấp thuận lời nhắc nhập mật khẩu macOS nếu được yêu cầu.",
+      "ipcCallFailed": "Kudu không thể áp dụng các cài đặt quyền riêng tư."
+    },
+    "serviceManager": {
+      "pageDescription": "Xem lại và quản lý các dịch vụ nền trên máy Mac của bạn",
+      "emptyStateTitle": "Quét dịch vụ nền",
+      "emptyStateDescription": "Xem lại các dịch vụ của bên thứ ba đã đăng ký với launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Mở Kudu khi bạn đăng nhập vào máy Mac",
+    "backupFolderDesc": "Trung tâm Khôi phục sẽ mở thư mục này khi bạn xem lại các tệp sao lưu. Việc chọn thư mục khác sẽ giữ nguyên các tệp hiện có ở vị trí hiện tại.",
+    "protectRecycleBinLabel": "Bảo vệ Thùng rác",
+    "protectRecycleBinDesc": "Bỏ qua Thùng rác khi dọn dẹp để bạn vẫn có thể khôi phục các tệp đã xóa"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Thao tác này sẽ xóa vĩnh viễn mục khởi động này. Chương trình sẽ không còn tự mở khi bạn đăng nhập."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Thùng rác"
+  },
+  "duplicates": {
+    "excludePatterns": "Loại trừ thư mục theo tên, kể cả trên ổ đĩa ngoài",
+    "recycleBin": "Thùng rác",
+    "confirmRecycleDesc": "{{count}} tệp ({{size}}) sẽ được chuyển vào Thùng rác."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Loại trừ thư mục theo tên, kể cả trên ổ đĩa ngoài",
+    "recycleBin": "Thùng rác",
+    "confirmRecycleDesc": "{{count}} thư mục trống sẽ được chuyển vào Thùng rác."
+  },
+  "largeFiles": {
+    "excludePatterns": "Loại trừ thư mục theo tên, kể cả trên ổ đĩa ngoài",
+    "recycleBin": "Thùng rác",
+    "confirmRecycleDesc": "{{count}} tệp ({{size}}) sẽ được chuyển vào Thùng rác."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Thùng rác"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Thùng rác"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Hệ thống, trình duyệt và Thùng rác hằng ngày lúc 8:00 sáng",
+      "monthlyDeepMaintenanceDescription": "Dọn dẹp toàn bộ và cập nhật phần mềm vào ngày 1 hằng tháng lúc 10:00 sáng"
+    },
+    "dialog": {
+      "autoApplyDescription": "Tự động dọn dẹp tệp và cài đặt bản cập nhật mà không cần xác nhận."
+    },
+    "advanced": {
+      "workflowHint": "Các tác vụ chạy từ trên xuống dưới. Giới hạn danh mục chỉ áp dụng cho các kết quả quét phù hợp trong tương lai. Tác vụ Thùng rác áp dụng cho toàn bộ Thùng rác."
+    }
+  },
+  "downloads": {
+    "safety": "Đây là các tệp cá nhân của bạn. Không có mục nào được tự động chọn. Chỉ những tệp bạn chọn mới được chuyển vào Thùng rác.",
+    "binSpace": "Dung lượng đĩa sẽ được giải phóng khi bạn làm trống Thùng rác."
+  },
+  "history": {
+    "emptyStateDescription": "Dọn dẹp tệp trong Trình dọn dẹp hệ thống hoặc áp dụng cài đặt trong Lá chắn quyền riêng tư để xem hoạt động của bạn tại đây.",
+    "recovery": {
+      "limits": "Không hỗ trợ tự động khôi phục cài đặt hệ thống trên macOS. Các tệp đã xóa vĩnh viễn không thể được khôi phục tại đây.",
+      "backups": "Tệp sao lưu",
+      "removeDescription": "Xóa bản ghi khôi phục này khỏi lịch sử cục bộ? Các cài đặt và tệp sao lưu của bạn sẽ được giữ lại."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Tệp sao lưu"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu báo cáo về tường lửa, mã hóa đĩa, cập nhật phần mềm và các cài đặt bảo mật khác trên máy Mac của bạn mỗi 30 phút."
+  },
+  "updates": {
+    "pageDescription": "Luôn cập nhật phần mềm trên máy Mac của bạn"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Các chỉ số phụ thuộc vào cảm biến có sẵn trên máy Mac của bạn. Nhiệt độ ổ đĩa được hiển thị trong Tình trạng đĩa."
+    }
+  }
+}

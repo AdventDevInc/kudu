@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Gestionați reclamele personalizate și sugestiile din App Store",
+      "searchLabel": "Safari și Spotlight",
+      "searchDescription": "Gestionați sugestiile de căutare și preîncărcarea paginilor",
+      "syncDescription": "Gestionați Handoff, analizele iCloud și sincronizarea filelor Safari",
+      "servicesLabel": "Partajare",
+      "servicesDescription": "Alegeți cine vă poate descoperi Mac-ul prin AirDrop",
+      "aiDescription": "Gestionați Siri, Dictare și Apple Intelligence",
+      "browserLabel": "Confidențialitatea browserului",
+      "browserDescription": "Revizuiți setările de confidențialitate Safari și raportarea datelor din browser",
+      "kernelLabel": "Securitatea sistemului",
+      "kernelDescription": "Revizuiți Gatekeeper, evenimentele Apple la distanță, activarea prin rețea și setările de autentificare",
+      "networkDescription": "Gestionați firewallul aplicațiilor, modul invizibil și redirecționarea IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Verificați detaliile erorii și aprobați solicitarea de parolă macOS, dacă este cerută.",
+      "ipcCallFailed": "Kudu nu a putut aplica setările de confidențialitate."
+    },
+    "serviceManager": {
+      "pageDescription": "Revizuiți și gestionați serviciile de fundal de pe Mac-ul dvs.",
+      "emptyStateTitle": "Scanați serviciile de fundal",
+      "emptyStateDescription": "Revizuiți serviciile terțe înregistrate cu launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Deschideți Kudu când vă autentificați pe Mac",
+    "backupFolderDesc": "Centrul de recuperare deschide acest folder când revizuiți fișierele de backup. Alegerea unui alt folder lasă fișierele existente în locația lor actuală.",
+    "protectRecycleBinLabel": "Protejați Coșul de gunoi",
+    "protectRecycleBinDesc": "Omiteți Coșul de gunoi în timpul curățării, astfel încât să puteți recupera în continuare fișierele șterse"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Aceasta va elimina definitiv această intrare de pornire. Programul nu va mai fi deschis când vă autentificați."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Coș de gunoi"
+  },
+  "duplicates": {
+    "excludePatterns": "Excludeți foldere după nume, inclusiv de pe unități externe",
+    "recycleBin": "Coș de gunoi",
+    "confirmRecycleDesc": "{{count}} fișiere ({{size}}) vor fi mutate în Coșul de gunoi."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Excludeți foldere după nume, inclusiv de pe unități externe",
+    "recycleBin": "Coș de gunoi",
+    "confirmRecycleDesc": "{{count}} foldere goale vor fi mutate în Coșul de gunoi."
+  },
+  "largeFiles": {
+    "excludePatterns": "Excludeți foldere după nume, inclusiv de pe unități externe",
+    "recycleBin": "Coș de gunoi",
+    "confirmRecycleDesc": "{{count}} fișiere ({{size}}) vor fi mutate în Coșul de gunoi."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Coș de gunoi"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Coș de gunoi"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Sistem, browsere și Coș de gunoi zilnic la 8:00",
+      "monthlyDeepMaintenanceDescription": "Curățare completă și actualizări software în ziua de 1 la 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Curățați automat fișierele și instalați actualizările fără confirmare."
+    },
+    "advanced": {
+      "workflowHint": "Sarcinile rulează de sus în jos. O restricție de categorie se aplică doar rezultatelor viitoare ale scanării care se potrivesc. Sarcina Coș de gunoi se aplică întregului Coș de gunoi."
+    }
+  },
+  "downloads": {
+    "safety": "Acestea sunt fișierele dvs. personale. Nimic nu este selectat automat. Doar fișierele pe care le alegeți vor fi mutate în Coșul de gunoi.",
+    "binSpace": "Spațiul pe disc este eliberat când goliți Coșul de gunoi."
+  },
+  "history": {
+    "emptyStateDescription": "Curățați fișiere în System Cleaner sau aplicați setări în Privacy Shield pentru a vă vedea activitatea aici.",
+    "recovery": {
+      "limits": "Restaurarea automată a setărilor de sistem nu este disponibilă pe macOS. Fișierele șterse definitiv nu pot fi recuperate aici.",
+      "backups": "Fișiere de backup",
+      "removeDescription": "Eliminați această înregistrare de recuperare din istoricul local? Setările și fișierele de backup vor fi păstrate."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Fișiere de backup"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu raportează la fiecare 30 de minute starea firewallului, a criptării discului, a actualizărilor software și a altor setări de securitate de pe Mac."
+  },
+  "updates": {
+    "pageDescription": "Mențineți software-ul de pe Mac actualizat"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Valorile depind de senzorii disponibili pe Mac. Temperaturile unităților apar la Sănătatea discului."
+    }
+  }
+}

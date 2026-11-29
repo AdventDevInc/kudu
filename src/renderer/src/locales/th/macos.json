@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "จัดการโฆษณาแบบปรับให้เหมาะกับคุณและคำแนะนำจาก App Store",
+      "searchLabel": "Safari และ Spotlight",
+      "searchDescription": "จัดการคำแนะนำการค้นหาและการโหลดหน้าล่วงหน้า",
+      "syncDescription": "จัดการ Handoff, การวิเคราะห์ iCloud และการซิงค์แท็บ Safari",
+      "servicesLabel": "การแชร์",
+      "servicesDescription": "เลือกผู้ที่สามารถค้นพบ Mac ของคุณด้วย AirDrop",
+      "aiDescription": "จัดการ Siri, การป้อนตามคำบอก และ Apple Intelligence",
+      "browserLabel": "ความเป็นส่วนตัวของเบราว์เซอร์",
+      "browserDescription": "ตรวจสอบการตั้งค่าความเป็นส่วนตัวของ Safari และการรายงานข้อมูลของเบราว์เซอร์",
+      "kernelLabel": "ความปลอดภัยของระบบ",
+      "kernelDescription": "ตรวจสอบ Gatekeeper, เหตุการณ์ Apple ระยะไกล, การปลุกผ่านเครือข่าย และการตั้งค่าการเข้าสู่ระบบ",
+      "networkDescription": "จัดการไฟร์วอลล์ของแอปพลิเคชัน โหมดซ่อนตัว และการส่งต่อ IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "ตรวจสอบรายละเอียดข้อผิดพลาดและอนุมัติหน้าต่างขอรหัสผ่าน macOS หากมีการร้องขอ",
+      "ipcCallFailed": "Kudu ไม่สามารถนำการตั้งค่าความเป็นส่วนตัวไปใช้ได้"
+    },
+    "serviceManager": {
+      "pageDescription": "ตรวจสอบและจัดการบริการเบื้องหลังบน Mac ของคุณ",
+      "emptyStateTitle": "สแกนบริการเบื้องหลัง",
+      "emptyStateDescription": "ตรวจสอบบริการของบุคคลที่สามที่ลงทะเบียนกับ launchd"
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "เปิด Kudu เมื่อคุณเข้าสู่ระบบบน Mac ของคุณ",
+    "backupFolderDesc": "ศูนย์การกู้คืนจะเปิดโฟลเดอร์นี้เมื่อคุณตรวจสอบไฟล์สำรอง การเลือกโฟลเดอร์อื่นจะไม่ย้ายไฟล์ที่มีอยู่เดิม",
+    "protectRecycleBinLabel": "ปกป้องถังขยะ",
+    "protectRecycleBinDesc": "ข้ามถังขยะระหว่างการล้างข้อมูล เพื่อให้คุณยังสามารถกู้คืนไฟล์ที่ลบได้"
+  },
+  "startup": {
+    "confirmRemoveDescription": "การดำเนินการนี้จะลบรายการเริ่มต้นนี้อย่างถาวร และจะไม่เปิดโปรแกรมนี้อีกเมื่อคุณเข้าสู่ระบบ"
+  },
+  "cleaner": {
+    "categoryRecycleBin": "ถังขยะ"
+  },
+  "duplicates": {
+    "excludePatterns": "ยกเว้นโฟลเดอร์ตามชื่อ รวมถึงบนไดรฟ์ภายนอก",
+    "recycleBin": "ถังขยะ",
+    "confirmRecycleDesc": "ไฟล์ {{count}} รายการ ({{size}}) จะถูกย้ายไปยังถังขยะ"
+  },
+  "emptyFolders": {
+    "excludePatterns": "ยกเว้นโฟลเดอร์ตามชื่อ รวมถึงบนไดรฟ์ภายนอก",
+    "recycleBin": "ถังขยะ",
+    "confirmRecycleDesc": "โฟลเดอร์ว่าง {{count}} โฟลเดอร์จะถูกย้ายไปยังถังขยะ"
+  },
+  "largeFiles": {
+    "excludePatterns": "ยกเว้นโฟลเดอร์ตามชื่อ รวมถึงบนไดรฟ์ภายนอก",
+    "recycleBin": "ถังขยะ",
+    "confirmRecycleDesc": "ไฟล์ {{count}} รายการ ({{size}}) จะถูกย้ายไปยังถังขยะ"
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "ถังขยะ"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "ถังขยะ"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "ระบบ เบราว์เซอร์ และถังขยะ ทุกวันเวลา 8:00 น.",
+      "monthlyDeepMaintenanceDescription": "ล้างข้อมูลทั้งหมดและอัปเดตซอฟต์แวร์ในวันที่ 1 เวลา 10:00 น."
+    },
+    "dialog": {
+      "autoApplyDescription": "ล้างไฟล์และติดตั้งการอัปเดตโดยอัตโนมัติโดยไม่ต้องยืนยัน"
+    },
+    "advanced": {
+      "workflowHint": "งานจะทำงานจากบนลงล่าง การจำกัดหมวดหมู่จะมีผลเฉพาะกับผลการสแกนที่ตรงกันในอนาคตเท่านั้น งานถังขยะจะใช้กับถังขยะทั้งหมด"
+    }
+  },
+  "downloads": {
+    "safety": "นี่คือไฟล์ส่วนตัวของคุณ จะไม่มีการเลือกโดยอัตโนมัติ เฉพาะไฟล์ที่คุณเลือกเท่านั้นที่จะถูกย้ายไปยังถังขยะ",
+    "binSpace": "พื้นที่ดิสก์จะถูกคืนเมื่อคุณล้างถังขยะ"
+  },
+  "history": {
+    "emptyStateDescription": "ล้างไฟล์ใน System Cleaner หรือใช้การตั้งค่าใน Privacy Shield เพื่อดูการทำงานของคุณที่นี่",
+    "recovery": {
+      "limits": "ไม่รองรับการกู้คืนการตั้งค่าระบบโดยอัตโนมัติบน macOS ไฟล์ที่ถูกลบอย่างถาวรจะไม่สามารถกู้คืนได้ที่นี่",
+      "backups": "ไฟล์สำรอง",
+      "removeDescription": "ลบบันทึกการกู้คืนนี้ออกจากประวัติในเครื่องหรือไม่ การตั้งค่าและไฟล์สำรองของคุณจะยังคงถูกเก็บไว้"
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "ไฟล์สำรอง"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu จะรายงานสถานะไฟร์วอลล์ การเข้ารหัสดิสก์ การอัปเดตซอฟต์แวร์ และการตั้งค่าความปลอดภัยอื่น ๆ ของ Mac ของคุณทุก 30 นาที"
+  },
+  "updates": {
+    "pageDescription": "ดูแลซอฟต์แวร์บน Mac ของคุณให้เป็นเวอร์ชันล่าสุด"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "ค่าที่อ่านได้ขึ้นอยู่กับเซ็นเซอร์ที่มีอยู่บน Mac ของคุณ อุณหภูมิของไดรฟ์จะแสดงอยู่ภายใต้สุขภาพดิสก์"
+    }
+  }
+}

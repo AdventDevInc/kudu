@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Gérez les publicités personnalisées et les suggestions de l’App Store",
+      "searchLabel": "Safari et Spotlight",
+      "searchDescription": "Gérez les suggestions de recherche et le préchargement des pages",
+      "syncDescription": "Gérez Handoff, les analyses iCloud et la synchronisation des onglets Safari",
+      "servicesLabel": "Partage",
+      "servicesDescription": "Choisissez qui peut découvrir votre Mac avec AirDrop",
+      "aiDescription": "Gérez Siri, Dictée et Apple Intelligence",
+      "browserLabel": "Confidentialité du navigateur",
+      "browserDescription": "Vérifiez les réglages de confidentialité de Safari et le signalement des données du navigateur",
+      "kernelLabel": "Sécurité du système",
+      "kernelDescription": "Vérifiez Gatekeeper, les événements Apple à distance, le réveil réseau et les réglages de connexion",
+      "networkDescription": "Gérez le pare-feu des applications, le mode furtif et le transfert IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Vérifiez les détails de l’erreur et approuvez l’invite de mot de passe macOS si elle est demandée.",
+      "ipcCallFailed": "Kudu n’a pas pu appliquer les paramètres de confidentialité."
+    },
+    "serviceManager": {
+      "pageDescription": "Vérifiez et gérez les services en arrière-plan sur votre Mac",
+      "emptyStateTitle": "Analyser les services en arrière-plan",
+      "emptyStateDescription": "Vérifiez les services tiers enregistrés auprès de launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Ouvrir Kudu lorsque vous vous connectez à votre Mac",
+    "backupFolderDesc": "Le Centre de récupération ouvre ce dossier lorsque vous consultez les fichiers de sauvegarde. Le choix d’un autre dossier laisse les fichiers existants à leur emplacement actuel.",
+    "protectRecycleBinLabel": "Protéger la corbeille",
+    "protectRecycleBinDesc": "Ignorer la corbeille pendant le nettoyage afin que vous puissiez toujours récupérer les fichiers supprimés"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Cette action supprimera définitivement cette entrée de démarrage. Le programme ne s’ouvrira plus lorsque vous vous connecterez."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Corbeille"
+  },
+  "duplicates": {
+    "excludePatterns": "Exclure les dossiers par nom, y compris sur les disques externes",
+    "recycleBin": "Corbeille",
+    "confirmRecycleDesc": "{{count}} fichiers ({{size}}) seront déplacés vers la corbeille."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Exclure les dossiers par nom, y compris sur les disques externes",
+    "recycleBin": "Corbeille",
+    "confirmRecycleDesc": "{{count}} dossiers vides seront déplacés vers la corbeille."
+  },
+  "largeFiles": {
+    "excludePatterns": "Exclure les dossiers par nom, y compris sur les disques externes",
+    "recycleBin": "Corbeille",
+    "confirmRecycleDesc": "{{count}} fichiers ({{size}}) seront déplacés vers la corbeille."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Corbeille"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Corbeille"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Système, navigateurs et corbeille chaque jour à 8 h",
+      "monthlyDeepMaintenanceDescription": "Nettoyage complet et mises à jour logicielles le 1er du mois à 10 h"
+    },
+    "dialog": {
+      "autoApplyDescription": "Nettoyer automatiquement les fichiers et installer les mises à jour sans confirmation."
+    },
+    "advanced": {
+      "workflowHint": "Les tâches s’exécutent de haut en bas. Une restriction de catégorie s’applique uniquement aux futurs résultats d’analyse correspondants. La tâche Corbeille s’applique à l’ensemble de la corbeille."
+    }
+  },
+  "downloads": {
+    "safety": "Il s’agit de vos fichiers personnels. Rien n’est sélectionné automatiquement. Seuls les fichiers que vous choisissez seront déplacés vers la corbeille.",
+    "binSpace": "L’espace disque est libéré lorsque vous videz la corbeille."
+  },
+  "history": {
+    "emptyStateDescription": "Nettoyez des fichiers dans System Cleaner ou appliquez des réglages dans Privacy Shield pour voir votre activité ici.",
+    "recovery": {
+      "limits": "La restauration automatique des paramètres système n’est pas disponible sur macOS. Les fichiers supprimés définitivement ne peuvent pas être récupérés ici.",
+      "backups": "Fichiers de sauvegarde",
+      "removeDescription": "Supprimer cet enregistrement de récupération de l’historique local ? Vos paramètres et fichiers de sauvegarde seront conservés."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Fichiers de sauvegarde"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu transmet des rapports sur le pare-feu, le chiffrement du disque, les mises à jour logicielles et d’autres paramètres de sécurité de votre Mac toutes les 30 minutes."
+  },
+  "updates": {
+    "pageDescription": "Gardez les logiciels de votre Mac à jour"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Les relevés dépendent des capteurs disponibles sur votre Mac. Les températures des disques apparaissent sous État du disque."
+    }
+  }
+}

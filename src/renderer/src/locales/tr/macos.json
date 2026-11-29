@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Kişiselleştirilmiş reklamları ve App Store önerilerini yönetin",
+      "searchLabel": "Safari ve Spotlight",
+      "searchDescription": "Arama önerilerini ve sayfa ön yüklemesini yönetin",
+      "syncDescription": "Handoff, iCloud analitiği ve Safari sekme eşitlemesini yönetin",
+      "servicesLabel": "Paylaşım",
+      "servicesDescription": "Mac'inizin AirDrop ile kimler tarafından bulunabileceğini seçin",
+      "aiDescription": "Siri, Dikte ve Apple Intelligence'ı yönetin",
+      "browserLabel": "Tarayıcı Gizliliği",
+      "browserDescription": "Safari gizlilik ayarlarını ve tarayıcı veri raporlamasını gözden geçirin",
+      "kernelLabel": "Sistem Güvenliği",
+      "kernelDescription": "Gatekeeper, uzak Apple olayları, ağ üzerinden uyandırma ve giriş ayarlarını gözden geçirin",
+      "networkDescription": "Uygulama güvenlik duvarını, gizli modu ve IP yönlendirmesini yönetin"
+    },
+    "privacy": {
+      "applyFailedDescription": "Hata ayrıntılarını denetleyin ve istenirse macOS parola istemini onaylayın.",
+      "ipcCallFailed": "Kudu gizlilik ayarlarını uygulayamadı."
+    },
+    "serviceManager": {
+      "pageDescription": "Mac'inizdeki arka plan hizmetlerini gözden geçirin ve yönetin",
+      "emptyStateTitle": "Arka Plan Hizmetlerini Tara",
+      "emptyStateDescription": "launchd ile kaydedilmiş üçüncü taraf hizmetlerini gözden geçirin."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Mac'inizde oturum açtığınızda Kudu'yu açın",
+    "backupFolderDesc": "Kurtarma Merkezi, yedekleme dosyalarını gözden geçirdiğinizde bu klasörü açar. Farklı bir klasör seçmek, mevcut dosyaları bulundukları yerde bırakır.",
+    "protectRecycleBinLabel": "Çöp Sepetini Koru",
+    "protectRecycleBinDesc": "Silinen dosyaları yine de kurtarabilmeniz için temizlik sırasında Çöp Sepeti'ni atla"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Bu, bu başlangıç girdisini kalıcı olarak kaldıracaktır. Oturum açtığınızda artık programı açmayacaktır."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Çöp Sepeti"
+  },
+  "duplicates": {
+    "excludePatterns": "Harici sürücülerdekiler dahil, klasörleri ada göre hariç tut",
+    "recycleBin": "Çöp Sepeti",
+    "confirmRecycleDesc": "{{count}} dosya ({{size}}) Çöp Sepeti'ne taşınacak."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Harici sürücülerdekiler dahil, klasörleri ada göre hariç tut",
+    "recycleBin": "Çöp Sepeti",
+    "confirmRecycleDesc": "{{count}} boş klasör Çöp Sepeti'ne taşınacak."
+  },
+  "largeFiles": {
+    "excludePatterns": "Harici sürücülerdekiler dahil, klasörleri ada göre hariç tut",
+    "recycleBin": "Çöp Sepeti",
+    "confirmRecycleDesc": "{{count}} dosya ({{size}}) Çöp Sepeti'ne taşınacak."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Çöp Sepeti"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Çöp Sepeti"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Her gün saat 08:00'de Sistem, tarayıcılar ve Çöp Sepeti",
+      "monthlyDeepMaintenanceDescription": "Her ayın 1'inde saat 10:00'da tam temizlik ve yazılım güncellemeleri"
+    },
+    "dialog": {
+      "autoApplyDescription": "Dosyaları otomatik olarak temizleyin ve güncellemeleri onay istemeden yükleyin."
+    },
+    "advanced": {
+      "workflowHint": "Görevler yukarıdan aşağıya çalıştırılır. Bir kategori kısıtlaması yalnızca gelecekteki eşleşen tarama sonuçları için geçerlidir. Çöp Sepeti görevi, Çöp Sepeti'nin tamamına uygulanır."
+    }
+  },
+  "downloads": {
+    "safety": "Bunlar sizin kişisel dosyalarınızdır. Hiçbiri otomatik olarak seçilmez. Yalnızca sizin seçtiğiniz dosyalar Çöp Sepeti'ne taşınır.",
+    "binSpace": "Disk alanı, Çöp Sepeti'ni boşalttığınızda serbest bırakılır."
+  },
+  "history": {
+    "emptyStateDescription": "Etkinliğinizi burada görmek için Sistem Temizleyici'de dosyaları temizleyin veya Gizlilik Kalkanı'nda ayarları uygulayın.",
+    "recovery": {
+      "limits": "Sistem ayarlarının otomatik olarak geri yüklenmesi macOS'ta kullanılamaz. Kalıcı olarak silinen dosyalar burada kurtarılamaz.",
+      "backups": "Yedekleme dosyaları",
+      "removeDescription": "Bu kurtarma kaydı yerel geçmişten kaldırılsın mı? Ayarlarınız ve yedekleme dosyalarınız korunacaktır."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Yedekleme dosyaları"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu, Mac'inizin güvenlik duvarı, disk şifrelemesi, yazılım güncellemeleri ve diğer güvenlik ayarları hakkında her 30 dakikada bir rapor verir."
+  },
+  "updates": {
+    "pageDescription": "Mac'inizdeki yazılımları güncel tutun"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Okumalar, Mac'inizde kullanılabilen sensörlere bağlıdır. Sürücü sıcaklıkları Disk Sağlığı altında görünür."
+    }
+  }
+}

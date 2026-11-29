@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Zarządzaj spersonalizowanymi reklamami i sugestiami App Store",
+      "searchLabel": "Safari i Spotlight",
+      "searchDescription": "Zarządzaj sugestiami wyszukiwania i wstępnym wczytywaniem stron",
+      "syncDescription": "Zarządzaj funkcjami Handoff, analizą iCloud i synchronizacją kart Safari",
+      "servicesLabel": "Udostępnianie",
+      "servicesDescription": "Wybierz, kto może wykrywać Twój Mac za pomocą AirDrop",
+      "aiDescription": "Zarządzaj Siri, Dyktowaniem i Apple Intelligence",
+      "browserLabel": "Prywatność przeglądarki",
+      "browserDescription": "Przejrzyj ustawienia prywatności Safari i raportowanie danych przeglądarki",
+      "kernelLabel": "Zabezpieczenia systemu",
+      "kernelDescription": "Przejrzyj ustawienia Gatekeeper, zdalnych zdarzeń Apple, wybudzania przez sieć i logowania",
+      "networkDescription": "Zarządzaj zaporą aplikacji, trybem ukrytym i przekazywaniem IP"
+    },
+    "privacy": {
+      "applyFailedDescription": "Sprawdź szczegóły błędu i zatwierdź monit o hasło macOS, jeśli zostanie wyświetlony.",
+      "ipcCallFailed": "Kudu nie mógł zastosować ustawień prywatności."
+    },
+    "serviceManager": {
+      "pageDescription": "Przeglądaj i zarządzaj usługami działającymi w tle na Twoim Mac",
+      "emptyStateTitle": "Skanuj usługi działające w tle",
+      "emptyStateDescription": "Przejrzyj usługi innych firm zarejestrowane w launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Otwieraj Kudu po zalogowaniu do Twojego Mac",
+    "backupFolderDesc": "Centrum odzyskiwania otwiera ten folder podczas przeglądania plików kopii zapasowej. Wybranie innego folderu nie przenosi istniejących plików.",
+    "protectRecycleBinLabel": "Chroń Kosz",
+    "protectRecycleBinDesc": "Pomijaj Kosz podczas czyszczenia, aby nadal można było odzyskać usunięte pliki"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Spowoduje to trwałe usunięcie tego wpisu startowego. Program nie będzie już uruchamiany po zalogowaniu."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Kosz"
+  },
+  "duplicates": {
+    "excludePatterns": "Wyklucz foldery według nazwy, także na dyskach zewnętrznych",
+    "recycleBin": "Kosz",
+    "confirmRecycleDesc": "{{count}} plików ({{size}}) zostanie przeniesionych do Kosza."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Wyklucz foldery według nazwy, także na dyskach zewnętrznych",
+    "recycleBin": "Kosz",
+    "confirmRecycleDesc": "{{count}} pustych folderów zostanie przeniesionych do Kosza."
+  },
+  "largeFiles": {
+    "excludePatterns": "Wyklucz foldery według nazwy, także na dyskach zewnętrznych",
+    "recycleBin": "Kosz",
+    "confirmRecycleDesc": "{{count}} plików ({{size}}) zostanie przeniesionych do Kosza."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Kosz"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Kosz"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, przeglądarki i Kosz codziennie o 8:00",
+      "monthlyDeepMaintenanceDescription": "Pełne czyszczenie i aktualizacje oprogramowania 1. dnia miesiąca o 10:00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Automatycznie czyść pliki i instaluj aktualizacje bez potwierdzenia."
+    },
+    "advanced": {
+      "workflowHint": "Zadania są wykonywane od góry do dołu. Ograniczenie kategorii dotyczy tylko przyszłych wyników skanowania spełniających kryteria. Zadanie Kosz dotyczy całego Kosza."
+    }
+  },
+  "downloads": {
+    "safety": "To są Twoje pliki osobiste. Nic nie jest zaznaczane automatycznie. Tylko wybrane przez Ciebie pliki zostaną przeniesione do Kosza.",
+    "binSpace": "Miejsce na dysku zostanie zwolnione po opróżnieniu Kosza."
+  },
+  "history": {
+    "emptyStateDescription": "Wyczyść pliki w System Cleaner lub zastosuj ustawienia w Privacy Shield, aby zobaczyć tutaj swoją aktywność.",
+    "recovery": {
+      "limits": "Automatyczne przywracanie ustawień systemowych nie jest dostępne w macOS. Trwale usuniętych plików nie można tutaj odzyskać.",
+      "backups": "Pliki kopii zapasowej",
+      "removeDescription": "Usunąć ten wpis odzyskiwania z historii lokalnej? Twoje ustawienia i pliki kopii zapasowej zostaną zachowane."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Pliki kopii zapasowej"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu raportuje stan zapory, szyfrowania dysku, aktualizacji oprogramowania i innych ustawień zabezpieczeń na Twoim Mac co 30 minut."
+  },
+  "updates": {
+    "pageDescription": "Dbaj o aktualność oprogramowania na Twoim Mac"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Odczyty zależą od czujników dostępnych na Twoim Mac. Temperatury dysków są wyświetlane w sekcji Kondycja dysku."
+    }
+  }
+}

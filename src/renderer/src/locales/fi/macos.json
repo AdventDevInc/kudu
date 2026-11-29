@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Hallitse personoituja mainoksia ja App Storen ehdotuksia",
+      "searchLabel": "Safari ja Spotlight",
+      "searchDescription": "Hallitse hakuehdotuksia ja sivujen esilatausta",
+      "syncDescription": "Hallitse Handoffia, iCloud-analytiikkaa ja Safari-välilehtien synkronointia",
+      "servicesLabel": "Jakaminen",
+      "servicesDescription": "Valitse, kuka voi löytää Macisi AirDropilla",
+      "aiDescription": "Hallitse Siriä, sanelua ja Apple Intelligenceä",
+      "browserLabel": "Selaimen tietosuoja",
+      "browserDescription": "Tarkista Safarin tietosuoja-asetukset ja selaintietojen raportointi",
+      "kernelLabel": "Järjestelmän suojaus",
+      "kernelDescription": "Tarkista Gatekeeper, etä-Apple-tapahtumat, verkon kautta herätys ja kirjautumisasetukset",
+      "networkDescription": "Hallitse ohjelmistopalomuuria, häivetilaa ja IP-välitystä"
+    },
+    "privacy": {
+      "applyFailedDescription": "Tarkista virheen tiedot ja hyväksy macOS:n salasanakehote, jos sitä pyydetään.",
+      "ipcCallFailed": "Kudu ei voinut ottaa tietosuoja-asetuksia käyttöön."
+    },
+    "serviceManager": {
+      "pageDescription": "Tarkista ja hallitse Macisi taustapalveluja",
+      "emptyStateTitle": "Tarkista taustapalvelut",
+      "emptyStateDescription": "Tarkista launchd:hen rekisteröidyt kolmannen osapuolen palvelut."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Avaa Kudu, kun kirjaudut Maciisi",
+    "backupFolderDesc": "Palautuskeskus avaa tämän kansion, kun tarkastelet varmuuskopiotiedostoja. Toisen kansion valitseminen jättää olemassa olevat tiedostot nykyiseen sijaintiinsa.",
+    "protectRecycleBinLabel": "Suojaa Roskakori",
+    "protectRecycleBinDesc": "Ohita Roskakori puhdistuksen aikana, jotta voit edelleen palauttaa poistettuja tiedostoja"
+  },
+  "startup": {
+    "confirmRemoveDescription": "Tämä poistaa tämän käynnistyskohteen pysyvästi. Ohjelma ei enää avaudu, kun kirjaudut sisään."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Roskakori"
+  },
+  "duplicates": {
+    "excludePatterns": "Sulje kansioita pois nimen perusteella, myös ulkoisilla asemilla",
+    "recycleBin": "Roskakori",
+    "confirmRecycleDesc": "{{count}} tiedostoa ({{size}}) siirretään Roskakoriin."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Sulje kansioita pois nimen perusteella, myös ulkoisilla asemilla",
+    "recycleBin": "Roskakori",
+    "confirmRecycleDesc": "{{count}} tyhjää kansiota siirretään Roskakoriin."
+  },
+  "largeFiles": {
+    "excludePatterns": "Sulje kansioita pois nimen perusteella, myös ulkoisilla asemilla",
+    "recycleBin": "Roskakori",
+    "confirmRecycleDesc": "{{count}} tiedostoa ({{size}}) siirretään Roskakoriin."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Roskakori"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Roskakori"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "Järjestelmä, selaimet ja Roskakori päivittäin klo 8.00",
+      "monthlyDeepMaintenanceDescription": "Täysi puhdistus ja ohjelmistopäivitykset kuukauden 1. päivänä klo 10.00"
+    },
+    "dialog": {
+      "autoApplyDescription": "Puhdista tiedostot ja asenna päivitykset automaattisesti ilman vahvistusta."
+    },
+    "advanced": {
+      "workflowHint": "Tehtävät suoritetaan ylhäältä alas. Luokkarajoitus koskee vain tulevia vastaavia tarkistustuloksia. Roskakori-tehtävä koskee koko Roskakoria."
+    }
+  },
+  "downloads": {
+    "safety": "Nämä ovat henkilökohtaisia tiedostojasi. Mitään ei valita automaattisesti. Vain valitsemasi tiedostot siirretään Roskakoriin.",
+    "binSpace": "Levytilaa vapautuu, kun tyhjennät Roskakorin."
+  },
+  "history": {
+    "emptyStateDescription": "Puhdista tiedostoja Järjestelmän puhdistuksessa tai ota asetuksia käyttöön Tietosuojakilvessä, niin näet toimintasi täällä.",
+    "recovery": {
+      "limits": "Järjestelmäasetusten automaattinen palautus ei ole käytettävissä macOS:ssä. Pysyvästi poistettuja tiedostoja ei voi palauttaa täällä.",
+      "backups": "Varmuuskopiotiedostot",
+      "removeDescription": "Poistetaanko tämä palautustietue paikallisesta historiasta? Asetuksesi ja varmuuskopiotiedostosi säilytetään."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Varmuuskopiotiedostot"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu raportoi Macisi palomuurista, levyn salauksesta, ohjelmistopäivityksistä ja muista suojausasetuksista 30 minuutin välein."
+  },
+  "updates": {
+    "pageDescription": "Pidä Macisi ohjelmistot ajan tasalla"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Lukemat riippuvat Macissasi käytettävissä olevista antureista. Asemien lämpötilat näkyvät kohdassa Levyn kunto."
+    }
+  }
+}
