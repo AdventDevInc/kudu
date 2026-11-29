@@ -8,6 +8,7 @@
 const { readFileSync, readdirSync, statSync, lstatSync, existsSync } = require('fs')
 const { homedir, tmpdir, platform } = require('os')
 const path = require('path')
+const { linuxRuleRoots } = require('../src/main/rules/xdg-paths.ts')
 
 const RULES_DIR = path.resolve(__dirname, '..', 'rules')
 const currentPlatform = platform()
@@ -40,9 +41,7 @@ function resolveVars() {
   }
   return {
     HOME: home,
-    CONFIG: process.env.XDG_CONFIG_HOME || path.join(home, '.config'),
-    CACHE: process.env.XDG_CACHE_HOME || path.join(home, '.cache'),
-    LOCAL_SHARE: process.env.XDG_DATA_HOME || path.join(home, '.local', 'share'),
+    ...linuxRuleRoots(home),
     TMPDIR: tmp
   }
 }
