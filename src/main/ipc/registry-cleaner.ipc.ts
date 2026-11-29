@@ -1,3 +1,4 @@
+import { REGISTRY_FIX_BATCH_SIZE } from '../../shared/cleaner-limits'
 import { ipcMain } from 'electron'
 import {
   existsSync,
@@ -2373,8 +2374,8 @@ export function registerRegistryCleanerIpc(getWindow: WindowGetter): void {
       failures: { issue: string; reason: string }[]
     }> => {
       if (process.platform !== 'win32') return { fixed: 0, failed: 0, failures: [] }
-      const valid = validateStringArray(entryIds)
-      if (!valid) return { fixed: 0, failed: 0, failures: [] }
+      const valid = validateStringArray(entryIds, REGISTRY_FIX_BATCH_SIZE)
+      if (!valid) throw new Error('Invalid registry entry IDs')
 
       // Cancel any in-flight fix
       fixAbort?.abort()

@@ -19,6 +19,7 @@ export interface ScanHistoryCategory {
   type?: string
   itemsFound: number
   itemsCleaned: number
+  spaceFound?: number
   spaceSaved: number
 }
 
@@ -43,6 +44,7 @@ export interface ScanHistoryEntry {
   totalItemsFound: number
   totalItemsCleaned: number
   totalItemsSkipped: number
+  totalSpaceFound?: number
   totalSpaceSaved: number
   categories: ScanHistoryCategory[]
   errorCount: number

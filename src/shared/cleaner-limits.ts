@@ -1,0 +1,2 @@
+export const CLEANER_BATCH_SIZE = 250_000
+export const REGISTRY_FIX_BATCH_SIZE = 10_000
