@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
-import { readFileSync } from 'fs'
-import { isNuGetDefaultCache } from './nuget-defaults.mjs'
 import { resolvePath, buildCleanerPaths } from './loader'
 import type { RulesJsonSet } from './loader'
+import { readFileSync } from 'fs'
+import { isNuGetDefaultCache } from './nuget-defaults.mjs'
 
 describe('resolvePath', () => {
   const vars = { HOME: '/Users/test', APPDATA: 'C:\\Users\\test\\AppData\\Roaming' }

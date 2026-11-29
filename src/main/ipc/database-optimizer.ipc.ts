@@ -1,3 +1,4 @@
+import { CLEANER_BATCH_SIZE } from '../../shared/cleaner-limits'
 import { recordNativeCleanup } from '../services/cleanup-receipts'
 import { ipcMain } from 'electron'
 import fs from 'fs'
@@ -146,15 +147,8 @@ export function registerDatabaseOptimizerIpc(getWindow: WindowGetter): void {
   })
 
   ipcMain.handle(IPC.DATABASE_CLEAN, async (_event, itemIds: string[]): Promise<CleanResult> => {
-    const valid = validateStringArray(itemIds, 250_000, 100)
-    if (!valid)
-      return {
-        totalCleaned: 0,
-        filesDeleted: 0,
-        filesSkipped: 0,
-        errors: [],
-        needsElevation: false
-      }
+    const valid = validateStringArray(itemIds, CLEANER_BATCH_SIZE, 100)
+    if (!valid) throw new Error('Invalid cleaner item IDs')
     return recordNativeCleanup('Database optimization', async () => {
       let totalCleaned = 0
       let filesDeleted = 0

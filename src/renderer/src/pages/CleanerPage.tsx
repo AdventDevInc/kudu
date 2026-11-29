@@ -1,4 +1,4 @@
-import { isWindowsRollback } from '@shared/rollback-policy'
+import { prepareCleanerRestorePoint } from '@/lib/cleaner-restore-point'
 import { useCleanAppPrompt } from '@/hooks/useCleanAppPrompt'
 import { AI_TOOLS_VIEW, AI_TOOLS_GROUP } from '@shared/app-space-handoff'
 import { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
@@ -35,7 +35,7 @@ import { EmptyState } from '@/components/shared/EmptyState'
 import { CleanSummary } from '@/components/cleaner/CleanSummary'
 import { cn, formatBytes, formatNumber } from '@/lib/utils'
 import { cleanInBatches } from '@/lib/cleaner-batches'
-import { filterCleanerResults, splitSearchHighlight } from '@/lib/cleaner-results'
+import { bulkCleanIds, filterCleanerResults, splitSearchHighlight } from '@/lib/cleaner-results'
 import { useScanStore } from '@/stores/scan-store'
 import { useStatsStore } from '@/stores/stats-store'
 import { useHistoryStore } from '@/stores/history-store'
@@ -452,23 +452,7 @@ export function CleanerPage() {
         return
       }
 
-      // Create a system restore point before cleaning if enabled
-      if (createRestorePointEnabled) {
-        try {
-          const rpResult = await window.kudu.createRestorePoint(
-            `Kudu clean — ${new Date().toLocaleString()}`
-          )
-          if (rpResult.success) {
-            toast.success(t('toastRestorePointCreated'))
-          } else {
-            toast.warning(t('toastRestorePointSkipped'), { description: rpResult.error })
-          }
-        } catch {
-          toast.warning(t('toastRestorePointSkipped'), {
-            description: t('toastRestorePointSkippedDescription')
-          })
-        }
-      }
+      await prepareCleanerRestorePoint(createRestorePointEnabled, t)
 
       const selectedIds = scopedClean?.ids ?? store.getSelectedIds()
       setScopedClean(null)
@@ -547,14 +531,14 @@ export function CleanerPage() {
         try {
           const cleanFn = cleanFns[cat.type]
           if (!cleanFn) continue
-          const cleaned = await cleanInBatches(catItemIds, cleanFn)
+          const cleaned = await cleanInBatches(catItemIds, cleanFn, cat.type === CleanerType.RecycleBin)
           const result = cleaned.result
           if (result.receiptSaved === false) toast.warning(t('history:receipts.saveError'))
           totalCleaned += result.totalCleaned
           totalFiles += result.filesDeleted
           totalSkipped += result.filesSkipped
           if (result.needsElevation) anyNeedsElevation = true
-          if (result.errors.length) allErrors.push(...result.errors)
+          for (const error of result.errors) allErrors.push(error)
           if (cleaned.error) {
             const reason =
               cleaned.error instanceof Error ? cleaned.error.message : String(cleaned.error)
@@ -685,10 +669,7 @@ export function CleanerPage() {
   const selectedElsewhere = [...store.selectedItems].filter((id) => !visibleIdSet.has(id)).length
   const isFiltering = !!searchQuery.trim() || selectedOnly
   const viewKey = JSON.stringify([activeCategory, searchScope, searchQuery, selectedOnly])
-  // Privacy traces remain a deliberate group-by-group opt-in.
-  const bulkSelectableIds = visibleResults
-    .filter((result) => result.category !== CleanerType.PrivacyTraces && !isWindowsRollback(result))
-    .flatMap((result) => result.items.map((item) => item.id))
+  const bulkSelectableIds = visibleResults.flatMap(bulkCleanIds)
   const highlight = (text: string) =>
     splitSearchHighlight(text, searchQuery).map((part, index) =>
       part.match ? (
@@ -829,11 +810,8 @@ export function CleanerPage() {
                   setSearchScope('category')
                 }}
                 onContextMenu={(e) => {
-                  // Privacy traces are opt-in per item: no clean-everything shortcut.
-                  if (isProtected || cat.type === CleanerType.PrivacyTraces) return
-                  const ids = categoryResults(cat.type).flatMap((r) =>
-                    r.items.map((item) => item.id)
-                  )
+                  if (isProtected) return
+                  const ids = categoryResults(cat.type).flatMap(bulkCleanIds)
                   openContextMenu(e, t(cat.labelKey), ids)
                 }}
                 className="relative flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-all"
@@ -1321,9 +1299,7 @@ export function CleanerPage() {
                               className="flex items-center gap-3 px-4 py-3.5 cursor-pointer"
                               onClick={() => toggleResultGroup(groupKey, displayKey)}
                               onContextMenu={(e) => {
-                                // The quick-clean menu would clear traces without selecting them.
-                                if (result.category === CleanerType.PrivacyTraces) return
-                                const ids = result.items.map((item) => item.id)
+                                const ids = bulkCleanIds(result)
                                 openContextMenu(e, result.subcategory, ids)
                               }}
                               onMouseEnter={(e) => {

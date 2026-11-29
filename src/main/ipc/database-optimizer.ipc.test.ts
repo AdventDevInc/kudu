@@ -314,17 +314,10 @@ describe('DATABASE_CLEAN handler', () => {
     mockDatabaseConstructor.mockReturnValue(undefined)
   })
 
-  it('returns empty result for non-array input', async () => {
+  it('rejects non-array input', async () => {
     registerDatabaseOptimizerIpc(() => null)
     const handler = getHandler('cleaner:database:clean')
-    const result = await handler({}, 'bad')
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, 'bad')).rejects.toThrow('Invalid cleaner item IDs')
   })
 
   it('skips items not found in cache', async () => {

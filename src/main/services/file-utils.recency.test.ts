@@ -2,6 +2,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, utimesSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+import { createServer } from 'node:net'
+import { scanSystemTarget } from './system-clean-target'
+import windowsRules from '../../../rules/win32/system.json'
+import macRules from '../../../rules/darwin/system.json'
 
 const state = vi.hoisted(() => ({
   exclusions: [] as string[],
@@ -102,6 +106,44 @@ describe('scanDirectory recency guard', () => {
     const clean = await cleanItems([result.items[0].id])
     expect(clean.filesSkipped).toBe(1)
     expect(existsSync(protectedFile)).toBe(true)
+  })
+
+  it('offers only direct, settled Windows archives and preserves a replacement directory', async () => {
+    const rule = windowsRules.cleanTargets.find((item) => item.subcategory === 'Event Log Archives')!
+    const archive = file('Archive-Application-2026-10-21-17-30-01-123.evtx', 120)
+    file('Microsoft-Windows-Example%4Operational.evtx', 120)
+    file('Archive-still-active.evtx', 120)
+    file('Archive-New-2026-10-21-17-30-01-123.evtx', 0)
+    file('Archive-Folder-2026-10-21-17-30-01-123.evtx/saved', 120)
+    file('sub/Archive-System-2026-10-21-17-30-01-123.evtx', 120)
+    const scan = await scanSystemTarget({ ...rule, path: testDir })
+    expect(paths(scan)).toEqual([archive])
+    rmSync(archive)
+    const replacement = file('Archive-Application-2026-10-21-17-30-01-123.evtx/keep', 120)
+    state.items = scan.items
+    expect((await cleanItems([scan.items[0].id])).filesDeleted).toBe(0)
+    expect(existsSync(replacement)).toBe(true)
+  })
+
+  it('leaves macOS logs assigned to more specific rules out of the broad scan', async () => {
+    const rule = macRules.cleanTargets.find((item) => item.subcategory === 'User Logs')!
+    for (const name of ['Claude', 'Adobe', 'DiagnosticReports']) file(name + '/old.log', 120)
+    const other = file('ordinary.log', 120)
+    expect(paths(await scanSystemTarget({ ...rule, path: testDir }))).toEqual([other])
+  })
+
+  it.skipIf(process.platform === 'win32')('preserves a live Unix socket and offers ordinary siblings', async () => {
+    const log = file('session/old.log', 120)
+    const socket = join(testDir, 'session', 'service.sock')
+    const server = createServer()
+    try {
+      await new Promise<void>((resolve, reject) => server.once('error', reject).listen(socket, resolve))
+      utimesSync(socket, ago(120), ago(120))
+      const scan = await scanDirectory(testDir, 'system', 'Temp')
+      expect(paths(scan)).toEqual([log])
+    } finally {
+      server.close()
+    }
   })
 
   it('rechecks the age of allowlisted logs before cleaning them', async () => {

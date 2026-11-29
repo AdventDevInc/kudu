@@ -1,3 +1,4 @@
+import { CLEANER_BATCH_SIZE } from '../../shared/cleaner-limits'
 import { ipcMain } from 'electron'
 import { existsSync } from 'fs'
 import { readdir } from 'fs/promises'
@@ -141,15 +142,8 @@ export function registerBrowserCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(
     IPC.BROWSER_CLEAN,
     async (_event, itemIds: string[], browsersPrepared?: boolean): Promise<CleanResult> => {
-      const valid = validateStringArray(itemIds, 250_000, 100)
-      if (!valid)
-        return {
-          totalCleaned: 0,
-          filesDeleted: 0,
-          filesSkipped: 0,
-          errors: [],
-          needsElevation: false
-        }
+      const valid = validateStringArray(itemIds, CLEANER_BATCH_SIZE, 100)
+      if (!valid) throw new Error('Invalid cleaner item IDs')
       const settings = getSettings()
       if (browsersPrepared !== true && settings.cleaner.closeBrowsersBeforeClean) {
         await getPlatform().browser.closeBrowsers()

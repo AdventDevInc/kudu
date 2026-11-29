@@ -19,6 +19,7 @@ export interface ScanHistoryCategory {
   type?: string
   itemsFound: number
   itemsCleaned: number
+  spaceFound?: number
   spaceSaved: number
 }
 
@@ -43,6 +44,7 @@ export interface ScanHistoryEntry {
   totalItemsFound: number
   totalItemsCleaned: number
   totalItemsSkipped: number
+  totalSpaceFound?: number
   totalSpaceSaved: number
   categories: ScanHistoryCategory[]
   errorCount: number
@@ -134,7 +136,7 @@ export interface ScanItem {
   /** Revalidate this age cutoff immediately before deleting a scanned item. */
   recencyCutoff?: number
   /** Direct-file rules may never delete a directory that replaced the matched file. */
-  fileOnly?: boolean
+  regularFileOnly?: boolean
   /** An optional performance cache reset which can slow the next launch. */
   cacheReset?: boolean
   /** An optional native maintenance operation; its reclaimable size is unknown. */

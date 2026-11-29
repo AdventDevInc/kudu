@@ -27,6 +27,8 @@ export interface CleanTarget {
   childSubdir?: string
   /** Inspect descendant timestamps and revalidate them immediately before deletion. */
   deepRecencyCheck?: boolean
+  excludeChildren?: string[]
+  eventLogArchivesOnly?: boolean
 }
 
 export interface BrowserPathConfig {

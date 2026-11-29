@@ -136,7 +136,7 @@ describe.each(platforms)('%s AI and developer cleaner rules', (platform) => {
     }
     const result = await scanAppRule(await rule(platform, 'godot-previews'), 'app')
     expect(result.items.map((item) => item.path).sort()).toEqual(expected.sort())
-    expect(result.items.every((item) => item.fileOnly && item.recencyCutoff)).toBe(true)
+    expect(result.items.every((item) => item.regularFileOnly && item.recencyCutoff)).toBe(true)
     expect(result.hasMore).toBeUndefined()
   })
 

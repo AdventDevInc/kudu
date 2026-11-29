@@ -1,3 +1,4 @@
+import { scanSystemTarget } from './system-clean-target'
 import { isWindowsRollback } from '../../shared/rollback-policy'
 import { app, BrowserWindow, Notification } from 'electron'
 import { IPC } from '../../shared/channels'
@@ -19,8 +20,6 @@ import { recordNativeCleanup } from './cleanup-receipts'
 import {
   scanAppRule,
   scanDirectory,
-  scanMultipleDirectories,
-  resolveChildSubdirs,
   cleanItems
 } from './file-utils'
 import { cacheItems, clearCachedCategory } from './scan-cache'
@@ -2278,21 +2277,8 @@ class CloudAgentService {
         const targets = getPlatform().paths.systemCleanTargets()
         for (const t of targets) {
           try {
-            let r
-            const recency = { deepRecencyCheck: t.deepRecencyCheck === true }
-            if (t.cleanupAction || t.cacheReset || isWindowsRollback(t)) {
-              continue // Native maintenance requires an explicit local selection.
-            } else if (t.childSubdir) {
-              const childPaths = await resolveChildSubdirs([t.path], t.childSubdir)
-              r = await scanMultipleDirectories(
-                childPaths,
-                CleanerType.System,
-                t.subcategory,
-                recency
-              )
-            } else {
-              r = await scanDirectory(t.path, CleanerType.System, t.subcategory, recency)
-            }
+            if (t.cleanupAction || t.cacheReset || isWindowsRollback(t)) continue
+            const r = await scanSystemTarget(t)
             if (r.items.length > 0) {
               cacheItems(r.items)
               results.push(r)

@@ -288,7 +288,6 @@
 - Firewall Logs 🔒
 - Font Cache 🔒
 - HTTP Error Logs 🔒
-- Installer Patch Cache 🔒
 - Internet Cache
 - Kernel Live Dump Files 🔒
 - Local Service Certificate Cache 🔒
