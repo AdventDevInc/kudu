@@ -320,8 +320,9 @@ export async function isExcludedResolved(path: string, exclusions: string[]): Pr
  * Overwrite a single file's contents with random data, then zeros, before deletion.
  * For directories, recursively overwrite all files within.
  */
-async function secureOverwrite(filePath: string): Promise<void> {
+async function secureOverwrite(filePath: string, regularFileOnly = false): Promise<void> {
   const stats = await lstat(filePath)
+  if (regularFileOnly && !stats.isFile()) return
   // Unlink aliases normally; overwriting them would alter data owned by another
   // path. Check ancestors too, since lstat only inspects the final component.
   if (stats.isSymbolicLink() || (stats.isFile() && stats.nlink !== 1)) return
@@ -398,7 +399,7 @@ export async function safeDelete(filePath: string, regularFileOnly = false): Pro
   const settings = getSettings()
   if (settings.cleaner.secureDelete) {
     try {
-      await secureOverwrite(filePath)
+      await secureOverwrite(filePath, regularFileOnly)
     } catch {
       // If overwrite fails (e.g. permission), still attempt normal deletion
     }
