@@ -391,7 +391,7 @@ async function secureOverwrite(filePath: string): Promise<void> {
   }
 }
 
-export async function safeDelete(filePath: string): Promise<DeleteResult> {
+export async function safeDelete(filePath: string, regularFileOnly = false): Promise<DeleteResult> {
   if (isDeletionRoot(filePath)) {
     return { path: filePath, success: false, reason: 'protected-path' }
   }
@@ -408,10 +408,10 @@ export async function safeDelete(filePath: string): Promise<DeleteResult> {
   // maxRetries is non-zero. Cache trees are frequently touched by antivirus
   // and indexer processes for a few milliseconds after scanning.
   const initialFailure = await attemptDelete(filePath, () =>
-    rm(filePath, { force: true, recursive: true, maxRetries: 3, retryDelay: 100 })
+    rm(filePath, { force: true, recursive: !regularFileOnly, maxRetries: 3, retryDelay: 100 })
   )
   if (!initialFailure) return { path: filePath, success: true }
-  if (!initialFailure.code || !GRANULAR_DELETE_ERRORS.has(initialFailure.code)) {
+  if (regularFileOnly || !initialFailure.code || !GRANULAR_DELETE_ERRORS.has(initialFailure.code)) {
     return { path: filePath, success: false, reason: deleteFailureReason(initialFailure) }
   }
 
@@ -662,7 +662,7 @@ async function cleanItemsNow(
       return
     }
 
-    const result = await safeDelete(item.path)
+    const result = await safeDelete(item.path, item.regularFileOnly)
     if (result.success) {
       receipt.add(item, 'deleted', '', true, measuredSize)
       totalCleaned += measuredSize
@@ -839,6 +839,8 @@ async function cleanItemsNow(
 export interface ScanRecencyOptions {
   /** Skip entries modified within this many minutes (default 60) */
   skipRecentMinutes?: number
+  /** Limit the initial directory listing, before descending or collapsing any subtree. */
+  includeRootEntry?: (entry: Dirent) => boolean
   /**
    * Legacy compatibility flag. Descendant checks are always enabled, including
    * when older rule consumers pass false.
@@ -884,7 +886,8 @@ function withheld(): ResolvedEntry {
 async function resolveChildren(
   dirPath: string,
   ctx: RecencyScan,
-  depth: number
+  depth: number,
+  includeEntry?: (entry: Dirent) => boolean
 ): Promise<ResolvedEntry> {
   let entries: Dirent[]
   try {
@@ -898,6 +901,7 @@ async function resolveChildren(
   let size = 0
 
   for (const entry of entries) {
+    if (includeEntry && !includeEntry(entry)) continue
     if (ctx.remaining <= 0) {
       complete = false
       break
@@ -939,7 +943,7 @@ async function resolveEntry(
   }
 
   if (!isDirectory) {
-    if (stats.mtimeMs > ctx.cutoff) return withheld()
+    if (!stats.isFile() || stats.mtimeMs > ctx.cutoff) return withheld()
     ctx.remaining--
     return {
       items: [{ path, size: stats.size, mtimeMs: stats.mtimeMs }],
@@ -973,7 +977,7 @@ async function revalidateRecencyItem(
   // for the item and, below, for everything inside it.
   const exclusions = await expandExclusions(getSettings().exclusions)
   if (await isExcludedResolved(item.path, exclusions)) return 'excluded'
-  if (rootInfo.isSymbolicLink()) return 'recently-modified'
+  if (rootInfo.isSymbolicLink() || (item.regularFileOnly && !rootInfo.isFile())) return 'recently-modified'
   if (item.recencyCutoff !== undefined && !Number.isFinite(item.recencyCutoff))
     return 'recently-modified'
   const cutoff = item.recencyCutoff ?? Infinity
@@ -1012,7 +1016,8 @@ export async function scanDirectory(
   const resolved = await resolveChildren(
     dirPath,
     { cutoff, exclusions, remaining: MAX_RECENCY_ITEMS },
-    MAX_RECENCY_DEPTH
+    MAX_RECENCY_DEPTH,
+    options.includeRootEntry
   )
   const items: ScanItem[] = resolved.items.slice(0, MAX_RECENCY_ITEMS).map((item) => ({
     id: randomUUID(),

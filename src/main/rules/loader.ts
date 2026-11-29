@@ -27,6 +27,8 @@ export interface SystemRulesJson {
     needsAdmin?: boolean
     childSubdir?: string
     deepRecencyCheck?: boolean
+    excludeChildren?: string[]
+    eventLogArchivesOnly?: boolean
     cacheReset?: boolean
     cleanupAction?: ManagedCleanupAction
   }>
@@ -200,6 +202,8 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
         if (t.cleanupAction) target.cleanupAction = t.cleanupAction
         if (t.needsAdmin) target.needsAdmin = true
         if (t.childSubdir) target.childSubdir = t.childSubdir
+        if (t.excludeChildren) target.excludeChildren = t.excludeChildren
+        if (t.eventLogArchivesOnly) target.eventLogArchivesOnly = true
         if (t.deepRecencyCheck) target.deepRecencyCheck = true
         return target
       }).filter((target) => {
