@@ -11,6 +11,7 @@ import { execFile } from 'child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'fs'
 import { dirname, isAbsolute } from 'path'
 import { IPC } from '../../shared/channels'
+import { getPlatformInfo } from '../../shared/platform-info'
 import { psUtf8 } from '../services/exec-utf8'
 import { registerSystemCleanerIpc } from './system-cleaner.ipc'
 import { registerBrowserCleanerIpc } from './browser-cleaner.ipc'
@@ -146,20 +147,9 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.CLEANER_CLOSE_APPS, (_event, pids: unknown) => closeCleanerApps(pids))
 
   // Platform info
-  const isWin = process.platform === 'win32'
   ipcMain.handle(IPC.PLATFORM_INFO, () => ({
-    isPortable: isPortable(),
-    platform: process.platform as 'win32' | 'darwin' | 'linux',
-    features: {
-      registry: isWin,
-      debloater: isWin,
-      drivers: isWin,
-      restorePoint: isWin,
-      bootTrace: isWin,
-      gameMode: isWin,
-      firewallAudit: isWin,
-      contextMenu: isWin
-    }
+    ...getPlatformInfo(process.platform as 'win32' | 'darwin' | 'linux'),
+    isPortable: isPortable()
   }))
 
   // Settings — validate shape before persisting

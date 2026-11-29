@@ -1,0 +1,104 @@
+{
+  "hardening": {
+    "privacyCategories": {
+      "adsDescription": "Manage personalized ads and App Store suggestions",
+      "searchLabel": "Safari & Spotlight",
+      "searchDescription": "Manage search suggestions and page preloading",
+      "syncDescription": "Manage Handoff, iCloud analytics, and Safari tab syncing",
+      "servicesLabel": "Sharing",
+      "servicesDescription": "Choose who can discover your Mac with AirDrop",
+      "aiDescription": "Manage Siri, Dictation, and Apple Intelligence",
+      "browserLabel": "Browser Privacy",
+      "browserDescription": "Review Safari privacy settings and browser data reporting",
+      "kernelLabel": "System Security",
+      "kernelDescription": "Review Gatekeeper, remote Apple events, network wake, and login settings",
+      "networkDescription": "Manage the application firewall, stealth mode, and IP forwarding"
+    },
+    "privacy": {
+      "applyFailedDescription": "Check the error details and approve the macOS password prompt if requested.",
+      "ipcCallFailed": "Kudu could not apply the privacy settings."
+    },
+    "serviceManager": {
+      "pageDescription": "Review and manage background services on your Mac",
+      "emptyStateTitle": "Scan Background Services",
+      "emptyStateDescription": "Review third-party services registered with launchd."
+    }
+  },
+  "settings": {
+    "runAtStartupDesc": "Open Kudu when you log in to your Mac",
+    "backupFolderDesc": "Recovery Centre opens this folder when you review backup files. Choosing a different folder leaves existing files where they are.",
+    "protectRecycleBinLabel": "Protect Trash",
+    "protectRecycleBinDesc": "Skip the Trash during cleaning so you can still recover deleted files"
+  },
+  "startup": {
+    "confirmRemoveDescription": "This will permanently remove this startup entry. It will no longer open the program when you log in."
+  },
+  "cleaner": {
+    "categoryRecycleBin": "Trash"
+  },
+  "duplicates": {
+    "excludePatterns": "Exclude folders by name, including on external drives",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} files ({{size}}) will be moved to the Trash."
+  },
+  "emptyFolders": {
+    "excludePatterns": "Exclude folders by name, including on external drives",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} empty folders will be moved to the Trash."
+  },
+  "largeFiles": {
+    "excludePatterns": "Exclude folders by name, including on external drives",
+    "recycleBin": "Trash",
+    "confirmRecycleDesc": "{{count}} files ({{size}}) will be moved to the Trash."
+  },
+  "common": {
+    "share": {
+      "categories": {
+        "recycleBin": "Trash"
+      }
+    }
+  },
+  "schedules": {
+    "tasks": {
+      "recycleBin": "Trash"
+    },
+    "presets": {
+      "dailyLightSweepDescription": "System, browsers, and Trash daily at 8 AM",
+      "monthlyDeepMaintenanceDescription": "Full clean and software updates on the 1st at 10 AM"
+    },
+    "dialog": {
+      "autoApplyDescription": "Automatically clean files and install updates without confirmation."
+    },
+    "advanced": {
+      "workflowHint": "Tasks run from top to bottom. A category restriction applies only to future matching scan results. The Trash task applies to the entire Trash."
+    }
+  },
+  "downloads": {
+    "safety": "These are your personal files. Nothing is selected automatically. Only the files you choose will be moved to the Trash.",
+    "binSpace": "Disk space is released when you empty the Trash."
+  },
+  "history": {
+    "emptyStateDescription": "Clean files in System Cleaner or apply settings in Privacy Shield to see your activity here.",
+    "recovery": {
+      "limits": "Automatic restoration of system settings is unavailable on macOS. Permanently deleted files cannot be recovered here.",
+      "backups": "Backup files",
+      "removeDescription": "Remove this recovery record from local history? Your settings and backup files will be kept."
+    }
+  },
+  "experience": {
+    "recovery": {
+      "backups": "Backup files"
+    }
+  },
+  "cloud": {
+    "featureHealthReportsDesc": "Kudu reports on your Mac’s firewall, disk encryption, software updates, and other security settings every 30 minutes."
+  },
+  "updates": {
+    "pageDescription": "Keep software on your Mac up to date"
+  },
+  "performance": {
+    "temperatures": {
+      "sensorHint": "Readings depend on the sensors available on your Mac. Drive temperatures appear under Disk Health."
+    }
+  }
+}

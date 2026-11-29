@@ -81,9 +81,8 @@ export function registerRecycleBinIpc(): void {
   })
 
   ipcMain.handle(IPC.RECYCLE_BIN_CLEAN, async (): Promise<CleanResult> => {
-    return recordNativeCleanup('Recycle Bin', async () => {
-      const trashPath = getPlatform().paths.trashPath()
-
+    const trashPath = getPlatform().paths.trashPath()
+    return recordNativeCleanup(trashPath ? 'Trash' : 'Recycle Bin', async () => {
       if (trashPath) {
         // macOS / Linux: delete cached trash items via standard file-utils flow
         try {

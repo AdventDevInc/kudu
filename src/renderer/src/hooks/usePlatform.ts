@@ -1,19 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { PlatformInfo } from '../../../shared/types'
+import { getPlatformInfo } from '../../../shared/platform-info'
 
-const defaultInfo: PlatformInfo = {
-  platform: 'win32',
-  features: {
-    registry: true,
-    debloater: true,
-    drivers: true,
-    restorePoint: true,
-    bootTrace: true,
-    gameMode: true,
-    firewallAudit: true,
-    contextMenu: true
-  }
-}
+const defaultInfo = getPlatformInfo(globalThis.window?.kudu?.platform ?? 'win32')
 
 const PlatformContext = createContext<PlatformInfo>(defaultInfo)
 
