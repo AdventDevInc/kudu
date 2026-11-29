@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Flere filer kvalifiserer. Antallet og størrelsen gjelder de oppførte filene. Skann på nytt etter opprydding for å finne resten.",
   "windowsRollbackWarning": "Sletting av Windows.old fjerner permanent den forrige Windows-installasjonen og muligheten til å rulle tilbake til den. Velg denne gruppen bare hvis du ikke lenger trenger muligheten til å rulle tilbake i Windows.",
   "maintenanceSizeUnknown": "Besparelsen varierer",
   "maintenanceOptional": "Valgfritt vedlikehold",

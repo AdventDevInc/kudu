@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Mais ficheiros são elegíveis. A contagem e o tamanho abrangem os ficheiros listados. Analise novamente após a limpeza para encontrar os restantes.",
   "windowsRollbackWarning": "Excluir Windows.old remove permanentemente a instalação anterior do Windows e a capacidade de reverter para ela. Selecione este grupo apenas se já não precisar da reversão do Windows.",
   "maintenanceSizeUnknown": "A economia varia",
   "maintenanceOptional": "Manutenção opcional",
