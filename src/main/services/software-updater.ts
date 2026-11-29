@@ -17,6 +17,7 @@ import type {
 import { isAdmin } from './elevation'
 import { psUtf8 } from './exec-utf8'
 import { getSettings } from './settings-store'
+import { readWingetInstallerCause, type InstallerCause } from './winget-installer-log'
 
 const execFileAsync = promisify(execFile)
 
@@ -592,6 +593,14 @@ function isWingetUpgradeOk(code: number): boolean {
 
 const WINGET_TECH_MISMATCH = 0x8a15008e // APPINSTALLER_CLI_ERROR_UPDATE_INSTALL_TECHNOLOGY_MISMATCH
 const WINGET_REQUIRES_ADMIN = 0x8a150019 // APPINSTALLER_CLI_ERROR_COMMAND_REQUIRES_ADMIN
+const WINGET_SHELLEXEC_FAILED = 0x8a150006 // APPINSTALLER_CLI_ERROR_SHELLEXEC_INSTALL_FAILED
+const WINGET_MSI_FAILED = 0x8a150049 // APPINSTALLER_CLI_ERROR_MSI_INSTALL_FAILED
+
+function isWingetInstallerFailure(
+  code?: number
+): code is typeof WINGET_SHELLEXEC_FAILED | typeof WINGET_MSI_FAILED {
+  return code === WINGET_SHELLEXEC_FAILED || code === WINGET_MSI_FAILED
+}
 
 /**
  * Failures that neither an elevated nor a forced retry can fix, with a message
@@ -687,6 +696,13 @@ async function attemptWingetUpgrade(
     }
     upgradeStdout = err.stdout ?? ''
     code = err.code >>> 0
+    if (isWingetInstallerFailure(code)) {
+      return {
+        success: false,
+        output: [upgradeStdout, err.stderr].filter(Boolean).join('\n'),
+        code
+      }
+    }
   }
 
   if (isWingetUpgradeOk(code)) {
@@ -730,9 +746,7 @@ function describeWingetFailure(result: WingetAttempt): string {
 }
 
 /** Retry a failed upgrade with elevation using PowerShell Start-Process -Verb RunAs */
-async function attemptElevatedUpgrade(
-  appId: string
-): Promise<{ success: boolean; output: string }> {
+async function attemptElevatedUpgrade(appId: string): Promise<WingetAttempt> {
   // Validate appId format to prevent injection (see WINGET_ID_PATTERN)
   if (!WINGET_ID_PATTERN.test(appId)) {
     return { success: false, output: 'Invalid app ID format' }
@@ -760,6 +774,10 @@ async function attemptElevatedUpgrade(
       )
       stdout = result.stdout
     } catch (err: any) {
+      // Start-Process forwards the child exit code, but not its output.
+      if (typeof err?.code === 'number' && isWingetInstallerFailure(err.code >>> 0)) {
+        return { success: false, output: '', code: err.code >>> 0 }
+      }
       // winget's exit code is passed through, so a reboot-pending success
       // lands here too — let the rescan below judge it
       if (typeof err?.code !== 'number' || !isWingetUpgradeOk(err.code)) throw err
@@ -796,11 +814,16 @@ async function attemptElevatedUpgrade(
  * code. In these cases another retry cannot help — winget's own advice is to
  * install over the broken upgrade path — so the command is the remedy.
  */
-export function wingetRemedies(appId: string, code?: number): string[] {
+export function wingetRemedies(appId: string, code?: number, cause?: InstallerCause): string[] {
   // A rejected ID must not become a shell command the user is encouraged to paste.
   if (!isValidAppIdForSource(appId, 'winget')) return []
   const id = `"${appId}"`
   switch (code === undefined ? 0 : code >>> 0) {
+    case WINGET_SHELLEXEC_FAILED:
+    case WINGET_MSI_FAILED: {
+      const scope = cause?.kind === 'machine-scope' ? ' --scope machine' : ''
+      return [`winget upgrade --id ${id} --exact --interactive${scope}`]
+    }
     // "No applicable upgrade" / "No installed package found matching input
     // criteria": winget's *upgrade* correlation is what failed, so install
     // over the existing copy instead.
@@ -819,6 +842,27 @@ export function wingetRemedies(appId: string, code?: number): string[] {
   }
 }
 
+async function reportInstallerFailure(appId: string, code: number, output: string) {
+  const cause = await readWingetInstallerCause(appId, cleanOutput(output))
+  const installer = code === WINGET_MSI_FAILED ? 'MSI installer' : 'Installer'
+  let advice: string
+  if (cause?.kind === 'busy') {
+    const programs = cause.processes.length ? cause.processes.join(', ') : 'programs using the app'
+    advice = `Save your work and close ${programs}, then retry the update.`
+  } else if (cause?.kind === 'machine-scope') {
+    advice =
+      'This app is installed for everyone. Choose Everyone in the interactive installer to update the existing copy.'
+  } else {
+    advice =
+      'Run the interactive installer to see its prompts. For failure details, find the package log in the Logs folder listed by winget --info.'
+  }
+  return {
+    success: false,
+    error: `${installer} failed (0x${code.toString(16)}). ${advice}`,
+    suggestedCommands: wingetRemedies(appId, code, cause)
+  }
+}
+
 /** Run a single app through the winget upgrade pipeline: normal → elevated → force */
 async function upgradeAppWinget(
   appId: string,
@@ -827,6 +871,8 @@ async function upgradeAppWinget(
   // First attempt: normal upgrade
   const result = await attemptWingetUpgrade(appId)
   if (result.success) return { success: true }
+  if (isWingetInstallerFailure(result.code))
+    return reportInstallerFailure(appId, result.code, result.output)
 
   // Installer technology changed, app in use, no network…: retrying can't help
   if (isFinalWingetFailure(result)) {
@@ -841,11 +887,15 @@ async function upgradeAppWinget(
   if (!alreadyAdmin && mightNeedElevation(result)) {
     const elevated = await attemptElevatedUpgrade(appId)
     if (elevated.success) return { success: true }
+    if (isWingetInstallerFailure(elevated.code))
+      return reportInstallerFailure(appId, elevated.code, elevated.output)
   }
 
   // If still failed, retry once with --force (handles version mismatch issues)
   const retryResult = await attemptWingetUpgrade(appId, ['--force'])
   if (retryResult.success) return { success: true }
+  if (isWingetInstallerFailure(retryResult.code))
+    return reportInstallerFailure(appId, retryResult.code, retryResult.output)
 
   // Report the first attempt: the retries' output is less specific
   return {

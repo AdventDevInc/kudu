@@ -1,4 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { link, mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'fs/promises'
+import { tmpdir } from 'os'
+import { join } from 'path'
 
 // Regression tests for #462: the winget scan must never turn a failure (CLI
 // not found, timeout, crash) or a localised table into "everything is up to
@@ -349,6 +352,138 @@ describe('runUpdates (winget)', () => {
     expect(elevated(calls)).toBe(true)
     expect(upgradeCalls(calls).map((c) => c.args.includes('--force'))).toEqual([false, true])
     expect(result.errors[0].reason).toBe('Programma di installazione non riuscito: 1603 (0x643)')
+  })
+
+  describe('installer failures (#625)', () => {
+    let local: string
+    let logs: string
+    const scopeMessage =
+      'This app is already installed for everyone.\r\nChoose Everyone to update it, or pass ALLUSERS=1 to msiexec.'
+    beforeEach(async () => {
+      local = await realpath(await mkdtemp(join(tmpdir(), 'kudu-winget-')))
+      logs = join(
+        local,
+        'Packages',
+        'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe',
+        'LocalState',
+        'DiagOutputDir'
+      )
+      await mkdir(logs, { recursive: true })
+      vi.stubEnv('LOCALAPPDATA', local)
+    })
+    afterEach(async () => {
+      vi.unstubAllEnvs()
+      await rm(local, { recursive: true, force: true })
+    })
+
+    it('names the processes from the reported package log and stops after the silent attempt', async () => {
+      const path = join(logs, 'Git.Git.2.56.1-26-11-22-22-04-35.log')
+      await writeFile(
+        path,
+        [
+          'Defaulting to Cancel for suppressed message box (Retry/Cancel):',
+          'The following process(es) use Git for Windows:',
+          '',
+          'bash (PID 6792)',
+          'bash (PID 25764)',
+          'tail (PID 15632)',
+          'Please terminate those processes and retry.',
+          'private installer data'
+        ].join('\r\n')
+      )
+      const calls = scriptUpgrade([
+        {
+          stdout: `Dependency successfully installed\r\nInstallationsprotokoll: "${path}"\r\n`,
+          error: { code: 0x8a150006 | 0 }
+        }
+      ])
+      const result = await update('Git.Git')
+      expect(result.errors[0].reason).toContain('close bash, tail')
+      expect(result.errors[0].reason).not.toMatch(/6792|private installer data/)
+      expect(result.errors[0].suggestedCommands).toEqual([
+        'winget upgrade --id "Git.Git" --exact --interactive'
+      ])
+      expect(upgradeCalls(calls)).toHaveLength(1)
+      expect(elevated(calls)).toBe(false)
+    })
+
+    it('recognises an explicit scope conflict at the end of a large UTF-16 MSI log', async () => {
+      const path = join(logs, 'ArtCraft.WordCraft.0.19.1-26-11-22-22-04-35.log')
+      await writeFile(
+        path,
+        [
+          '\uFEFF' + 'x'.repeat(100_000),
+          'MSI (s): Product: WordCraft -- ' + scopeMessage,
+          'Action ended 11:09:13: LaunchConditions. Return value 3.'
+        ].join('\r\n'),
+        'utf16le'
+      )
+      const calls = scriptUpgrade([
+        { error: { code: 0x8a150049, stderr: `Installationsprotokoll: ${path}` } }
+      ])
+      const result = await update('ArtCraft.WordCraft')
+      expect(result.errors[0].reason).toContain('Choose Everyone')
+      expect(result.errors[0].suggestedCommands).toEqual([
+        'winget upgrade --id "ArtCraft.WordCraft" --exact --interactive --scope machine'
+      ])
+      expect(upgradeCalls(calls)).toHaveLength(1)
+      expect(elevated(calls)).toBe(false)
+    })
+
+    it('offers interactive diagnosis when a property alone gives no cause', async () => {
+      const path = join(logs, 'Some.App.1.0.log')
+      await writeFile(path, 'Property(S): MSIINSTALLPERUSER = 1\r\nReturn value 3.')
+      scriptUpgrade([{ stdout: path, error: { code: 0x8a150049 } }])
+      const result = await update('Some.App')
+      expect(result.errors[0].reason).toContain('winget --info')
+      expect(result.errors[0].suggestedCommands).toEqual([
+        'winget upgrade --id "Some.App" --exact --interactive'
+      ])
+    })
+
+    it('ignores missing, unrelated, escaped, or linked logs', async () => {
+      const outside = join(local, 'Some.App.1.log')
+      const other = join(logs, 'Other.App.1.log')
+      const hardlink = join(logs, 'Some.App.link.log')
+      const diagnostic = scopeMessage + '\r\nLaunchConditions. Return value 3.'
+      await writeFile(outside, diagnostic)
+      await writeFile(other, diagnostic)
+      await link(outside, hardlink)
+      for (const candidate of [outside, other, join(logs, 'Some.App.missing.log'), hardlink]) {
+        scriptUpgrade([{ stdout: candidate, error: { code: 0x8a150049 } }])
+        const result = await update('Some.App')
+        expect(result.errors[0].reason).toContain('winget --info')
+      }
+      await rm(logs, { recursive: true })
+      const elsewhere = join(local, 'elsewhere')
+      await mkdir(elsewhere)
+      await writeFile(join(elsewhere, 'Some.App.1.log'), diagnostic)
+      await symlink(elsewhere, logs, 'junction')
+      const escaped = join(logs, 'Some.App.1.log')
+      scriptUpgrade([{ stdout: escaped, error: { code: 0x8a150049 } }])
+      expect((await update('Some.App')).errors[0].reason).toContain('winget --info')
+    })
+
+    it('stops when the elevated retry reaches the installer and returns its failure', async () => {
+      const calls = scriptUpgrade(
+        [{ error: { code: 0x80070005 } }],
+        {},
+        { error: { code: 0x8a150049 | 0 } }
+      )
+      const result = await update()
+      expect(elevated(calls)).toBe(true)
+      expect(upgradeCalls(calls)).toHaveLength(1)
+      expect(result.errors[0].reason).toContain('MSI installer failed (0x8a150049)')
+    })
+
+    it('reports the installer failure reached by a forced retry', async () => {
+      scriptUpgrade([{ error: { code: 0x8a150014 } }, { error: { code: 0x8a150006 } }])
+      const result = await update()
+      expect(result.errors[0].reason).toContain('Installer failed (0x8a150006)')
+      expect(result.errors[0].suggestedCommands).toEqual([
+        'winget upgrade --id "Recol.DLSSUpdater" --exact --interactive'
+      ])
+    })
   })
 
   it('suggests installing over the upgrade when winget found no matching package', async () => {
