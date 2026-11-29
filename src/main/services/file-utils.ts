@@ -1,3 +1,4 @@
+import { findDirectFiles } from '../rules/direct-files.mjs'
 import { isWindowsRollback } from '../../shared/rollback-policy'
 import { applyCacheResetPolicy } from './cache-reset-policy'
 import { chmod, rm, rmdir, stat, lstat, readdir, open, realpath } from 'fs/promises'
@@ -320,8 +321,9 @@ export async function isExcludedResolved(path: string, exclusions: string[]): Pr
  * Overwrite a single file's contents with random data, then zeros, before deletion.
  * For directories, recursively overwrite all files within.
  */
-async function secureOverwrite(filePath: string): Promise<void> {
+async function secureOverwrite(filePath: string, fileOnly = false): Promise<void> {
   const stats = await lstat(filePath)
+  if (fileOnly && !stats.isFile()) return
   // Unlink aliases normally; overwriting them would alter data owned by another
   // path. Check ancestors too, since lstat only inspects the final component.
   if (stats.isSymbolicLink() || (stats.isFile() && stats.nlink !== 1)) return
@@ -391,14 +393,14 @@ async function secureOverwrite(filePath: string): Promise<void> {
   }
 }
 
-export async function safeDelete(filePath: string): Promise<DeleteResult> {
+export async function safeDelete(filePath: string, fileOnly = false): Promise<DeleteResult> {
   if (isDeletionRoot(filePath)) {
     return { path: filePath, success: false, reason: 'protected-path' }
   }
   const settings = getSettings()
   if (settings.cleaner.secureDelete) {
     try {
-      await secureOverwrite(filePath)
+      await secureOverwrite(filePath, fileOnly)
     } catch {
       // If overwrite fails (e.g. permission), still attempt normal deletion
     }
@@ -408,10 +410,10 @@ export async function safeDelete(filePath: string): Promise<DeleteResult> {
   // maxRetries is non-zero. Cache trees are frequently touched by antivirus
   // and indexer processes for a few milliseconds after scanning.
   const initialFailure = await attemptDelete(filePath, () =>
-    rm(filePath, { force: true, recursive: true, maxRetries: 3, retryDelay: 100 })
+    rm(filePath, { force: true, recursive: !fileOnly, maxRetries: 3, retryDelay: 100 })
   )
   if (!initialFailure) return { path: filePath, success: true }
-  if (!initialFailure.code || !GRANULAR_DELETE_ERRORS.has(initialFailure.code)) {
+  if (fileOnly || !initialFailure.code || !GRANULAR_DELETE_ERRORS.has(initialFailure.code)) {
     return { path: filePath, success: false, reason: deleteFailureReason(initialFailure) }
   }
 
@@ -662,7 +664,7 @@ async function cleanItemsNow(
       return
     }
 
-    const result = await safeDelete(item.path)
+    const result = await safeDelete(item.path, item.fileOnly)
     if (result.success) {
       receipt.add(item, 'deleted', '', true, measuredSize)
       totalCleaned += measuredSize
@@ -973,7 +975,7 @@ async function revalidateRecencyItem(
   // for the item and, below, for everything inside it.
   const exclusions = await expandExclusions(getSettings().exclusions)
   if (await isExcludedResolved(item.path, exclusions)) return 'excluded'
-  if (rootInfo.isSymbolicLink()) return 'recently-modified'
+  if (rootInfo.isSymbolicLink() || (item.fileOnly && !rootInfo.isFile())) return 'recently-modified'
   if (item.recencyCutoff !== undefined && !Number.isFinite(item.recencyCutoff))
     return 'recently-modified'
   const cutoff = item.recencyCutoff ?? Infinity
@@ -1073,76 +1075,27 @@ export async function scanMatchingFiles(
   category: string,
   subcategory: string
 ): Promise<ScanResult> {
-  const items: ScanItem[] = []
-  let totalSize = 0
-  const cutoff = Date.now() - match.minAgeDays * 24 * 60 * 60 * 1000
   const exclusions = getSettings().exclusions
-  const normalize =
-    process.platform === 'win32'
-      ? (name: string): string => name.toLowerCase()
-      : (name: string): string => name
-  const names = new Set(match.names.map(normalize))
-  const blockers = new Set((match.skipIfChildExists || []).map(normalize))
-  const suffix = match.childDirSuffix ? normalize(match.childDirSuffix) : undefined
-  const candidateDirs = new Set<string>()
-
-  for (const basePath of basePaths) {
-    if (match.childDirSuffix) {
-      try {
-        const children = await readdir(basePath, { withFileTypes: true })
-        for (const child of children) {
-          if (!child.isDirectory() || child.isSymbolicLink()) continue
-          if (normalize(child.name).endsWith(suffix!)) candidateDirs.add(join(basePath, child.name))
-        }
-      } catch {
-        // Missing or inaccessible base path.
-      }
-    } else {
-      candidateDirs.add(basePath)
-    }
+  const { files, cutoff, hasMore } = await findDirectFiles(basePaths, match, (path) =>
+    isExcluded(path, exclusions)
+  )
+  const items = files.map((file) => ({
+    ...file,
+    fileOnly: true,
+    id: randomUUID(),
+    category,
+    subcategory,
+    selected: true,
+    recencyCutoff: cutoff
+  }))
+  return {
+    category,
+    subcategory,
+    items,
+    itemCount: items.length,
+    totalSize: items.reduce((sum, item) => sum + item.size, 0),
+    ...(hasMore && { hasMore: true, descriptionKey: 'directFileLimitNote' })
   }
-
-  for (const candidateDir of candidateDirs) {
-    if (items.length >= 5000 || isExcluded(candidateDir, exclusions)) continue
-
-    try {
-      const rootStats = await lstat(candidateDir)
-      if (!rootStats.isDirectory() || rootStats.isSymbolicLink()) continue
-
-      const entries = await readdir(candidateDir, { withFileTypes: true })
-      if (entries.some((entry) => blockers.has(normalize(entry.name)))) continue
-
-      for (const entry of entries) {
-        if (items.length >= 5000) break
-        if (!entry.isFile() || entry.isSymbolicLink() || !names.has(normalize(entry.name))) continue
-
-        const filePath = join(candidateDir, entry.name)
-        if (isExcluded(filePath, exclusions)) continue
-
-        try {
-          const stats = await stat(filePath)
-          if (!stats.isFile() || stats.mtimeMs > cutoff) continue
-          items.push({
-            id: randomUUID(),
-            path: filePath,
-            size: stats.size,
-            category,
-            subcategory,
-            lastModified: stats.mtimeMs,
-            selected: true,
-            recencyCutoff: cutoff
-          })
-          totalSize += stats.size
-        } catch {
-          // File changed or became inaccessible during the scan.
-        }
-      }
-    } catch {
-      // Missing or inaccessible candidate directory.
-    }
-  }
-
-  return { category, subcategory, items, totalSize, itemCount: items.length }
 }
 
 /** Scan one declarative app rule with all of its safety options applied. */

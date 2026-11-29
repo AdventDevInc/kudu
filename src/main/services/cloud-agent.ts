@@ -2458,6 +2458,7 @@ class CloudAgentService {
         await this.postCommandResult(requestId, true, {
           scanType,
           results: appResults.map((r) => ({
+            ...(r.hasMore && { hasMore: true }),
             category: r.category,
             subcategory: r.subcategory,
             totalSize: r.totalSize,

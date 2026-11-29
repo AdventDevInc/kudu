@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+import { readFileSync } from 'fs'
+import { isNuGetDefaultCache } from './nuget-defaults.mjs'
 import { resolvePath, buildCleanerPaths } from './loader'
 import type { RulesJsonSet } from './loader'
 
@@ -60,6 +62,36 @@ describe('resolvePath', () => {
 })
 
 describe('buildCleanerPaths', () => {
+  it.each(['darwin', 'linux'] as const)('omits redirected NuGet caches from %s application paths', (platform) => {
+    const apps = JSON.parse(readFileSync(`rules/${platform}/apps.json`, 'utf8'))
+    vi.stubEnv('NUGET_HTTP_CACHE_PATH', '/work/project')
+    vi.stubEnv('NUGET_PLUGINS_CACHE_PATH', undefined)
+    vi.stubEnv('DOTNET_CLI_HOME', undefined)
+    vi.stubEnv('NUGET_PACKAGES', undefined)
+    vi.stubEnv('XDG_DATA_HOME', undefined)
+    try {
+      const nuget = buildCleanerPaths({ ...minimalJson, apps }, platform).appPaths().find((app) => app.id === 'nuget')
+      expect(nuget?.paths.map((path) => path.split('/').at(-1))).toEqual(['plugin-cache', 'plugins-cache'])
+      vi.stubEnv('NUGET_PLUGINS_CACHE_PATH', '/work/other')
+      expect(buildCleanerPaths({ ...minimalJson, apps }, platform).appPaths().find((app) => app.id === 'nuget')?.paths).toEqual([])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('skips relocated NuGet homes and caches overlapping the configured packages folder', () => {
+    const home = '/home/dev'
+    const cache = home + '/.local/share/NuGet/http-cache'
+    for (const env of [
+      { XDG_DATA_HOME: '/work/share' }, { DOTNET_CLI_HOME: '/work/dotnet' },
+      { NUGET_PACKAGES: cache }, { NUGET_PACKAGES: cache + '/packages' },
+      { NUGET_PACKAGES: home + '/.local/share/NuGet' }, { NUGET_HTTP_CACHE_PATH: '../project' }
+    ]) expect(isNuGetDefaultCache(cache, 'linux', home, env)).toBe(false)
+    expect(isNuGetDefaultCache(cache, 'linux', home, {
+      NUGET_PACKAGES: cache + '-packages', NUGET_HTTP_CACHE_PATH: cache
+    })).toBe(true)
+  })
+
   const minimalJson: RulesJsonSet = {
     system: {
       type: 'system',

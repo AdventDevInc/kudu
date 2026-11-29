@@ -133,6 +133,8 @@ export interface ScanItem {
   selected: boolean
   /** Revalidate this age cutoff immediately before deleting a scanned item. */
   recencyCutoff?: number
+  /** Direct-file rules may never delete a directory that replaced the matched file. */
+  fileOnly?: boolean
   /** An optional performance cache reset which can slow the next launch. */
   cacheReset?: boolean
   /** An optional native maintenance operation; its reclaimable size is unknown. */
@@ -143,6 +145,8 @@ export interface ScanItem {
 }
 
 export interface ScanResult {
+  /** Additional eligible files exist beyond the entries and bytes in this result. */
+  hasMore?: boolean
   category: string
   subcategory: string
   group?: string

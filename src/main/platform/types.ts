@@ -110,9 +110,7 @@ export interface RecursivePathMatch {
   maxDepth?: number
 }
 
-export interface DirectFileMatch {
-  /** Exact file names to offer for cleanup. */
-  names: string[]
+export type DirectFileMatch = ({ names: string[]; format?: never } | { format: 'godot-preview'; names?: never }) & {
   /** If set, inspect only immediate child directories ending with this suffix. */
   childDirSuffix?: string
   /** Files newer than this age are never offered. */

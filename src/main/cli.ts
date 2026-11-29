@@ -2131,7 +2131,7 @@ async function runLegacyScanClean(
         if (results.length === 0) log('  No items found.')
         else
           for (const r of results)
-            log(`  ${r.subcategory}: ${r.itemCount} items, ${formatBytes(r.totalSize)}`)
+            log(`  ${r.subcategory}: ${r.itemCount} items, ${formatBytes(r.totalSize)}${r.hasMore ? ' (more files qualify)' : ''}`)
         log('')
       }
     } catch (err: any) {
@@ -2245,6 +2245,7 @@ async function runLegacyScanClean(
           subcategory: r.subcategory,
           group: r.group || null,
           itemCount: r.itemCount,
+          ...(r.hasMore && { hasMore: true }),
           totalSize: r.totalSize,
           items: r.items.map((i) => ({ path: i.path, size: i.size, lastModified: i.lastModified }))
         })),

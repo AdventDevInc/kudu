@@ -91,51 +91,6 @@ function getDirStats(dir, minAgeDays) {
   return { totalSize, fileCount }
 }
 
-function expandFileMatches(basePath, match) {
-  const normalize = currentPlatform === 'win32' ? (name) => name.toLowerCase() : (name) => name
-  const names = new Set(match.names.map(normalize))
-  const blockers = new Set((match.skipIfChildExists || []).map(normalize))
-  const suffix = match.childDirSuffix ? normalize(match.childDirSuffix) : null
-  const cutoff = Date.now() - match.minAgeDays * 24 * 60 * 60 * 1000
-  let candidateDirs = [basePath]
-
-  if (suffix) {
-    try {
-      candidateDirs = readdirSync(basePath, { withFileTypes: true })
-        .filter(
-          (entry) =>
-            entry.isDirectory() && !entry.isSymbolicLink() && normalize(entry.name).endsWith(suffix)
-        )
-        .map((entry) => path.join(basePath, entry.name))
-    } catch {
-      return []
-    }
-  }
-
-  const matches = []
-  for (const candidateDir of candidateDirs) {
-    let entries
-    try {
-      entries = readdirSync(candidateDir, { withFileTypes: true })
-    } catch {
-      continue
-    }
-    if (entries.some((entry) => blockers.has(normalize(entry.name)))) continue
-
-    for (const entry of entries) {
-      if (!entry.isFile() || entry.isSymbolicLink() || !names.has(normalize(entry.name))) continue
-      const filePath = path.join(candidateDir, entry.name)
-      try {
-        const stats = statSync(filePath)
-        if (stats.mtimeMs <= cutoff) matches.push(filePath)
-      } catch {
-        /* skip files that change during preview */
-      }
-    }
-  }
-  return matches
-}
-
 const MAX_RECURSIVE_RULE_DIRECTORIES = 100000
 
 function parseAnchorPath(pattern, anchor, normalize) {
@@ -274,7 +229,6 @@ function expandRecursiveMatches(basePath, match) {
 }
 
 function expandRulePath(basePath, app) {
-  if (app.fileMatch) return expandFileMatches(basePath, app.fileMatch)
   if (app.recursiveMatch) return expandRecursiveMatches(basePath, app.recursiveMatch)
   if (!app.childSubdir) return [basePath]
 
@@ -309,7 +263,7 @@ function loadAllApps() {
   return apps
 }
 
-function main() {
+async function main() {
   const targetId = process.argv[2]
   const apps = loadAllApps()
 
@@ -350,7 +304,7 @@ function main() {
   }
   if (app.fileMatch) {
     console.log(
-      `  fileMatch: ${app.fileMatch.names.join(', ')} (at least ${app.fileMatch.minAgeDays} days old)`
+      `  fileMatch: ${app.fileMatch.format || app.fileMatch.names.join(', ')} (at least ${app.fileMatch.minAgeDays} days old)`
     )
     if (app.fileMatch.childDirSuffix)
       console.log(`  childDirSuffix: ${app.fileMatch.childDirSuffix}`)
@@ -363,17 +317,29 @@ function main() {
   let grandTotal = 0
   let grandFiles = 0
 
+  const { isNuGetDefaultCache } = await import('../src/main/rules/nuget-defaults.mjs')
+  const directRoots = []
   for (const templatePath of app.paths) {
     const resolved = resolvePath(templatePath, vars)
     console.log(`  📁 ${templatePath}`)
     console.log(`     → ${resolved}`)
+
+    if (app.id === 'nuget' && !isNuGetDefaultCache(resolved, currentPlatform, vars.HOME, process.env)) {
+      console.log('     Skipped due to the configured NuGet paths.')
+      continue
+    }
 
     if (!existsSync(resolved)) {
       console.log('     ⚪ Does not exist on this machine\n')
       continue
     }
 
-    if (app.childSubdir || app.recursiveMatch || app.fileMatch) {
+    if (app.fileMatch) {
+      directRoots.push(resolved)
+      continue
+    }
+
+    if (app.childSubdir || app.recursiveMatch) {
       const expanded = expandRulePath(resolved, app)
       if (expanded.length === 0) {
         console.log('     ⚪ No matching cleanup targets\n')
@@ -426,6 +392,17 @@ function main() {
       console.log(`     🟢 Exists — single file, ${formatSize(stat.size)}`)
     }
     console.log()
+  }
+
+  if (app.fileMatch) {
+    const { findDirectFiles } = await import('../src/main/rules/direct-files.mjs')
+    const { files, hasMore } = await findDirectFiles(directRoots, app.fileMatch)
+    for (const file of files) {
+      console.log(`     ${file.path}  (${formatSize(file.size)})`)
+      grandTotal += file.size
+    }
+    grandFiles = files.length
+    if (hasMore) console.log(`  Partial result: more eligible files exist beyond the ${files.length} listed.`)
   }
 
   console.log('─'.repeat(60))

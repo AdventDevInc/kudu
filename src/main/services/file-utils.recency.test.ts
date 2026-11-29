@@ -88,6 +88,22 @@ afterEach(() => {
 })
 
 describe('scanDirectory recency guard', () => {
+  it('preserves a directory that replaced a matched Godot preview', async () => {
+    const name = 'resthumb-' + 'a'.repeat(32) + '.png'
+    const preview = file(name, 30 * 24 * 60)
+    const result = await scanAppRule({
+      id: 'godot-previews', name: 'Godot Editor Previews', paths: [testDir],
+      fileMatch: { format: 'godot-preview', minAgeDays: 7 }
+    }, 'app')
+    expect(result.items).toHaveLength(1)
+    state.items = result.items
+    rmSync(preview)
+    const protectedFile = file(join(name, 'original.png'), 30 * 24 * 60)
+    const clean = await cleanItems([result.items[0].id])
+    expect(clean.filesSkipped).toBe(1)
+    expect(existsSync(protectedFile)).toBe(true)
+  })
+
   it('rechecks the age of allowlisted logs before cleaning them', async () => {
     const log = file('ollama/server.log', 3 * 24 * 60)
     const scan = await scanAppRule({
