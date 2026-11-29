@@ -360,6 +360,12 @@ function main() {
   if (app.description) console.log(`  Description: ${app.description}`)
   console.log()
 
+  if (app.cleanupAction) {
+    console.log(`  Optional native operation: ${app.cleanupAction}. Savings vary.`)
+    console.log('  Dry run complete. No native command ran.')
+    return
+  }
+
   let grandTotal = 0
   let grandFiles = 0
 

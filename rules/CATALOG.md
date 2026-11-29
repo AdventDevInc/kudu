@@ -8,10 +8,10 @@
 
 | Metric | Count |
 |--------|-------|
-| Unique app rules | 186 |
-| 🪟 Windows rules | 175 |
-| 🍎 macOS rules | 104 |
-| 🐧 Linux rules | 99 |
+| Unique app rules | 187 |
+| 🪟 Windows rules | 176 |
+| 🍎 macOS rules | 105 |
+| 🐧 Linux rules | 100 |
 
 ## AI Tools
 
@@ -163,6 +163,7 @@
 | TypeScript Typings Cache | ✅ | ✅ | ✅ |
 | Unity Editor | ✅ | ✅ | ✅ |
 | Unreal Engine Derived Data Cache | ✅ | ❌ | ❌ |
+| Unused pre-commit Hook Environments | ✅ | ✅ | ✅ |
 | Upscayl | ✅ | ❌ | ❌ |
 | uv Unused Packages | ✅ | ✅ | ✅ |
 | Visual Studio | ✅ | ❌ | ❌ |
