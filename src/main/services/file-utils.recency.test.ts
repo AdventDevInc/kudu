@@ -92,18 +92,6 @@ afterEach(() => {
 })
 
 describe('scanDirectory recency guard', () => {
-  it.each(['User Temp Files', 'System Temp Files', 'SYSTEM Account Temp Files'])(
-    'keeps Godot files under the app rule when scanning %s',
-    async (subcategory) => {
-      const rule = windowsRules.cleanTargets.find((item) => item.subcategory === subcategory)!
-      file('Godot/editor/keep.txt', 120)
-      touchDir('Godot/editor', 120)
-      touchDir('Godot', 120)
-      const ordinary = file('ordinary.tmp', 120)
-      expect(paths(await scanSystemTarget({ ...rule, path: testDir }))).toEqual([ordinary])
-    }
-  )
-
   it('offers only direct, settled Windows archives and preserves a replacement directory', async () => {
     const rule = windowsRules.cleanTargets.find((item) => item.subcategory === 'Event Log Archives')!
     const archive = file('Archive-Application-2026-10-21-17-30-01-123.evtx', 120)
@@ -120,6 +108,18 @@ describe('scanDirectory recency guard', () => {
     expect((await cleanItems([scan.items[0].id])).filesDeleted).toBe(0)
     expect(existsSync(replacement)).toBe(true)
   })
+
+  it.each(['User Temp Files', 'System Temp Files', 'SYSTEM Account Temp Files'])(
+    'keeps Godot files under the app rule when scanning %s',
+    async (subcategory) => {
+      const rule = windowsRules.cleanTargets.find((item) => item.subcategory === subcategory)!
+      file('Godot/editor/keep.txt', 120)
+      touchDir('Godot/editor', 120)
+      touchDir('Godot', 120)
+      const ordinary = file('ordinary.tmp', 120)
+      expect(paths(await scanSystemTarget({ ...rule, path: testDir }))).toEqual([ordinary])
+    }
+  )
 
   it('leaves macOS logs assigned to more specific rules out of the broad scan', async () => {
     const rule = macRules.cleanTargets.find((item) => item.subcategory === 'User Logs')!
