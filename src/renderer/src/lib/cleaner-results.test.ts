@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ScanResult } from '@shared/types'
-import { filterCleanerResults, splitSearchHighlight } from './cleaner-results'
+import { bulkCleanIds, filterCleanerResults, splitSearchHighlight } from './cleaner-results'
 
 function result(
   category: string,
@@ -126,4 +126,14 @@ describe('Cleaner result search', () => {
     expect(parts.map((part) => part.text).join('')).toBe('Cache.[1]/cache.[1]')
     expect(splitSearchHighlight('Cache', '  ')).toEqual([{ text: 'Cache', match: false }])
   })
+})
+
+it('limits category shortcuts and select-in-view to bulk-eligible IDs in mixed results', () => {
+  const mixed = result('system', 'Mixed', ['ordinary', 'cache', 'maintenance', 'unchecked'])
+  mixed.items[1].cacheReset = true
+  mixed.items[2].cleanupAction = 'windows-components'
+  mixed.items[3].selected = false
+  const rollback = result('system', 'Previous Windows Installation', ['Windows.old'])
+  const privacy = result('privacyTraces', 'Shell history', ['history'])
+  expect([rollback, mixed, privacy].flatMap(bulkCleanIds)).toEqual(['system-0'])
 })

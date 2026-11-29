@@ -1,11 +1,13 @@
-import { isWindowsRollback } from '@shared/rollback-policy'
+import { bulkCleanIds } from '@/lib/cleaner-results'
+import { cleanInBatches } from '@/lib/cleaner-batches'
+import { REGISTRY_FIX_BATCH_SIZE } from '@shared/cleaner-limits'
 import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { useScanStore } from '@/stores/scan-store'
 import { useHistoryStore } from '@/stores/history-store'
 import { useSettingsStore, refreshSettings } from '@/stores/settings-store'
 import { ScanStatus } from '@shared/enums'
-import type { ScanResult, ScheduleEntry } from '@shared/types'
+import type { CleanResult, ScanResult, ScheduleEntry } from '@shared/types'
 import { formatBytes, formatNumber } from '@/lib/utils'
 
 class ScheduleConditionChanged extends Error {}
@@ -24,7 +26,7 @@ const CLEANER_TASKS: Record<
   {
     label: string
     scan: () => Promise<ScanResult[]>
-    clean: (ids: string[]) => Promise<any>
+    clean: (ids: string[]) => Promise<CleanResult>
   }
 > = {
   'cleaner:system': {
@@ -80,8 +82,14 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
   let totalSize = 0
   let totalItems = 0
   let totalCleaned = 0
+  let deferredRegistryFixes = 0
   let totalSpaceSaved = 0
-  const categoryResults: Record<string, { found: number; cleaned: number; size: number }> = {}
+  let cleanedFrom: string | undefined
+  let cleanedTo: string | undefined
+  const categoryResults: Record<
+    string,
+    { found: number; cleaned: number; spaceSaved: number; spaceFound?: number }
+  > = {}
 
   const recordHistory = async () => {
     // Pick the most representative history type based on tasks that actually started; a
@@ -106,17 +114,19 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       timestamp: new Date().toISOString(),
       duration: Date.now() - startTime,
       // Window for looking up the deleted paths in the deletion log
-      cleanedFrom: new Date(startTime).toISOString(),
-      cleanedTo: new Date().toISOString(),
+      cleanedFrom,
+      cleanedTo,
       totalItemsFound: totalItems,
       totalItemsCleaned: totalCleaned,
-      totalItemsSkipped: totalItems - totalCleaned,
+      totalItemsSkipped: payload.autoApply ? Math.max(0, totalItems - totalCleaned) : 0,
+      totalSpaceFound: totalSize,
       totalSpaceSaved,
       categories: Object.entries(categoryResults).map(([name, d]) => ({
         name,
         itemsFound: d.found,
         itemsCleaned: d.cleaned,
-        spaceSaved: d.size
+        spaceFound: d.spaceFound,
+        spaceSaved: d.spaceSaved
       })),
       errorCount: status === 'success' ? 0 : 1,
       scheduled: true,
@@ -171,35 +181,29 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
           totalSize += size
           totalItems += found
 
-          // Cache resets and native maintenance are opt-in: they stay unselected
-          // in the cleaner and need explicit flags in the CLI, so an unattended
-          // run must never pick them up just because they were scanned.
-          const allIds = results.flatMap((r) =>
-            r.items
-              .filter((i) => !i.cacheReset && !i.cleanupAction && !isWindowsRollback(i))
-              .map((i) => i.id)
-          )
-          if (payload.autoApply && allIds.length > 0) {
-            try {
+          const category = { found, cleaned: 0, spaceFound: size, spaceSaved: 0 }
+          if (found > 0) categoryResults[label] = category
+          const ids = payload.autoApply ? results.flatMap(bulkCleanIds) : []
+          if (ids.length > 0) {
+            await assertAllowed()
+            await ensureRestorePoint()
+            const cleanBatch = async (batch: string[]) => {
               await assertAllowed()
-              await ensureRestorePoint()
-              // Creating a restore point can take a minute; the schedule's
-              // conditions must still hold right before anything is deleted.
-              await assertAllowed()
-              const cleanResult = await task.clean(allIds)
-              if (cleanResult?.errors?.length) status = 'partial'
-              const cleaned = cleanResult?.filesDeleted ?? 0
-              const saved = cleanResult?.totalCleaned ?? 0
-              totalCleaned += cleaned
-              totalSpaceSaved += saved
-              categoryResults[label] = { found, cleaned, size: saved }
-            } catch (error) {
-              if (error instanceof ScheduleConditionChanged) throw error
-              status = 'partial'
-              categoryResults[label] = { found, cleaned: 0, size: 0 }
+              cleanedFrom ??= new Date().toISOString()
+              try {
+                return await task.clean(batch)
+              } finally {
+                cleanedTo = new Date().toISOString()
+              }
             }
-          } else if (found > 0) {
-            categoryResults[label] = { found, cleaned: 0, size }
+            const cleaned = await cleanInBatches(ids, cleanBatch, taskType === 'cleaner:recycleBin')
+            category.cleaned = cleaned.result.filesDeleted
+            category.spaceSaved = cleaned.result.totalCleaned
+            totalCleaned += category.cleaned
+            totalSpaceSaved += category.spaceSaved
+            if (cleaned.error instanceof ScheduleConditionChanged) throw cleaned.error
+            if (cleaned.error || cleaned.result.errors.length || cleaned.result.filesSkipped)
+              status = 'partial'
           }
         } catch (error) {
           if (error instanceof ScheduleConditionChanged) throw error
@@ -208,27 +212,27 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       }
 
       // ── Registry fixes ──
-      if (taskType === 'registry') {
+      if (taskType === 'registry' && !startedTasks.has(taskType)) {
         try {
           markStarted(taskType)
           const entries = await window.kudu.registryScan()
           const found = entries.length
           totalItems += found
-          if (payload.autoApply && found > 0) {
-            const ids = entries.map((e) => e.id)
-            try {
+          const category = { found, cleaned: 0, spaceSaved: 0 }
+          if (found > 0) categoryResults.Registry = category
+          if (payload.autoApply) {
+            const ids = entries.filter((entry) => entry.selected === true).map((entry) => entry.id)
+            // Each registryFix call rotates backups. Keep one backup generation per run.
+            const batch = ids.slice(0, REGISTRY_FIX_BATCH_SIZE)
+            deferredRegistryFixes = ids.length - batch.length
+            if (deferredRegistryFixes) status = 'partial'
+            if (batch.length) {
               await assertAllowed()
-              const result = await window.kudu.registryFix(ids)
-              if (result.failed > 0) status = 'partial'
+              const result = await window.kudu.registryFix(batch)
+              category.cleaned = result.fixed
               totalCleaned += result.fixed
-              categoryResults['Registry'] = { found, cleaned: result.fixed, size: 0 }
-            } catch (error) {
-              if (error instanceof ScheduleConditionChanged) throw error
-              status = 'partial'
-              categoryResults['Registry'] = { found, cleaned: 0, size: 0 }
+              if (result.failed || result.fixed < batch.length) status = 'partial'
             }
-          } else if (found > 0) {
-            categoryResults['Registry'] = { found, cleaned: 0, size: 0 }
           }
         } catch (error) {
           if (error instanceof ScheduleConditionChanged) throw error
@@ -250,14 +254,18 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
               const installResult = await window.kudu.driverUpdateInstall(ids)
               if (installResult.failed > 0) status = 'partial'
               totalCleaned += installResult.installed
-              categoryResults['Drivers'] = { found, cleaned: installResult.installed, size: 0 }
+              categoryResults['Drivers'] = {
+                found,
+                cleaned: installResult.installed,
+                spaceSaved: 0
+              }
             } catch (error) {
               if (error instanceof ScheduleConditionChanged) throw error
               status = 'partial'
-              categoryResults['Drivers'] = { found, cleaned: 0, size: 0 }
+              categoryResults['Drivers'] = { found, cleaned: 0, spaceSaved: 0 }
             }
           } else if (found > 0) {
-            categoryResults['Drivers'] = { found, cleaned: 0, size: 0 }
+            categoryResults['Drivers'] = { found, cleaned: 0, spaceSaved: 0 }
           }
         } catch (error) {
           if (error instanceof ScheduleConditionChanged) throw error
@@ -279,14 +287,18 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
               const updateResult = await window.kudu.softwareUpdateRun(items)
               if (updateResult.failed > 0) status = 'partial'
               totalCleaned += updateResult.succeeded
-              categoryResults['Software'] = { found, cleaned: updateResult.succeeded, size: 0 }
+              categoryResults['Software'] = {
+                found,
+                cleaned: updateResult.succeeded,
+                spaceSaved: 0
+              }
             } catch (error) {
               if (error instanceof ScheduleConditionChanged) throw error
               status = 'partial'
-              categoryResults['Software'] = { found, cleaned: 0, size: 0 }
+              categoryResults['Software'] = { found, cleaned: 0, spaceSaved: 0 }
             }
           } else if (found > 0) {
-            categoryResults['Software'] = { found, cleaned: 0, size: 0 }
+            categoryResults['Software'] = { found, cleaned: 0, spaceSaved: 0 }
           }
         } catch (error) {
           if (error instanceof ScheduleConditionChanged) throw error
@@ -298,7 +310,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
           markStarted(taskType)
           const result = await window.kudu.cveFetch()
           totalItems += result.total
-          categoryResults['Vulnerabilities'] = { found: result.total, cleaned: 0, size: 0 }
+          categoryResults['Vulnerabilities'] = { found: result.total, cleaned: 0, spaceSaved: 0 }
         } catch {
           status = 'partial'
         }
@@ -314,9 +326,12 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
     await window.kudu.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
     refreshSettings()
 
-    const desc = payload.autoApply
+    let desc = payload.autoApply
       ? `Cleaned ${formatNumber(totalCleaned)} items (${formatBytes(totalSpaceSaved)}).`
       : `Found ${formatNumber(totalItems)} items (${formatBytes(totalSize)}) that can be cleaned.`
+    if (deferredRegistryFixes) {
+      desc += ` Deferred ${formatNumber(deferredRegistryFixes)} registry fixes for a later scan.`
+    }
     if (status === 'success')
       toast.success(`"${payload.scheduleName}" complete`, { description: desc })
     else toast.warning(`"${payload.scheduleName}" completed with issues`, { description: desc })

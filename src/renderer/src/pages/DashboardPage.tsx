@@ -1,4 +1,9 @@
-import { dashboardCleanIds } from '@/lib/dashboard-cleaner'
+import { prepareCleanerRestorePoint } from '@/lib/cleaner-restore-point'
+import {
+  DashboardCleanRun,
+  dashboardCleanIds,
+  type DashboardCategory
+} from '@/lib/dashboard-cleaner'
 import { useCleanAppPrompt } from '@/hooks/useCleanAppPrompt'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -33,7 +38,6 @@ import {
 } from 'lucide-react'
 import { HealthScore } from '@/components/shared/HealthScore'
 import { cn, formatBytes, formatDate, formatNumber } from '@/lib/utils'
-import { cleanInBatches } from '@/lib/cleaner-batches'
 import { useStatsStore } from '@/stores/stats-store'
 import { useSettingsStore } from '@/stores/settings-store'
 import { useHistoryStore } from '@/stores/history-store'
@@ -53,6 +57,8 @@ type OneClickPhase = 'idle' | 'scanning' | 'cleaning' | 'done'
 
 interface OneClickResult {
   spaceRecovered: number
+  itemsSkipped: number
+  errorCount: number
   filesCleaned: number
   registryFixed: number
   driversRemoved: number
@@ -185,7 +191,6 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const knownActiveThreats = useMalwareStore((s) => s.knownActiveThreats)
   const gameModeActive = useGameModeStore((s) => s.active)
   const gameModeActivatedAt = useGameModeStore((s) => s.activatedAt)
-  const cleanStartRef = useRef<number>(0)
   const startupLoadAttemptedRef = useRef(false)
   const navigate = useNavigate()
   const [drives, setDrives] = useState<DriveInfo[]>([])
@@ -350,111 +355,142 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     return Math.max(0, Math.min(100, score))
   })()
 
-  // ── One-click clean callbacks (unchanged logic) ────────────
+  // ── One-click clean callbacks ────────────
 
   const protectRecycleBin = useSettingsStore((s) => s.settings.cleaner.protectRecycleBin)
 
   const { prepareApps, appCloseDialog } = useCleanAppPrompt()
 
-  const runCleaners = useCallback(async (): Promise<{ space: number; files: number } | null> => {
-    const excluded = scanStore.excludedSubcategories
-    let totalSpace = 0
-    let totalFiles = 0
+  const prepareRestorePoint = useCallback(
+    () =>
+      prepareCleanerRestorePoint(
+        useSettingsStore.getState().settings.cleaner.createRestorePoint,
+        t
+      ),
+    [t]
+  )
 
-    // Scan first so the prompt can identify lock owners across every category.
-    const batches: Array<{
-      type: CleanerType
-      ids: string[]
-      clean: (ids: string[]) => Promise<CleanResult>
-    }> = []
-    for (const { type, scan, clean } of CLEANER_SCAN_FNS) {
-      if (type === CleanerType.RecycleBin && protectRecycleBin) continue
-      try {
-        setPhaseLabel(t('phaseLabelScanningType', { type }))
-        const results = await scan()
-        const ids = dashboardCleanIds(results, excluded)
-        if (ids.length) batches.push({ type, ids, clean })
-      } catch {
-        toast.error(t('toastFailedToCleanType', { type }))
+  const runCleaners = useCallback(
+    async (run: DashboardCleanRun): Promise<{ space: number; files: number } | null> => {
+      const excluded = scanStore.excludedSubcategories
+      let totalSpace = 0
+      let totalFiles = 0
+
+      // Scan first so the prompt can identify lock owners across every category.
+      const batches: Array<{
+        category: DashboardCategory
+        ids: string[]
+        clean: (ids: string[]) => Promise<CleanResult>
+      }> = []
+      for (const { type, scan, clean } of CLEANER_SCAN_FNS) {
+        if (type === CleanerType.RecycleBin && protectRecycleBin) continue
+        const category = run.category(type, type)
+        try {
+          setPhaseLabel(t('phaseLabelScanningType', { type }))
+          const results = await scan()
+          category.itemsFound = results.reduce((sum, result) => sum + result.itemCount, 0)
+          const ids = dashboardCleanIds(results, excluded)
+          if (ids.length) batches.push({ category, ids, clean })
+        } catch {
+          category.errors++
+          toast.error(t('toastFailedToCleanType', { type }))
+        }
       }
-    }
-    if (!batches.length) return { space: 0, files: 0 }
-    if (!(await prepareApps(batches.flatMap((batch) => batch.ids)))) return null
-    for (const { type, ids, clean } of batches) {
-      try {
-        setPhaseLabel(t('phaseLabelCleaningType', { type }))
-        const cleaned = await cleanInBatches(ids, clean)
-        totalSpace += cleaned.result.totalCleaned || 0
-        totalFiles += cleaned.result.filesDeleted || 0
-        if (cleaned.error) toast.error(t('toastFailedToCleanType', { type }))
-      } catch {
-        toast.error(t('toastFailedToCleanType', { type }))
+      if (!batches.length) return { space: 0, files: 0 }
+      if (!(await prepareApps(batches.flatMap((batch) => batch.ids)))) return null
+      for (const { category, ids, clean } of batches) {
+        setPhaseLabel(t('phaseLabelCleaningType', { type: category.name }))
+        await run.cleanFiles(category, ids, clean)
+        totalSpace += category.spaceSaved
+        totalFiles += category.itemsCleaned
+        if (category.errors) toast.error(t('toastFailedToCleanType', { type: category.name }))
       }
-    }
-    return { space: totalSpace, files: totalFiles }
-  }, [scanStore.excludedSubcategories, protectRecycleBin, t, prepareApps])
+      return { space: totalSpace, files: totalFiles }
+    },
+    [scanStore.excludedSubcategories, protectRecycleBin, t, prepareApps]
+  )
 
-  const runRegistry = useCallback(async (): Promise<number> => {
-    try {
-      setPhaseLabel(t('phaseLabelScanningRegistry'))
-      const entries = await window.kudu.registryScan()
-      if (!Array.isArray(entries)) return 0
-      const selectedIds = entries.filter((e) => e?.selected).map((e) => e.id)
-      if (selectedIds.length === 0) return 0
-      setPhaseLabel(t('phaseLabelFixingRegistry'))
-      const res = await window.kudu.registryFix(selectedIds)
-      return res?.fixed ?? 0
-    } catch {
-      toast.error(t('toastRegistryScanFailed'))
-      return 0
-    }
-  }, [t])
+  const runRegistry = useCallback(
+    async (run: DashboardCleanRun): Promise<number> => {
+      const category = run.category('Registry')
+      try {
+        setPhaseLabel(t('phaseLabelScanningRegistry'))
+        const entries = await window.kudu.registryScan()
+        category.itemsFound = entries.length
+        category.skipped = entries.length
+        const selectedIds = entries.filter((e) => e?.selected).map((e) => e.id)
+        if (selectedIds.length === 0) return 0
+        setPhaseLabel(t('phaseLabelFixingRegistry'))
+        const res = await run.mutate(() => window.kudu.registryFix(selectedIds))
+        category.itemsCleaned = res.fixed
+        category.skipped -= res.fixed
+        category.errors = Math.max(res.failed, res.failures.length)
+        return res.fixed
+      } catch {
+        category.errors++
+        toast.error(t('toastRegistryScanFailed'))
+        return 0
+      }
+    },
+    [t]
+  )
 
-  const runMalwareScan = useCallback(async (): Promise<{ found: number; quarantined: number }> => {
-    const malwareStore = useMalwareStore.getState()
-    malwareStore.setStatus('scanning')
-    malwareStore.setThreats([])
-    malwareStore.setActionResult(null)
-    try {
-      setPhaseLabel(t('phaseLabelScanningMalware'))
-      const result = await window.kudu.malwareScan()
-      malwareStore.setScanResult(result)
-      malwareStore.setThreats(result.threats)
+  const runMalwareScan = useCallback(
+    async (run: DashboardCleanRun): Promise<{ found: number; quarantined: number }> => {
+      const category = run.category('Malware')
+      const malwareStore = useMalwareStore.getState()
+      malwareStore.setStatus('scanning')
+      malwareStore.setThreats([])
       malwareStore.setActionResult(null)
-      malwareStore.setStatus('complete')
-      if (result.threats.length === 0) return { found: 0, quarantined: 0 }
-      setPhaseLabel(t('phaseLabelQuarantiningThreats'))
-      const paths = result.threats.map((t) => t.path)
-      const meta = result.threats.map((t) => ({
-        path: t.path,
-        detectionName: t.detectionName,
-        severity: t.severity,
-        source: t.source,
-        details: t.details
-      }))
       try {
-        const actionResult = await window.kudu.malwareQuarantine(paths, meta)
-        const failedPaths = new Set(actionResult.errors.map((error) => error.path))
-        const knownUnresolved = result.threats.filter((threat) => failedPaths.has(threat.path))
-        malwareStore.setActionResult(actionResult)
-        malwareStore.setThreats(knownUnresolved)
-        malwareStore.setUnresolvedThreatCount(
-          Math.max(actionResult.failed, result.threats.length - actionResult.succeeded)
-        )
-        return { found: result.threats.length, quarantined: actionResult.succeeded }
+        setPhaseLabel(t('phaseLabelScanningMalware'))
+        const result = await window.kudu.malwareScan()
+        malwareStore.setScanResult(result)
+        malwareStore.setThreats(result.threats)
+        malwareStore.setActionResult(null)
+        malwareStore.setStatus('complete')
+        category.itemsFound = result.threats.length
+        category.skipped = result.threats.length
+        if (result.threats.length === 0) return { found: 0, quarantined: 0 }
+        setPhaseLabel(t('phaseLabelQuarantiningThreats'))
+        const paths = result.threats.map((t) => t.path)
+        const meta = result.threats.map((t) => ({
+          path: t.path,
+          detectionName: t.detectionName,
+          severity: t.severity,
+          source: t.source,
+          details: t.details
+        }))
+        try {
+          const actionResult = await run.mutate(() => window.kudu.malwareQuarantine(paths, meta))
+          category.itemsCleaned = actionResult.succeeded
+          category.skipped -= actionResult.succeeded
+          category.errors = Math.max(actionResult.failed, category.skipped)
+          const failedPaths = new Set(actionResult.errors.map((error) => error.path))
+          const knownUnresolved = result.threats.filter((threat) => failedPaths.has(threat.path))
+          malwareStore.setActionResult(actionResult)
+          malwareStore.setThreats(knownUnresolved)
+          malwareStore.setUnresolvedThreatCount(
+            Math.max(actionResult.failed, result.threats.length - actionResult.succeeded)
+          )
+          return { found: result.threats.length, quarantined: actionResult.succeeded }
+        } catch {
+          // The scan still completed successfully. Preserve its detections so the
+          // result, history, and health score do not report active threats as clean.
+          category.errors = result.threats.length
+          malwareStore.setUnresolvedThreatCount(result.threats.length)
+          toast.error(t('malware:toastActionFailed', { action: 'quarantine' }))
+          return { found: result.threats.length, quarantined: 0 }
+        }
       } catch {
-        // The scan still completed successfully. Preserve its detections so the
-        // result, history, and health score do not report active threats as clean.
-        malwareStore.setUnresolvedThreatCount(result.threats.length)
-        toast.error(t('malware:toastActionFailed', { action: 'quarantine' }))
-        return { found: result.threats.length, quarantined: 0 }
+        category.errors++
+        malwareStore.setStatus('idle')
+        toast.error(t('toastMalwareScanFailed'))
+        return { found: 0, quarantined: 0 }
       }
-    } catch {
-      malwareStore.setStatus('idle')
-      toast.error(t('toastMalwareScanFailed'))
-      return { found: 0, quarantined: 0 }
-    }
-  }, [t])
+    },
+    [t]
+  )
 
   const runPrivacyCheck = useCallback(async (): Promise<{ score: number; issues: number }> => {
     try {
@@ -497,40 +533,56 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     }
   }, [t])
 
-  const runDrivers = useCallback(async (): Promise<{ removed: number; space: number }> => {
-    try {
-      setPhaseLabel(t('phaseLabelScanningDrivers'))
-      const scanResult = await window.kudu.driverScan()
-      const stalePackages = scanResult.packages.filter((p) => !p.isCurrent && p.selected)
-      if (stalePackages.length === 0) return { removed: 0, space: 0 }
-      setPhaseLabel(t('phaseLabelRemovingStaleDrivers'))
-      const cleanResult = await window.kudu.driverClean(stalePackages.map((p) => p.publishedName))
-      return { removed: cleanResult.removed, space: cleanResult.spaceRecovered }
-    } catch {
-      toast.error(t('toastDriverCleanupFailed'))
-      return { removed: 0, space: 0 }
-    }
-  }, [t])
+  const runDrivers = useCallback(
+    async (run: DashboardCleanRun): Promise<{ removed: number; space: number }> => {
+      const category = run.category('Stale Drivers')
+      try {
+        setPhaseLabel(t('phaseLabelScanningDrivers'))
+        const scanResult = await window.kudu.driverScan()
+        const stalePackages = scanResult.packages.filter((p) => !p.isCurrent && p.selected)
+        category.itemsFound = stalePackages.length
+        category.skipped = stalePackages.length
+        if (stalePackages.length === 0) return { removed: 0, space: 0 }
+        setPhaseLabel(t('phaseLabelRemovingStaleDrivers'))
+        const cleanResult = await run.mutate(() =>
+          window.kudu.driverClean(stalePackages.map((p) => p.publishedName))
+        )
+        category.itemsCleaned = cleanResult.removed
+        category.spaceSaved = cleanResult.spaceRecovered
+        category.skipped -= cleanResult.removed
+        category.errors = cleanResult.failed
+        return { removed: cleanResult.removed, space: cleanResult.spaceRecovered }
+      } catch {
+        category.errors++
+        toast.error(t('toastDriverCleanupFailed'))
+        return { removed: 0, space: 0 }
+      }
+    },
+    [t]
+  )
 
   const handleQuickClean = useCallback(async () => {
     if (phase !== 'idle' && phase !== 'done') return
-    cleanStartRef.current = Date.now()
+    const run = new DashboardCleanRun(prepareRestorePoint)
     setPhase('scanning')
     setResult(null)
     setStepProgress({ current: 0, total: 2 })
 
     setPhase('cleaning')
     setStepProgress({ current: 1, total: 2 })
-    const cleanerResult = await runCleaners()
+    const cleanerResult = await runCleaners(run)
     if (!cleanerResult) {
       setPhase('idle')
       return
     }
     const { space, files } = cleanerResult
     setStepProgress({ current: 2, total: 2 })
-    const regFixed = features.registry ? await runRegistry() : 0
+    const regFixed = features.registry ? await runRegistry(run) : 0
 
+    const entry = run.history()
     const oneClickResult: OneClickResult = {
+      itemsSkipped: entry?.totalItemsSkipped ?? 0,
+      errorCount: entry?.errorCount ?? 0,
       spaceRecovered: space,
       filesCleaned: files,
       registryFixed: regFixed,
@@ -543,27 +595,8 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       updatesAvailable: 0
     }
 
-    const totalItems = files + regFixed
-    if (totalItems > 0) {
-      await historyStore.addEntry({
-        id: Date.now().toString(),
-        type: 'cleaner',
-        timestamp: new Date().toISOString(),
-        duration: Date.now() - cleanStartRef.current,
-        totalItemsFound: totalItems,
-        totalItemsCleaned: totalItems,
-        totalItemsSkipped: 0,
-        totalSpaceSaved: space,
-        categories: [
-          ...(files > 0
-            ? [{ name: 'Quick Clean', itemsFound: files, itemsCleaned: files, spaceSaved: space }]
-            : []),
-          ...(regFixed > 0
-            ? [{ name: 'Registry', itemsFound: regFixed, itemsCleaned: regFixed, spaceSaved: 0 }]
-            : [])
-        ],
-        errorCount: 0
-      })
+    if (entry) {
+      await historyStore.addEntry(entry)
       recomputeStats()
     }
 
@@ -571,11 +604,20 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     setPhase('done')
     setPhaseLabel('')
     refreshDrives()
-  }, [phase, runCleaners, runRegistry, historyStore, recomputeStats, features])
+  }, [
+    phase,
+    prepareRestorePoint,
+    runCleaners,
+    runRegistry,
+    historyStore,
+    recomputeStats,
+    refreshDrives,
+    features
+  ])
 
   const handleFullClean = useCallback(async () => {
     if (phase !== 'idle' && phase !== 'done') return
-    cleanStartRef.current = Date.now()
+    const run = new DashboardCleanRun(prepareRestorePoint)
     setPhase('scanning')
     setResult(null)
     const totalSteps = 5 + (features.registry ? 1 : 0) + (features.drivers ? 1 : 0)
@@ -584,7 +626,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
 
     setPhase('cleaning')
     setStepProgress({ current: ++step, total: totalSteps })
-    const cleanerResult = await runCleaners()
+    const cleanerResult = await runCleaners(run)
     if (!cleanerResult) {
       setPhase('idle')
       return
@@ -593,16 +635,16 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     let regFixed = 0
     if (features.registry) {
       setStepProgress({ current: ++step, total: totalSteps })
-      regFixed = await runRegistry()
+      regFixed = await runRegistry(run)
     }
     let drivers = { removed: 0, space: 0 }
     if (features.drivers) {
       setStepProgress({ current: ++step, total: totalSteps })
-      drivers = await runDrivers()
+      drivers = await runDrivers(run)
     }
 
     setStepProgress({ current: ++step, total: totalSteps })
-    const malware = await runMalwareScan()
+    const malware = await runMalwareScan(run)
     setStepProgress({ current: ++step, total: totalSteps })
     const privacy = await runPrivacyCheck()
     setStepProgress({ current: ++step, total: totalSteps })
@@ -613,7 +655,10 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
         ? 0
         : await runSoftwareUpdateCheck()
 
+    const entry = run.history()
     const oneClickResult: OneClickResult = {
+      itemsSkipped: entry?.totalItemsSkipped ?? 0,
+      errorCount: entry?.errorCount ?? 0,
       spaceRecovered: space + drivers.space,
       filesCleaned: files,
       registryFixed: regFixed,
@@ -626,47 +671,8 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       updatesAvailable
     }
 
-    const totalItems = files + regFixed + drivers.removed + malware.quarantined
-    if (totalItems > 0 || malware.found > 0) {
-      await historyStore.addEntry({
-        id: Date.now().toString(),
-        type: 'cleaner',
-        timestamp: new Date().toISOString(),
-        duration: Date.now() - cleanStartRef.current,
-        totalItemsFound: totalItems + malware.found,
-        totalItemsCleaned: totalItems,
-        totalItemsSkipped: Math.max(0, malware.found - malware.quarantined),
-        totalSpaceSaved: space + drivers.space,
-        categories: [
-          ...(files > 0
-            ? [{ name: 'Full Clean', itemsFound: files, itemsCleaned: files, spaceSaved: space }]
-            : []),
-          ...(regFixed > 0
-            ? [{ name: 'Registry', itemsFound: regFixed, itemsCleaned: regFixed, spaceSaved: 0 }]
-            : []),
-          ...(drivers.removed > 0
-            ? [
-                {
-                  name: 'Stale Drivers',
-                  itemsFound: drivers.removed,
-                  itemsCleaned: drivers.removed,
-                  spaceSaved: drivers.space
-                }
-              ]
-            : []),
-          ...(malware.found > 0
-            ? [
-                {
-                  name: 'Malware',
-                  itemsFound: malware.found,
-                  itemsCleaned: malware.quarantined,
-                  spaceSaved: 0
-                }
-              ]
-            : [])
-        ],
-        errorCount: Math.max(0, malware.found - malware.quarantined)
-      })
+    if (entry) {
+      await historyStore.addEntry(entry)
       recomputeStats()
     }
 
@@ -676,6 +682,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     refreshDrives()
   }, [
     phase,
+    prepareRestorePoint,
     runCleaners,
     runRegistry,
     runDrivers,
@@ -685,9 +692,12 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     runSoftwareUpdateCheck,
     historyStore,
     recomputeStats,
+    refreshDrives,
     features
   ])
 
+  const resultHasIssues =
+    !!result && (result.errorCount > 0 || result.threatsFound > result.threatsQuarantined)
   const isRunning = phase === 'scanning' || phase === 'cleaning'
 
   // ── Helpers ────────────────────────────────────────────────
@@ -1117,13 +1127,10 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
 
       {phase === 'done' && result && (
         <div
-          className={cn(
-            'kudu-operation',
-            result.threatsFound > result.threatsQuarantined ? 'is-warning' : 'is-complete'
-          )}
+          className={cn('kudu-operation', resultHasIssues ? 'is-warning' : 'is-complete')}
           role="status"
         >
-          {result.threatsFound > result.threatsQuarantined ? (
+          {resultHasIssues ? (
             <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={1.8} />
           ) : (
             <CheckCircle2 className="h-5 w-5 shrink-0" strokeWidth={1.8} />
@@ -1132,7 +1139,9 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
             <b>
               {result.threatsFound > result.threatsQuarantined
                 ? t('scanCompleteThreats')
-                : t('resultCleanupComplete')}
+                : resultHasIssues
+                  ? t('history:receipts.withIssues')
+                  : t('resultCleanupComplete')}
             </b>
             <p>
               {result.spaceRecovered > 0 && (
@@ -1142,6 +1151,21 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
               )}
               {result.filesCleaned > 0 && (
                 <span>{t('resultFilesCleaned', { count: formatNumber(result.filesCleaned) })}</span>
+              )}
+              {result.itemsSkipped > 0 && (
+                <span>
+                  {t('history:detail.statSkipped')} {formatNumber(result.itemsSkipped)}
+                </span>
+              )}
+              {result.errorCount > 0 && (
+                <button onClick={() => navigate('/history')}>
+                  {t(
+                    result.errorCount === 1
+                      ? 'history:detail.errorCount'
+                      : 'history:detail.errorCountPlural',
+                    { count: result.errorCount }
+                  )}
+                </button>
               )}
               {result.threatsQuarantined > 0 && (
                 <button onClick={() => navigate('/malware', { state: { tab: 'quarantine' } })}>
@@ -1174,7 +1198,9 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
                   {t('updatesCount', { count: result.updatesAvailable })}
                 </button>
               )}
-              {result.spaceRecovered === 0 &&
+              {result.errorCount === 0 &&
+                result.itemsSkipped === 0 &&
+                result.spaceRecovered === 0 &&
                 result.filesCleaned === 0 &&
                 result.registryFixed === 0 &&
                 result.driversRemoved === 0 &&

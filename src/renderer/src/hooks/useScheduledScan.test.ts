@@ -21,6 +21,8 @@ vi.mock('@/stores/history-store', () => ({
 vi.mock('sonner', () => ({
   toast: { info: vi.fn(), success: vi.fn(), warning: vi.fn(), error: vi.fn() }
 }))
+import { CLEANER_BATCH_SIZE, REGISTRY_FIX_BATCH_SIZE } from '@shared/cleaner-limits'
+import { toast } from 'sonner'
 import { runSchedule } from './useScheduledScan'
 const payload = {
   scheduleId: 'one',
@@ -55,7 +57,7 @@ beforeEach(() => {
   api.scheduleAuthorize.mockReset().mockResolvedValue({ allowed: true, reason: null })
   api.systemScan.mockResolvedValue([result('Cache', 'one'), result('Logs', 'two')])
   api.systemClean.mockResolvedValue({ filesDeleted: 1, totalCleaned: 10, errors: [] })
-  api.registryScan.mockResolvedValue([{ id: 'registry-id' }])
+  api.registryScan.mockResolvedValue([{ id: 'registry-id', selected: true }])
   api.registryFix.mockResolvedValue({ fixed: 1, failed: 0 })
 })
 afterEach(() => vi.unstubAllGlobals())
@@ -184,3 +186,105 @@ it('never cleans Windows rollback even in an explicitly scoped automatic run', a
   })
   expect(api.systemClean).not.toHaveBeenCalled()
 })
+
+it('stores scan-only inventory separately from cleanup and deletion history', async () => {
+  await runSchedule({ ...payload, autoApply: false })
+  expect(api.systemClean).not.toHaveBeenCalled()
+  expect(mocks.history).toHaveBeenCalledWith(
+    expect.objectContaining({
+      totalItemsFound: 2,
+      totalSpaceFound: 20,
+      totalSpaceSaved: 0,
+      totalItemsCleaned: 0,
+      totalItemsSkipped: 0,
+      cleanedFrom: undefined,
+      cleanedTo: undefined,
+      categories: [
+        { name: 'System', itemsFound: 2, itemsCleaned: 0, spaceFound: 20, spaceSaved: 0 }
+      ]
+    })
+  )
+})
+
+it('keeps one scheduled registry backup generation and reports excess selected fixes', async () => {
+  const selected = Array.from({ length: 3 * REGISTRY_FIX_BATCH_SIZE + 1 }, (_, i) => ({
+    id: String(i),
+    selected: true
+  }))
+  api.registryScan.mockResolvedValue([
+    { id: 'com', selected: false },
+    { id: 'sysmain' },
+    ...selected
+  ])
+  api.registryFix.mockImplementation(async (ids: string[]) => ({ fixed: ids.length, failed: 0 }))
+  await runSchedule({ ...payload, tasks: ['registry', 'registry'] })
+  expect(api.registryScan).toHaveBeenCalledTimes(1)
+  expect(api.registryFix).toHaveBeenCalledTimes(1)
+  expect(api.registryFix).toHaveBeenCalledWith(
+    selected.slice(0, REGISTRY_FIX_BATCH_SIZE).map((e) => e.id)
+  )
+  expect(toast.warning).toHaveBeenCalledWith(
+    expect.any(String),
+    expect.objectContaining({ description: expect.stringContaining('registry fixes for a later scan') })
+  )
+  expect(api.scheduleRunComplete).toHaveBeenCalledWith('one', 'partial', 'run-token')
+  expect(mocks.history).toHaveBeenCalledWith(
+    expect.objectContaining({
+      totalItemsFound: selected.length + 2,
+      totalItemsCleaned: REGISTRY_FIX_BATCH_SIZE,
+      totalItemsSkipped: selected.length + 2 - REGISTRY_FIX_BATCH_SIZE
+    })
+  )
+})
+
+it('leaves the registry untouched when all findings are unchecked', async () => {
+  api.registryScan.mockResolvedValue([{ id: 'com', selected: false }])
+  await runSchedule({ ...payload, tasks: ['registry'] })
+  expect(api.registryFix).not.toHaveBeenCalled()
+})
+
+it.each(['success', 'condition', 'ipc'])(
+  'retains completed file batches on %s',
+  async (scenario) => {
+    const count = CLEANER_BATCH_SIZE + 1
+    const items = Array.from({ length: count }, (_, i) => ({
+      id: String(i),
+      size: 1,
+      selected: true
+    }))
+    api.systemScan.mockResolvedValue([
+      { ...result('Temp', 'one'), items, itemCount: count, totalSize: count }
+    ])
+    api.systemClean.mockImplementation(async (batch: string[]) => {
+      if (scenario === 'condition')
+        api.scheduleAuthorize.mockResolvedValue({ allowed: false, reason: 'power' })
+      if (scenario === 'ipc' && batch.length === 1) throw new Error('IPC failed')
+      return { filesDeleted: batch.length, totalCleaned: batch.length, filesSkipped: 0, errors: [] }
+    })
+    await runSchedule(payload)
+    expect(api.systemClean.mock.calls.map(([ids]) => ids.length)).toEqual(
+      scenario === 'condition' ? [CLEANER_BATCH_SIZE] : [CLEANER_BATCH_SIZE, 1]
+    )
+    const cleaned = scenario === 'success' ? count : CLEANER_BATCH_SIZE
+    expect(mocks.history).toHaveBeenCalledWith(
+      expect.objectContaining({
+        totalItemsCleaned: cleaned,
+        totalSpaceSaved: cleaned,
+        totalItemsSkipped: count - cleaned,
+        categories: [
+          expect.objectContaining({
+            itemsFound: count,
+            itemsCleaned: cleaned,
+            spaceSaved: cleaned,
+            spaceFound: count
+          })
+        ]
+      })
+    )
+    expect(api.scheduleRunComplete).toHaveBeenCalledWith(
+      'one',
+      scenario === 'success' ? 'success' : 'partial',
+      'run-token'
+    )
+  }
+)

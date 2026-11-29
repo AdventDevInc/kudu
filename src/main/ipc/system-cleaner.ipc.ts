@@ -1,3 +1,4 @@
+import { CLEANER_BATCH_SIZE } from '../../shared/cleaner-limits'
 import { scanSystemTarget } from '../services/system-clean-target'
 import { ipcMain } from 'electron'
 import { IPC } from '../../shared/channels'
@@ -90,15 +91,8 @@ export function registerSystemCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.SYSTEM_CLEAN, async (_event, itemIds: string[]): Promise<CleanResult> => {
     // Large scans legitimately exceed the generic 10k IPC-list limit. IDs are
     // UUIDs from Kudu's own scan cache, so keep a high but bounded cleaner cap.
-    const valid = validateStringArray(itemIds, 250_000, 100)
-    if (!valid)
-      return {
-        totalCleaned: 0,
-        filesDeleted: 0,
-        filesSkipped: 0,
-        errors: [],
-        needsElevation: false
-      }
+    const valid = validateStringArray(itemIds, CLEANER_BATCH_SIZE, 100)
+    if (!valid) throw new Error('Invalid cleaner item IDs')
     return cleanItems(valid, (processed, total, currentPath, cleanedSize) => {
       const win = getWindow()
       if (win && !win.isDestroyed())

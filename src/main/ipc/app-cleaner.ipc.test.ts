@@ -237,43 +237,22 @@ describe('APP_CLEAN handler', () => {
     vi.clearAllMocks()
   })
 
-  it('returns empty result for non-array input', async () => {
+  it('rejects non-array input', async () => {
     registerAppCleanerIpc(() => null)
     const handler = getHandler('cleaner:app:clean')
-    const result = await handler({}, 'not-array')
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, 'not-array')).rejects.toThrow('Invalid cleaner item IDs')
   })
 
-  it('returns empty result for null input', async () => {
+  it('rejects null input', async () => {
     registerAppCleanerIpc(() => null)
     const handler = getHandler('cleaner:app:clean')
-    const result = await handler({}, null)
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, null)).rejects.toThrow('Invalid cleaner item IDs')
   })
 
-  it('returns empty result for array with non-string elements', async () => {
+  it('rejects array with non-string elements', async () => {
     registerAppCleanerIpc(() => null)
     const handler = getHandler('cleaner:app:clean')
-    const result = await handler({}, [42, true])
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, [42, true])).rejects.toThrow('Invalid cleaner item IDs')
   })
 
   it('calls cleanItems with valid string IDs', async () => {
