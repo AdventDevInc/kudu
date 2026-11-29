@@ -2,6 +2,7 @@
   "$schema": "../schema/rules.schema.json",
   "type": "apps",
   "apps": [
+    { "id": "pre-commit-gc", "name": "Unused pre-commit Hook Environments", "paths": ["${HOME}/.cache/pre-commit"], "cleanupAction": "pre-commit-gc", "description": "Optional pre-commit gc operation for unused hook repositories in the configured cache. Savings vary." },
     { "id": "docker-build-cache", "name": "Docker Build Cache", "paths": ["${HOME}"], "cleanupAction": "docker-build-prune", "description": "Optional native cleanup of the active local Docker engine build cache. Prunes dangling cache unused for seven days with a 10 GB retained-cache target. Rebuilds may take longer. Does not prune containers, volumes, images, or custom Buildx builders; savings are not estimated." },
     { "id": "discord", "name": "Discord", "paths": ["${APP_SUPPORT}/discord/Cache/Cache_Data", "${APP_SUPPORT}/discord/Code Cache", "${APP_SUPPORT}/discord/GPUCache"], "description": "Discord Electron app cache, compiled code cache, and GPU cache" },
     { "id": "vscode", "name": "VS Code", "paths": ["${APP_SUPPORT}/Code/Cache/Cache_Data", "${APP_SUPPORT}/Code/Code Cache", "${APP_SUPPORT}/Code/GPUCache", "${APP_SUPPORT}/Code/logs", "${APP_SUPPORT}/Code/CachedExtensionVSIXs", "${APP_SUPPORT}/Code/CachedData"], "description": "VS Code web, compiled code, GPU, and extension caches, downloaded extension packages, and logs" },

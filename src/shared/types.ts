@@ -114,6 +114,7 @@ export interface CloudActionEntry {
 export type ManagedCleanupAction =
   | 'uv-prune'
   | 'pnpm-prune'
+  | 'pre-commit-gc'
   | 'windows-components'
   | 'delivery-optimization'
   | 'docker-build-prune'

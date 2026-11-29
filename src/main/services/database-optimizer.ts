@@ -6,6 +6,23 @@ export const DATABASE_TIMEOUT_MS = 30_000
 
 /** Run maintenance off the main thread, with a deadline for the entire operation. */
 export async function optimizeDatabase(filePath: string): Promise<number> {
+  const result = await runDatabaseHelper(filePath)
+  if (
+    typeof result.reclaimed !== 'number' ||
+    !Number.isFinite(result.reclaimed) ||
+    result.reclaimed < 0
+  )
+    throw new Error('Invalid database optimization result')
+  return result.reclaimed
+}
+
+/** A copied pre-commit database can still contain absolute paths into its former cache. */
+export async function validatePreCommitStore(filePath: string): Promise<void> {
+  const result = await runDatabaseHelper(filePath, 'validate-pre-commit')
+  if (result.valid !== true) throw new Error('Invalid pre-commit store')
+}
+
+async function runDatabaseHelper(filePath: string, operation?: 'validate-pre-commit') {
   // Shared Rollup chunks live one directory below the helper entry.
   const adjacentWorker = join(__dirname, 'database-worker.js')
   const workerPath = existsSync(adjacentWorker)
@@ -19,7 +36,7 @@ export async function optimizeDatabase(filePath: string): Promise<number> {
   const lines: string[] = []
   const { code, timedOut } = await spawnTrackedLines(
     process.execPath,
-    [workerPath, filePath],
+    operation ? [workerPath, filePath, operation] : [workerPath, filePath],
     (line) => lines.push(line),
     { timeout: DATABASE_TIMEOUT_MS, env }
   )
@@ -30,17 +47,11 @@ export async function optimizeDatabase(filePath: string): Promise<number> {
     throw new Error('Database optimization process failed')
   }
   const result = JSON.parse(lines[0]) as {
+    valid?: boolean
     reclaimed?: number
     error?: { code?: string; message: string }
   }
   if (result.error)
     throw Object.assign(new Error(result.error.message), { code: result.error.code })
-  if (
-    typeof result.reclaimed !== 'number' ||
-    !Number.isFinite(result.reclaimed) ||
-    result.reclaimed < 0
-  ) {
-    throw new Error('Invalid database optimization result')
-  }
-  return result.reclaimed
+  return result
 }

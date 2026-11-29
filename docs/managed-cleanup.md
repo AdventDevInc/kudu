@@ -1,8 +1,9 @@
 # Native cleanup operations
 
-Kudu offers four optional operations alongside ordinary file cleanup:
+Kudu offers optional tool-managed operations alongside ordinary file cleanup.
 
 - **uv Unused Packages:** discovers the configured location with `uv cache dir`, then runs `uv cache prune`.
+- **Unused pre-commit hook environments** runs `pre-commit gc` as the current, unelevated user. It requires an existing cache database in `PRE_COMMIT_HOME`, `$XDG_CACHE_HOME/pre-commit`, or the default `~/.cache/pre-commit`. Pre-commit determines which environments are unused. [pre-commit gc documentation](https://pre-commit.com/#pre-commit-gc)
 - **pnpm Unused Packages:** discovers the configured store with `pnpm store path`, then runs `pnpm store prune`. This replaces raw store deletion on Windows, macOS, and Linux.
 - **Windows Component Cleanup:** runs DISM `/Online /Cleanup-Image /StartComponentCleanup /NoRestart`, without `/ResetBase`. Requires elevation. Older component versions are removed immediately, rather than waiting for Windows' normal grace period.
 - **Delivery Optimization:** uses `Delete-DeliveryOptimizationCache -Force`, without `-IncludePinnedFiles`. Requires elevation and the Windows cmdlet. This replaces the two direct cache-directory rules.

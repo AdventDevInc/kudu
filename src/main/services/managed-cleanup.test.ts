@@ -4,10 +4,16 @@ const state = vi.hoisted(() => ({ exclusions: [] as string[], admin: true }))
 vi.mock('./settings-store', () => ({ getSettings: () => ({ exclusions: state.exclusions }) }))
 vi.mock('./elevation', () => ({ isAdmin: () => state.admin }))
 vi.mock('./exec-utf8', () => ({ execTracked: vi.fn() }))
+vi.mock('./database-optimizer', () => ({ validatePreCommitStore: vi.fn() }))
 vi.mock('fs/promises', () => ({
-  lstat: vi.fn(async () => ({ isDirectory: () => true, isSymbolicLink: () => false }))
+  lstat: vi.fn(async (path: string) => ({
+    isDirectory: () => !path.endsWith('db.db'),
+    isFile: () => path.endsWith('db.db'),
+    isSymbolicLink: () => false
+  }))
 }))
 import { execTracked } from './exec-utf8'
+import { validatePreCommitStore } from './database-optimizer'
 import { scanManagedCleanup, runManagedCleanup } from './managed-cleanup'
 import type { ScanItem } from '../../shared/types'
 const cache = resolve('test-cache')
@@ -20,6 +26,38 @@ async function uvItem() {
   return (await scanManagedCleanup('uv-prune', 'app', 'uv', cache)).items[0]
 }
 describe('native cleanup', () => {
+  it('discovers pre-commit without pruning, pins the cache for gc, and rejects stale selections', async () => {
+    state.admin = false
+    try {
+      vi.stubEnv('PRE_COMMIT_HOME', cache)
+      vi.stubEnv('XDG_CACHE_HOME', resolve('other'))
+      const [item] = (await scanManagedCleanup('pre-commit-gc', 'app', 'pre-commit', '')).items
+      expect(item).toMatchObject({ selected: false, size: 0, path: cache })
+      expect(execTracked).toHaveBeenCalledTimes(1)
+      expect(execTracked).toHaveBeenCalledWith('pre-commit', ['--version'], expect.anything())
+      expect(await runManagedCleanup(item)).toEqual({ success: true })
+      expect(execTracked).toHaveBeenLastCalledWith(
+        'pre-commit',
+        ['gc'],
+        expect.objectContaining({
+          env: expect.objectContaining({ PRE_COMMIT_HOME: cache })
+        })
+      )
+      vi.stubEnv('PRE_COMMIT_HOME', '')
+      expect((await runManagedCleanup(item)).success).toBe(false)
+      expect(execTracked).toHaveBeenCalledTimes(2)
+      vi.stubEnv('PRE_COMMIT_HOME', cache)
+      vi.mocked(validatePreCommitStore).mockRejectedValueOnce(new Error('Cache moved'))
+      expect((await runManagedCleanup(item)).success).toBe(false)
+      expect(execTracked).toHaveBeenCalledTimes(2)
+      state.admin = true
+      expect((await scanManagedCleanup('pre-commit-gc', 'app', 'pre-commit', '')).items).toEqual([])
+      expect((await runManagedCleanup(item)).success).toBe(false)
+      expect(execTracked).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
   it('discovers the configured uv cache without pruning and leaves it unselected', async () => {
     const item = await uvItem()
     expect(item).toMatchObject({ path: cache, size: 0, selected: false, cleanupAction: 'uv-prune' })

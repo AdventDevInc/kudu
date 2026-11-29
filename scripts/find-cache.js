@@ -27,6 +27,7 @@ function loadKnownPaths() {
   const files = readdirSync(platformDir).filter((f) => f.endsWith('.json'))
 
   const addRulePaths = (rule) => {
+    if (rule.cleanupAction) return
     const templates = rule.paths || (rule.path ? [rule.path] : [])
     for (const template of templates) {
       const resolved = path.normalize(

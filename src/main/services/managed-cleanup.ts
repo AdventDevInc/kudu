@@ -8,10 +8,12 @@ import { getSettings } from './settings-store'
 import { isAdmin } from './elevation'
 import { discoverDockerCleanup, pruneDockerBuildCache } from './docker-cache-cleanup'
 import { inspectJournalCleanup, JOURNAL_ROOT, vacuumJournalCleanup } from './journal-cleanup'
+import { validatePreCommitStore } from './database-optimizer'
 
 const actions = new Set<string>([
   'uv-prune',
   'pnpm-prune',
+  'pre-commit-gc',
   'windows-components',
   'delivery-optimization',
   'docker-build-prune',
@@ -41,6 +43,24 @@ async function packageCommand(action: 'uv-prune' | 'pnpm-prune', prune: boolean)
   return execTracked('pnpm', args, { timeout: prune ? 300_000 : 10_000, cwd: homedir() })
 }
 
+async function preCommitCache(): Promise<string> {
+  // pre-commit resolves PRE_COMMIT_HOME first, then XDG_CACHE_HOME, on all platforms.
+  const path =
+    process.env.PRE_COMMIT_HOME ||
+    join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'pre-commit')
+  if (!isAbsolute(path)) throw new Error('The pre-commit cache location must be absolute.')
+  const directory = await lstat(path)
+  if (
+    !directory.isDirectory() ||
+    directory.isSymbolicLink() ||
+    !(await lstat(join(path, 'db.db'))).isFile()
+  )
+    throw new Error('No existing pre-commit cache was found.')
+  const directoryPath = resolve(path)
+  await validatePreCommitStore(join(directoryPath, 'db.db'))
+  return directoryPath
+}
+
 export async function scanManagedCleanup(
   action: ManagedCleanupAction,
   category: string,
@@ -53,7 +73,11 @@ export async function scanManagedCleanup(
   let path = fallbackPath
   let dockerTarget: ScanItem['dockerTarget']
   try {
-    if (action === 'journal-vacuum') {
+    if (action === 'pre-commit-gc') {
+      if (isAdmin()) return empty
+      path = await preCommitCache()
+      await execTracked('pre-commit', ['--version'], { cwd: homedir(), timeout: 10_000 })
+    } else if (action === 'journal-vacuum') {
       if (process.platform !== 'linux' || !isAdmin() || path !== JOURNAL_ROOT) return empty
       await inspectJournalCleanup()
       label = `${label} — archived logs: 30-day / 1 GB limits`
@@ -123,7 +147,18 @@ export async function runManagedCleanup(
     return { success: false, reason: 'permission-denied' }
   running.add(action)
   try {
-    if (action === 'journal-vacuum') {
+    if (action === 'pre-commit-gc') {
+      if (isAdmin())
+        return { success: false, reason: 'Run pre-commit maintenance without elevation.' }
+      const cache = await preCommitCache()
+      if (cache !== item.path)
+        return { success: false, reason: 'Cache location changed; scan again.' }
+      await execTracked('pre-commit', ['gc'], {
+        cwd: homedir(),
+        timeout: 300_000,
+        env: { ...process.env, PRE_COMMIT_HOME: cache }
+      })
+    } else if (action === 'journal-vacuum') {
       await vacuumJournalCleanup(item.path)
     } else if (action === 'docker-build-prune') {
       await pruneDockerBuildCache(item.dockerTarget)
