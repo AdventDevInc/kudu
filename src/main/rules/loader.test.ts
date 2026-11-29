@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+import { homedir } from 'node:os'
+import { posix } from 'node:path'
 import { resolvePath, buildCleanerPaths } from './loader'
 import type { RulesJsonSet } from './loader'
 
@@ -126,6 +128,23 @@ describe('buildCleanerPaths', () => {
   }
 
   const paths = buildCleanerPaths(minimalJson, 'linux')
+
+  it('resolves Linux cleaner roots from absolute XDG overrides and falls back independently', () => {
+    try {
+      vi.stubEnv('XDG_CONFIG_HOME', '/profiles/config')
+      vi.stubEnv('XDG_CACHE_HOME', 'relative-cache')
+      vi.stubEnv('XDG_DATA_HOME', '/profiles/data')
+      const linux = buildCleanerPaths(minimalJson, 'linux')
+      expect(linux.browserPaths().chrome.base).toBe('/profiles/config/google-chrome')
+      expect(linux.browserPaths().firefox.cache).toBe(posix.join(homedir(), '.cache/mozilla/firefox'))
+      expect(linux.trashPath()).toBe('/profiles/data/Trash/files')
+      vi.stubEnv('XDG_CACHE_HOME', '/profiles/cache')
+      expect(buildCleanerPaths(minimalJson, 'linux').browserPaths().firefox.cache)
+        .toBe('/profiles/cache/mozilla/firefox')
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
 
   it('resolves systemCleanTargets', () => {
     const targets = paths.systemCleanTargets()
