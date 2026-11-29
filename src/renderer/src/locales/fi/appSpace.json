@@ -39,7 +39,7 @@
   "personalNote": "Asiakirjojasi, projektejasi, tallennuksiasi ja sovellusten henkilökohtaisia tietoja ei mitata tässä. Siivouslähderivit voivat edustaa jaettuja työkaluja, pelien asennusohjelmia tai sovelluksia, joita ei ole enää asennettu.",
   "review": "Tarkista tiedostot",
   "preparing": "Valmistellaan tarkistusta...",
-  "reviewNote": "Tarkistaa nämä säännöt uudelleen ja avaa uuden Cleaner-tarkistuksen. Valitset itse, mitä poistetaan. Välimuisti voi muodostua uudelleen, jotkin säännöt voivat nollata sovelluksen tilan, ja pelien redistributable-asennusohjelmia voidaan tarvita uudelleen korjauksia varten.",
+  "reviewNote": "Tarkistaa nämä säännöt uudelleen ja avaa uuden Cleaner-tarkistuksen. Valitset itse, mitä poistetaan. Välimuistit voivat muodostua uudelleen, ja jotkin säännöt voivat palauttaa sovelluksen tilan.",
   "manageApp": "Hallitse asennettua sovellusta",
   "scanError": "Sovellustilaa ei voitu analysoida. Yritä uudelleen.",
   "reviewError": "Uuden puhdistuksen tarkistuksen valmistelu epäonnistui. Yritä päivittää analyysi.",

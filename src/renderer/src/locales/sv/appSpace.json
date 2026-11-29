@@ -39,7 +39,7 @@
   "personalNote": "Dina dokument, projekt, sparfiler och personliga appdata mäts inte här. Rader för rensningskällor kan avse delade verktyg, spelinstallationsprogram eller appar som inte längre är installerade.",
   "review": "Granska filer",
   "preparing": "Förbereder granskning...",
-  "reviewNote": "Kontrollerar dessa regler igen och öppnar en ny granskning i Rensaren. Du väljer vad som ska tas bort. Cache kan byggas upp igen, vissa regler kan återställa appens tillstånd och installationsprogram för spelkomponenter kan behövas igen för reparationer.",
+  "reviewNote": "Kontrollerar dessa regler igen och öppnar en ny granskning i Cleaner. Du väljer vad som ska tas bort. Cachefiler kan återskapas och vissa regler kan återställa appens tillstånd.",
   "manageApp": "Hantera installerad app",
   "scanError": "Det gick inte att analysera apputrymmet. Försök igen.",
   "reviewError": "Det gick inte att förbereda en ny granskningsrunda för rensning. Försök att uppdatera analysen.",

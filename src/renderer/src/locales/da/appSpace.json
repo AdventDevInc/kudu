@@ -39,7 +39,7 @@
   "personalNote": "Dine dokumenter, projekter, gemte filer og personlige appdata måles ikke her. Rækker med oprydningskilder kan repræsentere delte værktøjer, spilinstallationsprogrammer eller apps, der ikke længere er installeret.",
   "review": "Gennemgå filer",
   "preparing": "Forbereder gennemgang...",
-  "reviewNote": "Kontrollerer disse regler igen og åbner en ny Cleaner-gennemgang. Du vælger selv, hvad der skal fjernes. Cache kan blive genopbygget, nogle regler kan nulstille appens tilstand, og installationsprogrammer til spilkomponenter kan være nødvendige igen ved reparationer.",
+  "reviewNote": "Kontrollerer disse regler igen og åbner en ny gennemgang i Cleaner. Du vælger, hvad der skal fjernes. Cachene kan blive genopbygget, og nogle regler kan nulstille appens tilstand.",
   "manageApp": "Administrer installeret app",
   "scanError": "App-plads kunne ikke analyseres. Prøv igen.",
   "reviewError": "Kunne ikke forberede en ny gennemgang af oprydning. Prøv at opdatere analysen.",

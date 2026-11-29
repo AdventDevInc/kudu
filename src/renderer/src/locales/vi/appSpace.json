@@ -39,7 +39,7 @@
   "personalNote": "Tài liệu, dự án, dữ liệu lưu và dữ liệu ứng dụng cá nhân của bạn không được đo tại đây. Các hàng nguồn dọn dẹp có thể đại diện cho công cụ dùng chung, trình cài đặt trò chơi hoặc ứng dụng không còn được cài đặt.",
   "review": "Xem lại tệp",
   "preparing": "Đang chuẩn bị xem xét...",
-  "reviewNote": "Kiểm tra lại các quy tắc này và mở một bản xem lại Cleaner mới. Bạn tự chọn nội dung cần xóa. Bộ nhớ đệm có thể được tạo lại, một số quy tắc có thể đặt lại trạng thái ứng dụng và các trình cài đặt thành phần phân phối lại của trò chơi có thể sẽ cần lại để sửa chữa.",
+  "reviewNote": "Kiểm tra lại các quy tắc này và mở một bản xem xét Cleaner mới. Bạn tự chọn nội dung cần xóa. Bộ nhớ đệm có thể được tạo lại và một số quy tắc có thể đặt lại trạng thái ứng dụng.",
   "manageApp": "Quản lý ứng dụng đã cài đặt",
   "scanError": "Không thể phân tích dung lượng ứng dụng. Hãy thử lại.",
   "reviewError": "Không thể chuẩn bị một phiên xem xét dọn dẹp mới. Hãy thử làm mới phân tích.",

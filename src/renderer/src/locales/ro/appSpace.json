@@ -39,7 +39,7 @@
   "personalNote": "Documentele, proiectele, salvările și datele personale ale aplicațiilor nu sunt măsurate aici. Rândurile surselor Cleaner pot reprezenta instrumente partajate, programe de instalare pentru jocuri sau aplicații care nu mai sunt instalate.",
   "review": "Examinați fișierele",
   "preparing": "Se pregătește revizuirea...",
-  "reviewNote": "Verifică din nou aceste reguli și deschide o examinare nouă în Cleaner. Dvs. alegeți ce să eliminați. Memoria cache se poate reconstrui, unele reguli pot reseta starea aplicației, iar programele de instalare redistribuibile pentru jocuri pot fi necesare din nou pentru reparații.",
+  "reviewNote": "Verifică din nou aceste reguli și deschide o nouă revizuire Cleaner. Alegeți ce să eliminați. Memoriile cache se pot reconstrui, iar unele reguli pot reseta starea aplicației.",
   "manageApp": "Gestionați aplicația instalată",
   "scanError": "Spațiul aplicațiilor nu a putut fi analizat. Încercați din nou.",
   "reviewError": "Nu s-a putut pregăti o nouă revizuire de curățare. Încercați să reîmprospătați analiza.",

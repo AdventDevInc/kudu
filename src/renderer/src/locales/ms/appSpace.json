@@ -39,7 +39,7 @@
   "personalNote": "Dokumen, projek, simpanan dan data aplikasi peribadi anda tidak diukur di sini. Baris sumber pembersih mungkin mewakili alat yang dikongsi, pemasang permainan atau aplikasi yang tidak lagi dipasang.",
   "review": "Semak fail",
   "preparing": "Sedang menyediakan semakan...",
-  "reviewNote": "Menyemak peraturan ini sekali lagi dan membuka semakan Cleaner yang baharu. Anda memilih perkara yang hendak dibuang. Cache mungkin dibina semula, sesetengah peraturan mungkin menetapkan semula keadaan aplikasi, dan pemasang redistributable permainan mungkin diperlukan semula untuk pembaikan.",
+  "reviewNote": "Menyemak semula peraturan ini dan membuka semakan Cleaner yang baharu. Anda memilih perkara yang hendak dibuang. Cache mungkin dibina semula dan sesetengah peraturan mungkin menetapkan semula keadaan aplikasi.",
   "manageApp": "Urus aplikasi yang dipasang",
   "scanError": "Ruang aplikasi tidak dapat dianalisis. Cuba lagi.",
   "reviewError": "Tidak dapat menyediakan semakan pembersihan baharu. Cuba muat semula analisis.",

@@ -39,7 +39,7 @@
   "personalNote": "Dokumen, proyek, simpanan, dan data aplikasi pribadi Anda tidak diukur di sini. Baris sumber pembersih dapat mewakili alat bersama, penginstal game, atau aplikasi yang sudah tidak terinstal.",
   "review": "Tinjau file",
   "preparing": "Menyiapkan peninjauan...",
-  "reviewNote": "Memeriksa aturan ini lagi dan membuka tinjauan Pembersih yang baru. Anda memilih apa yang akan dihapus. Cache dapat dibuat ulang, beberapa aturan dapat mengatur ulang status aplikasi, dan penginstal redistributable game mungkin diperlukan lagi untuk perbaikan.",
+  "reviewNote": "Memeriksa aturan ini lagi dan membuka tinjauan Cleaner yang baru. Anda memilih apa yang akan dihapus. Cache mungkin dibuat ulang dan beberapa aturan dapat mengatur ulang status aplikasi.",
   "manageApp": "Kelola aplikasi terpasang",
   "scanError": "Ruang aplikasi tidak dapat dianalisis. Coba lagi.",
   "reviewError": "Tidak dapat menyiapkan peninjauan pembersihan yang baru. Coba segarkan analisis.",
