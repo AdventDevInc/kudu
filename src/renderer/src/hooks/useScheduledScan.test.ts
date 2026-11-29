@@ -22,6 +22,7 @@ vi.mock('sonner', () => ({
   toast: { info: vi.fn(), success: vi.fn(), warning: vi.fn(), error: vi.fn() }
 }))
 import { CLEANER_BATCH_SIZE, REGISTRY_FIX_BATCH_SIZE } from '@shared/cleaner-limits'
+import { toast } from 'sonner'
 import { runSchedule } from './useScheduledScan'
 const payload = {
   scheduleId: 'one',
@@ -205,28 +206,33 @@ it('stores scan-only inventory separately from cleanup and deletion history', as
   )
 })
 
-it('batches only positively selected registry fixes and counts all findings', async () => {
-  const selected = Array.from({ length: REGISTRY_FIX_BATCH_SIZE + 1 }, (_, i) => ({
+it('keeps one scheduled registry backup generation and reports excess selected fixes', async () => {
+  const selected = Array.from({ length: 3 * REGISTRY_FIX_BATCH_SIZE + 1 }, (_, i) => ({
     id: String(i),
     selected: true
   }))
   api.registryScan.mockResolvedValue([
-    ...selected,
     { id: 'com', selected: false },
-    { id: 'sysmain' }
+    { id: 'sysmain' },
+    ...selected
   ])
   api.registryFix.mockImplementation(async (ids: string[]) => ({ fixed: ids.length, failed: 0 }))
-  await runSchedule({ ...payload, tasks: ['registry'] })
-  expect(api.registryFix.mock.calls.map(([ids]) => ids.length)).toEqual([
-    REGISTRY_FIX_BATCH_SIZE,
-    1
-  ])
-  expect(api.registryFix.mock.calls.flatMap(([ids]) => ids)).toEqual(selected.map((e) => e.id))
+  await runSchedule({ ...payload, tasks: ['registry', 'registry'] })
+  expect(api.registryScan).toHaveBeenCalledTimes(1)
+  expect(api.registryFix).toHaveBeenCalledTimes(1)
+  expect(api.registryFix).toHaveBeenCalledWith(
+    selected.slice(0, REGISTRY_FIX_BATCH_SIZE).map((e) => e.id)
+  )
+  expect(toast.warning).toHaveBeenCalledWith(
+    expect.any(String),
+    expect.objectContaining({ description: expect.stringContaining('registry fixes for a later scan') })
+  )
+  expect(api.scheduleRunComplete).toHaveBeenCalledWith('one', 'partial', 'run-token')
   expect(mocks.history).toHaveBeenCalledWith(
     expect.objectContaining({
       totalItemsFound: selected.length + 2,
-      totalItemsCleaned: selected.length,
-      totalItemsSkipped: 2
+      totalItemsCleaned: REGISTRY_FIX_BATCH_SIZE,
+      totalItemsSkipped: selected.length + 2 - REGISTRY_FIX_BATCH_SIZE
     })
   )
 })

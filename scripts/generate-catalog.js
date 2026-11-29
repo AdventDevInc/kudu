@@ -35,13 +35,16 @@ function loadDatabaseTargets(platform) {
 
 function loadBrowsers(platform) {
   const filePath = path.join(RULES_DIR, platform, 'browsers.json')
-  if (!existsSync(filePath)) return { chromium: [], hasFirefox: false, hasSafari: false }
+  if (!existsSync(filePath)) return []
   const data = JSON.parse(readFileSync(filePath, 'utf-8'))
-  return {
-    chromium: (data.chromium || []).map((b) => b.key),
-    hasFirefox: !!data.firefox,
-    hasSafari: !!data.safari
+  const keys = (data.chromium || []).map((b) => b.key)
+  if (data.firefox) keys.push('firefox')
+  // The app cleaner owns Zen's cache. Its rule is listed under Applications.
+  for (const fork of data.firefoxForks || []) {
+    if (fork.key !== 'zen') keys.push(fork.key)
   }
+  if (data.safari) keys.push('safari')
+  return keys
 }
 
 function main() {
@@ -130,6 +133,9 @@ function main() {
 
   const browserNames = {
     chrome: 'Google Chrome',
+    chromeBeta: 'Google Chrome Beta',
+    chromeDev: 'Google Chrome Dev',
+    chromeCanary: 'Google Chrome Canary',
     edge: 'Microsoft Edge',
     brave: 'Brave',
     opera: 'Opera',
@@ -138,38 +144,26 @@ function main() {
     arc: 'Arc',
     chromium: 'Chromium',
     firefox: 'Firefox',
+    floorp: 'Floorp',
+    librewolf: 'LibreWolf',
+    waterfox: 'Waterfox',
     safari: 'Safari'
   }
 
-  const allBrowsers = new Set()
-  const browserPlatforms = {}
+  const browserPlatforms = new Map()
   for (const p of PLATFORMS) {
-    const b = loadBrowsers(p)
-    for (const key of b.chromium) {
-      allBrowsers.add(key)
-      browserPlatforms[key] = browserPlatforms[key] || new Set()
-      browserPlatforms[key].add(p)
-    }
-    if (b.hasFirefox) {
-      allBrowsers.add('firefox')
-      browserPlatforms['firefox'] = browserPlatforms['firefox'] || new Set()
-      browserPlatforms['firefox'].add(p)
-    }
-    if (b.hasSafari) {
-      allBrowsers.add('safari')
-      browserPlatforms['safari'] = browserPlatforms['safari'] || new Set()
-      browserPlatforms['safari'].add(p)
+    for (const key of loadBrowsers(p)) {
+      if (!browserPlatforms.has(key)) browserPlatforms.set(key, new Set())
+      browserPlatforms.get(key).add(p)
     }
   }
 
   w('| Browser | ' + PLATFORMS.map((p) => PLATFORM_EMOJI[p]).join(' | ') + ' |')
   w('|---------|' + PLATFORMS.map(() => ':---:').join('|') + '|')
 
-  for (const key of Array.from(allBrowsers).sort()) {
+  for (const key of Array.from(browserPlatforms.keys()).sort()) {
     const name = browserNames[key] || key
-    const cols = PLATFORMS.map((p) =>
-      browserPlatforms[key] && browserPlatforms[key].has(p) ? '✅' : '❌'
-    )
+    const cols = PLATFORMS.map((p) => (browserPlatforms.get(key).has(p) ? '✅' : '❌'))
     w(`| ${name} | ${cols.join(' | ')} |`)
   }
   w()
