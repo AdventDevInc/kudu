@@ -261,6 +261,9 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
       return {
         chrome: config.chrome,
+        chromeBeta: config.chromeBeta,
+        chromeDev: config.chromeDev,
+        chromeCanary: config.chromeCanary,
         edge: config.edge,
         brave: config.brave,
         opera: config.opera,

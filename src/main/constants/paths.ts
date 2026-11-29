@@ -52,8 +52,7 @@ export const SYSTEM_PATHS = {
 const CHROMIUM_CACHE_DIRS = {
   cache: 'Cache\\Cache_Data',
   codeCache: 'Code Cache',
-  gpuCache: 'GPUCache',
-  serviceWorker: 'Service Worker\\CacheStorage'
+  gpuCache: 'GPUCache'
 }
 
 export const BROWSER_PATHS = {

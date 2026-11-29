@@ -19,6 +19,9 @@ export interface ChromiumBrowser extends BrowserPaths {
 
 const BROWSERS: Array<{ key: string; label: string; hasProfiles: boolean }> = [
   { key: 'chrome', label: 'Chrome', hasProfiles: true },
+  { key: 'chromeBeta', label: 'Chrome Beta', hasProfiles: true },
+  { key: 'chromeDev', label: 'Chrome Dev', hasProfiles: true },
+  { key: 'chromeCanary', label: 'Chrome Canary', hasProfiles: true },
   { key: 'edge', label: 'Edge', hasProfiles: true },
   { key: 'brave', label: 'Brave', hasProfiles: true },
   { key: 'vivaldi', label: 'Vivaldi', hasProfiles: true },
