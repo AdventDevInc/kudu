@@ -1,5 +1,4 @@
-import { isWindowsRollback } from '@shared/rollback-policy'
-import { bulkCleanerItems } from '../lib/cleaner-results'
+import { bulkCleanIds } from '@/lib/cleaner-results'
 import { create } from 'zustand'
 import type { ScanResult, ProgressData, ScanItem, CleanError } from '@shared/types'
 import { ScanStatus, CleanerType } from '@shared/enums'
@@ -152,11 +151,11 @@ export const useScanStore = create<ScanState>((set, get) => ({
       const next = new Set(s.selectedItems)
       const excluded = new Set(s.excludedSubcategories)
       s.results
-        .filter((r) => r.category === category && !isWindowsRollback(r))
+        .filter((r) => r.category === category)
         .forEach((r) => {
-          const items = bulkCleanerItems(r)
-          if (!items.length) return
-          items.forEach((item) => next.add(item.id))
+          const ids = bulkCleanIds(r)
+          if (!ids.length) return
+          ids.forEach((id) => next.add(id))
           excluded.delete(r.subcategory)
         })
       saveExcluded(excluded)
@@ -177,10 +176,11 @@ export const useScanStore = create<ScanState>((set, get) => ({
     }),
   toggleCategory: (category) => {
     const state = get()
-    const categoryItems = state.results
-      .filter((r) => r.category === category && !isWindowsRollback(r))
-      .flatMap((r) => bulkCleanerItems(r, state.selectedItems))
-    const allSelected = categoryItems.every((item) => state.selectedItems.has(item.id))
+    const categoryIds = state.results
+      .filter((r) => r.category === category)
+      .flatMap(bulkCleanIds)
+    if (!categoryIds.length) return
+    const allSelected = categoryIds.every((id) => state.selectedItems.has(id))
     if (allSelected) {
       state.deselectAll(category)
     } else {

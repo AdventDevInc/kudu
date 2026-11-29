@@ -122,7 +122,7 @@ Built-in rules should use template variables instead of machine-specific hardcod
 - Add `"minAgeDays"` when a cache or log needs a longer retention window. Directory contents are checked recursively before a whole directory is offered.
 - Add `"childSubdir"` if caches are in versioned subdirectories (e.g. JetBrains stores caches in `JetBrains/<version>/caches`).
 - Add `"recursiveMatch"` only when cache paths have dynamic nesting. It returns exact target directory names beneath a required anchor and never follows directory links. For broad bases, provide `"anchorPaths"` so anchor discovery follows bounded relative patterns instead of recursively walking unrelated folders.
-- Add `"fileMatch"` only for a small allowlist of exact direct filenames. It can inspect immediate child directories by suffix, but never traverses their nested state.
+- Add `"fileMatch"` for exact direct filenames or a built-in filename format. It can inspect immediate child directories by suffix, but never traverses their nested state.
 
 ### 5. Editor Autocomplete
 
@@ -164,7 +164,7 @@ The test suite includes schema validation tests that verify every rule file.
     "excludedAncestors": ["Local Storage", "IndexedDB"],
     "maxDepth": 12             // Optional; defaults to 12, maximum 32.
   },
-  "fileMatch": {               // Optional alternative for exact direct files.
+  "fileMatch": {               // Optional selector for direct files.
     "names": ["installer.exe", "current.blockmap"],
     "childDirSuffix": "-updater", // Optional; inspect matching immediate children.
     "minAgeDays": 14,          // Required for file matches.
@@ -174,7 +174,7 @@ The test suite includes schema validation tests that verify every rule file.
 }
 ```
 
-`childSubdir`, `recursiveMatch`, and `fileMatch` are mutually exclusive. Recursive targets and file-match names must be single names, not paths or globs; this prevents a broad base path from becoming directly cleanable. Each `anchorPaths` value is relative to a configured base, may use `*` for exactly one directory segment, and must end with the configured anchor name. A file match considers direct files only, and `skipIfChildExists` rejects the whole candidate directory when protected state such as `pending` is present.
+`childSubdir`, `recursiveMatch`, and `fileMatch` are mutually exclusive. Recursive targets and file-match names must be single names, not paths or globs; this prevents a broad base path from becoming directly cleanable. Each `anchorPaths` value is relative to a configured base, may use `*` for exactly one directory segment, and must end with the configured anchor name. Use either `names` or a built-in `format`. The `godot-preview` format accepts `resthumb-` followed by 32 lowercase hexadecimal digits and `.png`, `_small.png`, or `.txt`. Runtime and preview return up to 5,000 eligible files per rule and flag partial totals when another eligible file exists. A file match considers direct files only, and `skipIfChildExists` rejects the whole candidate directory when protected state such as `pending` is present.
 
 ### System Clean Target (`system.json`)
 
@@ -216,6 +216,11 @@ Use `"dbFiles": "$chromium"` to reference the `sharedDbFileSets` instead of repe
 - Hugging Face cleanup covers only the optional Xet transfer cache, with a seven-day retention window and `cacheReset: true`. The Hub cache contains the models and datasets used for offline loading and must not be included in ordinary cleanup. See [Hugging Face cache documentation](https://huggingface.co/docs/huggingface_hub/guides/manage-cache).
 - LM Studio's legacy `~/.cache/lm-studio` directory is an application home, not a disposable cache. Never target it wholesale: it can contain models, conversations, and settings. Server logs are scoped to `server-logs` in the legacy or current `~/.lmstudio` home. Custom home locations are not discovered by these rules. See [LM Studio home resolution](https://github.com/lmstudio-ai/lmstudio-js/blob/main/packages/lms-common-server/src/findLMStudioHome.ts).
 - Insomnia's `responses` directory holds saved response bodies referenced by its database. Preserve it alongside collections, environments, and credentials; only target separate runtime caches and diagnostic logs. See [Insomnia response storage](https://github.com/Kong/insomnia/blob/develop/packages/insomnia/src/main/network/libcurl-promise.ts).
+- Maven's local repository can contain unpublished artifacts. Conda environments can depend on files in the package cache. Both trees are outside raw cleanup. [Maven local repositories](https://maven.apache.org/repositories/local.html) and [Conda clean options](https://docs.conda.io/projects/conda/en/stable/commands/clean.html).
+- Limit Deno to generated compiler output under `gen`, JetBrains IDEs to versioned `caches` leaves, and Claude Code download cleanup to `~/.claude/cache`. The sibling trees hold Deno origin data, IDE Local History, and installed Claude plugins. [Deno directory layout](https://github.com/denoland/deno/blob/main/libs/resolver/cache/deno_dir.rs), [JetBrains Local History](https://www.jetbrains.com/help/idea/local-history.html), and [Claude plugin installation](https://code.claude.com/docs/en/plugins/loading#find-plugins-on-disk).
+- NuGet's Unix HTTP and plugin-operation caches use `v3-cache` and `plugins-cache` in older clients and `http-cache` and `plugin-cache` in newer clients. Kudu checks these leaves under the default `~/.local/share/NuGet` after seven days. A redirected cache or data home disables the corresponding defaults. Paths overlapping `NUGET_PACKAGES` are also skipped. [NuGet 6.0 source](https://github.com/NuGet/NuGet.Client/blob/6.0.0.280/src/NuGet.Core/NuGet.Common/PathUtil/NuGetEnvironment.cs) and [NuGet 10 source](https://github.com/NuGet/NuGet.Client/blob/v10.0.201/src/NuGet.Core/NuGet.Common/PathUtil/NuGetEnvironment.cs).
+- Godot preview cleanup matches generated editor thumbnails and metadata directly in the cache directory, with seven days of retention. Close the editor before cleanup. Windows supports the local application data and temp cache locations. [Godot preview filenames](https://github.com/godotengine/godot/blob/4.6-stable/editor/inspector/editor_resource_preview.cpp), [editor paths](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html#editor-data-paths), and [Windows cache resolution](https://github.com/godotengine/godot/blob/4.6-stable/platform/windows/os_windows.cpp#L2262-L2272).
+- Heroic Flatpak GPU cache reset requires local selection and retains seven days of files. Close Heroic before resetting its GPU cache. [Heroic troubleshooting](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Troubleshooting#heroic-doesnt-open--blank-window).
 - Windows Ollama logs use an exact `fileMatch` allowlist under `%LOCALAPPDATA%/Ollama`, retaining files modified within one day. File-match retention is rechecked before deletion. macOS uses `~/.ollama/logs`; Linux has no app-file rule because standard installations log to the system journal or stdout. See [Ollama troubleshooting](https://docs.ollama.com/troubleshooting).
 
 ### General rules

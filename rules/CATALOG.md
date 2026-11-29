@@ -9,9 +9,9 @@
 | Metric | Count |
 |--------|-------|
 | Unique app rules | 185 |
-| 🪟 Windows rules | 174 |
+| 🪟 Windows rules | 173 |
 | 🍎 macOS rules | 103 |
-| 🐧 Linux rules | 98 |
+| 🐧 Linux rules | 99 |
 
 ## AI Tools
 
@@ -73,7 +73,6 @@
 | Chocolatey Logs | ✅ | ❌ | ❌ |
 | CocoaPods Cache | ❌ | ✅ | ❌ |
 | Composer Cache | ✅ | ✅ | ✅ |
-| Conda Package Cache | ✅ | ✅ | ✅ |
 | CurseForge | ✅ | ❌ | ❌ |
 | DaVinci Resolve | ✅ | ✅ | ✅ |
 | Deno Cache | ✅ | ✅ | ✅ |
@@ -95,6 +94,7 @@
 | GitHub Desktop | ✅ | ✅ | ❌ |
 | Go Build Cache | ✅ | ✅ | ✅ |
 | Go Module Cache | ✅ | ✅ | ✅ |
+| Godot Editor Previews | ✅ | ✅ | ✅ |
 | Google Cloud CLI Cache | ✅ | ✅ | ✅ |
 | Google Drive | ✅ | ❌ | ❌ |
 | Google Earth | ✅ | ✅ | ❌ |
@@ -116,7 +116,6 @@
 | Linear | ✅ | ✅ | ✅ |
 | Logitech G HUB | ✅ | ❌ | ❌ |
 | Loom | ✅ | ✅ | ✅ |
-| Maven Cache | ✅ | ✅ | ✅ |
 | Microsoft Edge Update Logs | ✅ | ❌ | ❌ |
 | Microsoft Edge WebView2 Caches | ✅ | ❌ | ❌ |
 | Microsoft Teams | ✅ | ✅ | ✅ |
@@ -124,7 +123,7 @@
 | node-gyp Cache | ✅ | ✅ | ✅ |
 | Notion | ✅ | ✅ | ✅ |
 | npm Cache | ✅ | ✅ | ✅ |
-| NuGet Cache | ✅ | ❌ | ❌ |
+| NuGet Cache | ✅ | ✅ | ✅ |
 | NVIDIA App | ✅ | ❌ | ❌ |
 | NVIDIA Driver Downloads | ✅ | ❌ | ❌ |
 | OBS Studio | ✅ | ✅ | ✅ |
@@ -192,6 +191,7 @@
 | Epic Games Launcher Web Cache | ✅ | ✅ | ❌ |
 | Fortnite | ✅ | ❌ | ❌ |
 | GOG Galaxy | ✅ | ❌ | ❌ |
+| Heroic Flatpak GPU Cache | ❌ | ❌ | ✅ |
 | Heroic Games Launcher | ❌ | ✅ | ✅ |
 | itch.io | ✅ | ✅ | ✅ |
 | Lutris | ❌ | ❌ | ✅ |
@@ -287,7 +287,6 @@
 - Firewall Logs 🔒
 - Font Cache 🔒
 - HTTP Error Logs 🔒
-- Installer Patch Cache 🔒
 - Internet Cache
 - Kernel Live Dump Files 🔒
 - Local Service Certificate Cache 🔒

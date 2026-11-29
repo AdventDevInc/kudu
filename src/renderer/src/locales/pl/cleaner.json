@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Więcej plików kwalifikuje się do usunięcia. Liczba i rozmiar obejmują wymienione pliki. Po oczyszczeniu przeskanuj ponownie, aby znaleźć pozostałe.",
   "windowsRollbackWarning": "Usunięcie folderu Windows.old trwale usuwa poprzednią instalację Windows oraz możliwość przywrócenia do niej systemu. Wybierz tę grupę tylko wtedy, gdy nie potrzebujesz już możliwości wycofania zmian w Windows.",
   "maintenanceSizeUnknown": "Oszczędności mogą się różnić",
   "maintenanceOptional": "Konserwacja opcjonalna",

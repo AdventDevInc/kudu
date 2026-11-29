@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ScanResult } from '@shared/types'
-import { bulkCleanerItems, filterCleanerResults, splitSearchHighlight } from './cleaner-results'
+import { bulkCleanIds, filterCleanerResults, splitSearchHighlight } from './cleaner-results'
 
 function result(
   category: string,
@@ -31,8 +31,7 @@ const labels = (entry: ScanResult) => (entry.category === 'system' ? 'System' : 
 it('keeps unchosen shader resets out of select-in-view and category clean', () => {
   const gaming = result('gaming', 'Gaming', ['launcher', 'shader', 'second shader'])
   gaming.items[1].cacheReset = gaming.items[2].cacheReset = true
-  expect(bulkCleanerItems(gaming)).toEqual([gaming.items[0]])
-  expect(bulkCleanerItems(gaming, new Set([gaming.items[1].id]))).toEqual(gaming.items.slice(0, 2))
+  expect(bulkCleanIds(gaming)).toEqual([gaming.items[0].id])
 })
 
 describe('Cleaner result search', () => {
@@ -133,4 +132,14 @@ describe('Cleaner result search', () => {
     expect(parts.map((part) => part.text).join('')).toBe('Cache.[1]/cache.[1]')
     expect(splitSearchHighlight('Cache', '  ')).toEqual([{ text: 'Cache', match: false }])
   })
+})
+
+it('limits category shortcuts and select-in-view to bulk-eligible IDs in mixed results', () => {
+  const mixed = result('system', 'Mixed', ['ordinary', 'cache', 'maintenance', 'unchecked'])
+  mixed.items[1].cacheReset = true
+  mixed.items[2].cleanupAction = 'windows-components'
+  mixed.items[3].selected = false
+  const rollback = result('system', 'Previous Windows Installation', ['Windows.old'])
+  const privacy = result('privacyTraces', 'Shell history', ['history'])
+  expect([rollback, mixed, privacy].flatMap(bulkCleanIds)).toEqual(['system-0'])
 })

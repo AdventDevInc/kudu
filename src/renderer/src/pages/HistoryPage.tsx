@@ -1036,7 +1036,11 @@ function ScanDetailPopup({ entry, onClose }: { entry: ScanHistoryEntry; onClose:
         <div className="mb-5 grid grid-cols-4 gap-2.5">
           <DetailStat
             label={t('detail.statFound')}
-            value={entry.totalItemsFound.toLocaleString()}
+            value={
+              entry.totalSpaceFound
+                ? `${entry.totalItemsFound.toLocaleString()} (${formatBytes(entry.totalSpaceFound)})`
+                : entry.totalItemsFound.toLocaleString()
+            }
           />
           <DetailStat
             label={t('detail.statProcessed')}
@@ -1111,11 +1115,17 @@ function ScanDetailPopup({ entry, onClose }: { entry: ScanHistoryEntry; onClose:
                     >
                       {cat.itemsCleaned}
                     </span>
+                    {cat.spaceFound !== undefined && cat.spaceFound > 0 && (
+                      <span className="shrink-0 text-right font-mono text-[11px] text-zinc-400">
+                        {t('detail.statFound')} {formatBytes(cat.spaceFound)}
+                      </span>
+                    )}
                     {cat.spaceSaved > 0 && (
                       <span
                         className="w-18 shrink-0 text-right font-mono text-[11px]"
                         style={{ color: 'var(--text-muted)' }}
                       >
+                        {cat.spaceFound !== undefined && t('detail.statSpaceSaved') + ' '}
                         {formatBytes(cat.spaceSaved)}
                       </span>
                     )}

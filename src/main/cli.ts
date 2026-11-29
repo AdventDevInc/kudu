@@ -1,7 +1,6 @@
+import { scanSystemTarget } from './services/system-clean-target'
 import { isWindowsRollback } from '../shared/rollback-policy'
 import { scanGaming } from './services/gaming-scan'
-import { applyCacheResetPolicy } from './services/cache-reset-policy'
-import { scanManagedCleanup } from './services/managed-cleanup'
 import { flushCliOutput } from './services/cli-output'
 import { app } from 'electron'
 import { existsSync } from 'fs'
@@ -11,8 +10,6 @@ import {
   scanDirectory,
   scanFile,
   scanAppRule,
-  scanMultipleDirectories,
-  resolveChildSubdirs,
   cleanItems
 } from './services/file-utils'
 import { cacheItems, clearCache } from './services/scan-cache'
@@ -218,39 +215,10 @@ async function scanSystem(): Promise<ScanResult[]> {
   const category = CleanerType.System
   const platform = getPlatform()
   const targets = platform.paths.systemCleanTargets()
-  const protectedEventLogs = platform.paths.protectedEventLogs()
-  const eventLogsTarget = targets.find((t) => t.subcategory === 'Event Log Archives')
 
   for (const target of targets) {
     try {
-      let result
-      const recency = { deepRecencyCheck: target.deepRecencyCheck === true }
-      if (target.cleanupAction) {
-        result = await scanManagedCleanup(
-          target.cleanupAction,
-          category,
-          target.subcategory,
-          target.path
-        )
-      } else if (target.childSubdir) {
-        const childPaths = await resolveChildSubdirs([target.path], target.childSubdir)
-        result = await scanMultipleDirectories(childPaths, category, target.subcategory, recency)
-      } else {
-        result = await scanDirectory(target.path, category, target.subcategory, recency)
-      }
-      if (eventLogsTarget && target.path === eventLogsTarget.path) {
-        result.items = result.items.filter((item) => {
-          const fileName = item.path.split(/[\\/]/).pop()?.toLowerCase() || ''
-          return !protectedEventLogs.some((p) => fileName === p)
-        })
-        result.totalSize = result.items.reduce((s, item) => s + item.size, 0)
-        result.itemCount = result.items.length
-      }
-      applyCacheResetPolicy(result, target.cacheReset)
-      if (isWindowsRollback(target)) {
-        result.descriptionKey = 'windowsRollbackWarning'
-        for (const item of result.items) item.selected = false
-      }
+      const result = await scanSystemTarget(target)
       if (result.items.length > 0) {
         cacheItems(result.items)
         results.push(result)
@@ -2098,7 +2066,7 @@ async function runLegacyScanClean(
         if (results.length === 0) log('  No items found.')
         else
           for (const r of results)
-            log(`  ${r.subcategory}: ${r.itemCount} items, ${formatBytes(r.totalSize)}`)
+            log(`  ${r.subcategory}: ${r.itemCount} items, ${formatBytes(r.totalSize)}${r.hasMore ? ' (more files qualify)' : ''}`)
         log('')
       }
     } catch (err: any) {
@@ -2212,6 +2180,7 @@ async function runLegacyScanClean(
           subcategory: r.subcategory,
           group: r.group || null,
           itemCount: r.itemCount,
+          ...(r.hasMore && { hasMore: true }),
           totalSize: r.totalSize,
           items: r.items.map((i) => ({ path: i.path, size: i.size, lastModified: i.lastModified }))
         })),

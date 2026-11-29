@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Flere filer er kvalificerede. Antallet og størrelsen dækker de viste filer. Scan igen efter oprydning for at finde resten.",
   "windowsRollbackWarning": "Sletning af Windows.old fjerner permanent den tidligere Windows-installation og muligheden for at rulle tilbage til den. Vælg kun denne gruppe, hvis du ikke længere har brug for Windows-tilbagerulning.",
   "maintenanceSizeUnknown": "Besparelsen varierer",
   "maintenanceOptional": "Valgfri vedligeholdelse",

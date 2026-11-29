@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "More files qualify. The count and size cover the listed files. Scan again after cleanup to find the rest.",
   "windowsRollbackWarning": "Deleting Windows.old permanently removes the previous Windows installation and the ability to roll back to it. Select this group only if you no longer need Windows rollback.",
   "maintenanceSizeUnknown": "Savings vary",
   "maintenanceOptional": "Optional maintenance",

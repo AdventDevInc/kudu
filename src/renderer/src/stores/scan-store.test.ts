@@ -273,3 +273,23 @@ it('requires a group opt-in for rollback after bulk selection and every rescan',
   store.setResults([rollback])
   expect(useScanStore.getState().selectedItems.has('old')).toBe(false)
 })
+
+it('keeps bulk actions on ordinary files and preserves explicit optional selections', () => {
+  const ordinary = makeResult('system', 'Temp', [{ id: 'temp', size: 1 }])
+  const reset = makeResult('system', 'Prefetch', [{ id: 'reset', size: 1 }])
+  reset.items[0].selected = false
+  reset.items[0].cacheReset = true
+  const native = makeResult('system', 'Maintenance', [{ id: 'native', size: 0 }])
+  native.items[0].selected = false
+  native.items[0].cleanupAction = 'windows-components'
+  const store = useScanStore.getState()
+  store.setResults([ordinary, reset, native])
+  store.deselectAll('system')
+  store.toggleCategory('system')
+  expect(store.getSelectedIds()).toEqual(['temp'])
+  store.toggleCategory('system')
+  expect(store.getSelectedIds()).toEqual([])
+  store.toggleSubcategory(native)
+  store.selectAll('system')
+  expect(store.getSelectedIds().sort()).toEqual(['native', 'temp'])
+})

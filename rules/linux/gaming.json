@@ -4,6 +4,7 @@
   "apps": [
     { "id": "steam", "name": "Steam", "paths": ["${HOME}/.steam/steam/logs", "${LOCAL_SHARE}/Steam/logs", "${LOCAL_SHARE}/Steam/appcache/httpcache"], "description": "Steam client log files and web download cache" },
     { "id": "itch", "name": "itch.io", "paths": ["${CONFIG}/itch/Cache/Cache_Data", "${CONFIG}/itch/logs"], "description": "itch.io Electron app cache and log files" },
+    { "id": "heroic-flatpak-gpu", "name": "Heroic Flatpak GPU Cache", "paths": ["${HOME}/.var/app/com.heroicgameslauncher.hgl/config/heroic/GPUCache"], "cacheReset": true, "minAgeDays": 7, "description": "Optional reset of settled GPU cache files. Close Heroic before resetting this cache." },
     { "id": "heroic", "name": "Heroic Games Launcher", "paths": ["${CONFIG}/heroic/Cache/Cache_Data", "${CONFIG}/heroic/GPUCache"], "description": "Heroic Games Launcher Electron app cache and GPU cache" },
     { "id": "lutris", "name": "Lutris", "paths": ["${CACHE}/lutris"], "description": "Lutris download and installer cache" },
     { "id": "minecraft", "name": "Minecraft Java Edition", "paths": ["${HOME}/.minecraft/logs", "${HOME}/.minecraft/crash-reports", "${HOME}/.minecraft/webcache2"], "description": "Minecraft logs, crash reports, and launcher web cache" }

@@ -26,9 +26,6 @@ vi.mock('../services/elevation', () => ({ isAdmin: () => true }))
 vi.mock('../services/settings-store', () => ({
   getSettings: () => ({ cleaner: { skipRecentMinutes: 30 } })
 }))
-vi.mock('../services/ipc-validation', () => ({
-  validateStringArray: (input: unknown) => (Array.isArray(input) ? input : null)
-}))
 
 const configuredUserTempPath = join(tmpdir(), '..', 'configured-user-temp')
 const ordinaryPath = join(tmpdir(), '..', 'ordinary-cache')
@@ -112,4 +109,11 @@ it('marks Windows rollback unselected and supplies the rollback warning', async 
   expect(rollback.descriptionKey).toBe('windowsRollbackWarning')
   expect(rollback.items[0].selected).toBe(false)
   expect(results.find((r) => r.subcategory === 'Ordinary Cache').items[0].selected).toBe(true)
+})
+
+it('rejects an oversized cleaner request before calling the filesystem', async () => {
+  registerSystemCleanerIpc(() => null)
+  await expect(getHandler('cleaner:system:clean')({}, Array(250_001).fill('id'))).rejects.toThrow(
+    'Invalid cleaner item IDs'
+  )
 })

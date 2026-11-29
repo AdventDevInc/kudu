@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Daha fazla dosya uygundur. Sayı ve boyut, listelenen dosyaları kapsar. Kalanları bulmak için temizlemeden sonra yeniden tarayın.",
   "windowsRollbackWarning": "Windows.old klasörünü silmek, önceki Windows kurulumunu ve ona geri dönme olanağını kalıcı olarak kaldırır. Bu grubu yalnızca artık Windows geri alma işlemine ihtiyacınız yoksa seçin.",
   "maintenanceSizeUnknown": "Kazanım değişebilir",
   "maintenanceOptional": "İsteğe bağlı bakım",
