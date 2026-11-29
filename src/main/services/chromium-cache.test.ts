@@ -31,6 +31,9 @@ function browser(base: string) {
 function makePaths(): BrowserPathConfig {
   const keys = [
     'chrome',
+    'chromeBeta',
+    'chromeDev',
+    'chromeCanary',
     'edge',
     'brave',
     'opera',
@@ -54,7 +57,7 @@ function makePaths(): BrowserPathConfig {
 describe('chromiumBrowsers', () => {
   it('pairs every known browser with its resolved paths', () => {
     const browsers = chromiumBrowsers(makePaths())
-    expect(browsers).toHaveLength(13)
+    expect(browsers).toHaveLength(16)
     expect(browsers.find((b) => b.key === 'chrome')?.label).toBe('Chrome')
     expect(browsers.find((b) => b.key === 'chrome')?.base).toBe('/fake/chrome')
   })

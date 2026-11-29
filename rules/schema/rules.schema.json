@@ -173,7 +173,7 @@
       "properties": {
         "key": {
           "type": "string",
-          "enum": ["chrome", "edge", "brave", "opera", "operaGX", "vivaldi", "arc", "chromium", "thorium", "supermium", "helium", "cromite", "catsxp"],
+          "enum": ["chrome", "chromeBeta", "chromeDev", "chromeCanary", "edge", "brave", "opera", "operaGX", "vivaldi", "arc", "chromium", "thorium", "supermium", "helium", "cromite", "catsxp"],
           "description": "Browser identifier matching the BrowserPathConfig keys"
         },
         "base": { "$ref": "#/definitions/TemplatePath" },
