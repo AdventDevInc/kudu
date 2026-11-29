@@ -39,7 +39,7 @@
   "personalNote": "Ihre Dokumente, Projekte, Spielstände und persönlichen App-Daten werden hier nicht gemessen. Zeilen mit Bereinigungsquellen können gemeinsam genutzte Tools, Spiel-Installer oder Apps darstellen, die nicht mehr installiert sind.",
   "review": "Dateien prüfen",
   "preparing": "Überprüfung wird vorbereitet...",
-  "reviewNote": "Prüft diese Regeln erneut und öffnet eine neue Cleaner-Prüfung. Sie entscheiden, was entfernt wird. Cache kann neu aufgebaut werden, einige Regeln können den App-Status zurücksetzen, und Installer für Spiel-Redistributables werden möglicherweise erneut für Reparaturen benötigt.",
+  "reviewNote": "Prüft diese Regeln erneut und öffnet eine neue Cleaner-Überprüfung. Sie wählen aus, was entfernt werden soll. Caches können neu aufgebaut werden, und einige Regeln können den App-Status zurücksetzen.",
   "manageApp": "Installierte App verwalten",
   "scanError": "Der App-Speicherplatz konnte nicht analysiert werden. Versuchen Sie es erneut.",
   "reviewError": "Eine neue Bereinigungsüberprüfung konnte nicht vorbereitet werden. Aktualisieren Sie die Analyse und versuchen Sie es erneut.",

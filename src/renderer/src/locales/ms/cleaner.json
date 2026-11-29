@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Lebih banyak fail layak. Bilangan dan saiz meliputi fail yang disenaraikan. Imbas semula selepas pembersihan untuk mencari selebihnya.",
   "windowsRollbackWarning": "Memadam Windows.old akan mengalih keluar pemasangan Windows sebelumnya dan keupayaan untuk kembali kepada pemasangan tersebut secara kekal. Pilih kumpulan ini hanya jika anda tidak lagi memerlukan pemulihan Windows.",
   "maintenanceSizeUnknown": "Penjimatan berbeza-beza",
   "maintenanceOptional": "Penyelenggaraan pilihan",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Alat AI",
   "categoryAiToolsDescription": "Cache dan log daripada aplikasi AI",
   "categoryGaming": "Permainan",
-  "categoryGamingDescription": "Cache pelancar, redistributable",
+  "categoryGamingDescription": "Pelancar dan cache shader",
   "categoryRecycleBin": "Tong Kitar Semula",
   "categoryRecycleBinDescription": "Fail yang dipadamkan",
   "categoryShortcuts": "Pintasan",

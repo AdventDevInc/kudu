@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { CleanResult } from '@shared/types'
-import { CLEANER_BATCH_SIZE, cleanInBatches } from './cleaner-batches'
+import { CLEANER_BATCH_SIZE } from '@shared/cleaner-limits'
+import { cleanInBatches } from './cleaner-batches'
 
 function result(overrides: Partial<CleanResult> = {}): CleanResult {
   return {
@@ -58,4 +59,19 @@ describe('cleanInBatches', () => {
     expect(cleaned.result).toEqual(result({ totalCleaned: 42, filesDeleted: 3 }))
     expect(cleaned.error).toBe(failure)
   })
+})
+
+it('invokes the whole-bin operation once even when a Trash scan has over 250,000 IDs', async () => {
+  const ids = Array<string>(CLEANER_BATCH_SIZE + 1).fill('trash-item')
+  const clean = vi.fn().mockResolvedValue(result({ filesDeleted: ids.length }))
+  expect((await cleanInBatches(ids, clean, true)).result.filesDeleted).toBe(ids.length)
+  expect(clean).toHaveBeenCalledTimes(1)
+})
+
+it('keeps every reported error when a batch exceeds the JS argument limit', async () => {
+  const errors = Array(CLEANER_BATCH_SIZE).fill({ path: 'fixture', reason: 'locked' })
+  const clean = vi.fn().mockResolvedValue(result({ errors }))
+  const cleaned = await cleanInBatches(['directory'], clean)
+  expect(cleaned.result.errors).toHaveLength(errors.length)
+  expect(cleaned.error).toBeUndefined()
 })

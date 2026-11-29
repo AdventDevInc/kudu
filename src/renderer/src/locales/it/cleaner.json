@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Sono idonei altri file. Il numero e la dimensione si riferiscono ai file elencati. Esegui di nuovo la scansione dopo la pulizia per trovare gli altri.",
   "windowsRollbackWarning": "L'eliminazione di Windows.old rimuove definitivamente l'installazione precedente di Windows e la possibilità di ripristinarla. Selezionare questo gruppo solo se non è più necessario il ripristino di Windows.",
   "maintenanceSizeUnknown": "Il risparmio varia",
   "maintenanceOptional": "Manutenzione facoltativa",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Strumenti AI",
   "categoryAiToolsDescription": "Cache e registri delle app AI",
   "categoryGaming": "Gaming",
-  "categoryGamingDescription": "Cache dei launcher, pacchetti ridistribuibili",
+  "categoryGamingDescription": "Cache dei launcher e degli shader",
   "categoryRecycleBin": "Cestino",
   "categoryRecycleBinDescription": "File eliminati",
   "categoryShortcuts": "Collegamenti",

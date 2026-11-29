@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Se califică mai multe fișiere. Numărul și dimensiunea se referă la fișierele listate. Scanați din nou după curățare pentru a le găsi pe celelalte.",
   "windowsRollbackWarning": "Ștergerea Windows.old elimină definitiv instalarea anterioară de Windows și posibilitatea de a reveni la aceasta. Selectați acest grup numai dacă nu mai aveți nevoie de revenirea la versiunea anterioară de Windows.",
   "maintenanceSizeUnknown": "Spațiul economisit variază",
   "maintenanceOptional": "Întreținere opțională",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Instrumente AI",
   "categoryAiToolsDescription": "Cache și jurnale din aplicații AI",
   "categoryGaming": "Jocuri",
-  "categoryGamingDescription": "Cache pentru launchere, redistribuibile",
+  "categoryGamingDescription": "Cache-uri pentru lansatoare și shadere",
   "categoryRecycleBin": "Coș de reciclare",
   "categoryRecycleBinDescription": "Fișiere șterse",
   "categoryShortcuts": "Comenzi rapide",

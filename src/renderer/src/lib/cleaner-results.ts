@@ -1,4 +1,20 @@
 import type { ScanResult } from '@shared/types'
+import { CleanerType } from '@shared/enums'
+import { isWindowsRollback } from '@shared/rollback-policy'
+
+/** Bulk actions cannot grant the explicit item or group consent these targets require. */
+export function bulkCleanIds(result: ScanResult): string[] {
+  if (result.category === CleanerType.PrivacyTraces || isWindowsRollback(result)) return []
+  return result.items
+    .filter(
+      (item) =>
+        item.selected !== false &&
+        !item.cacheReset &&
+        !item.cleanupAction &&
+        !isWindowsRollback(item)
+    )
+    .map((item) => item.id)
+}
 
 /** Filter the complete scan inventory before applying display pagination. */
 export function filterCleanerResults(

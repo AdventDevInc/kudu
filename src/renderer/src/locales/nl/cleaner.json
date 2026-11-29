@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Meer bestanden komen in aanmerking. Het aantal en de grootte hebben betrekking op de vermelde bestanden. Scan opnieuw na het opschonen om de rest te vinden.",
   "windowsRollbackWarning": "Als u Windows.old verwijdert, worden de vorige Windows-installatie en de mogelijkheid om daarnaar terug te gaan permanent verwijderd. Selecteer deze groep alleen als u Windows-terugzetting niet langer nodig hebt.",
   "maintenanceSizeUnknown": "Besparing varieert",
   "maintenanceOptional": "Optioneel onderhoud",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI-hulpmiddelen",
   "categoryAiToolsDescription": "Caches en logboeken van AI-apps",
   "categoryGaming": "Gaming",
-  "categoryGamingDescription": "Launcher-caches, redistributables",
+  "categoryGamingDescription": "Launcher- en shadercaches",
   "categoryRecycleBin": "Prullenbak",
   "categoryRecycleBinDescription": "Verwijderde bestanden",
   "categoryShortcuts": "Snelkoppelingen",

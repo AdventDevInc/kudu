@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Fler filer uppfyller kraven. Antalet och storleken avser de listade filerna. Skanna igen efter rensning för att hitta resten.",
   "windowsRollbackWarning": "Om du tar bort Windows.old tas den tidigare Windows-installationen och möjligheten att återgå till den bort permanent. Välj endast den här gruppen om du inte längre behöver återställning till tidigare Windows-version.",
   "maintenanceSizeUnknown": "Besparingen varierar",
   "maintenanceOptional": "Valfritt underhåll",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI-verktyg",
   "categoryAiToolsDescription": "Cachefiler och loggar från AI-appar",
   "categoryGaming": "Spel",
-  "categoryGamingDescription": "Cachefiler för startprogram, redistributables",
+  "categoryGamingDescription": "Startprograms- och shadercache",
   "categoryRecycleBin": "Papperskorgen",
   "categoryRecycleBinDescription": "Borttagna filer",
   "categoryShortcuts": "Genvägar",

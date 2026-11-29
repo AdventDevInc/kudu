@@ -15,7 +15,7 @@ kudu --cli [options] [categories...]
 | `--system` | System temp files, caches, logs, crash dumps |
 | `--browser` | Browser caches (Chrome, Edge, Brave, Firefox, etc.) |
 | `--app` | Application caches (Discord, VS Code, npm, etc.) |
-| `--gaming` | Game launcher caches, GPU shader caches, redistributables |
+| `--gaming` | Game launcher caches, GPU caches and per-game Steam shader caches (shader resets require `--include-cache-resets`) |
 | `--recycle-bin` | Windows Recycle Bin |
 | `--all` | All categories (default when none specified) |
 

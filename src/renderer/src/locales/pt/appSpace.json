@@ -39,7 +39,7 @@
   "personalNote": "Os seus documentos, projetos, gravações e dados pessoais das aplicações não são medidos aqui. As linhas de origem do limpador podem representar ferramentas partilhadas, instaladores de jogos ou aplicações já não instaladas.",
   "review": "Rever ficheiros",
   "preparing": "Preparando revisão...",
-  "reviewNote": "Verifica novamente estas regras e abre uma nova revisão do Limpador. Escolhe o que pretende remover. A cache pode ser recriada, algumas regras podem repor o estado da aplicação e os instaladores redistribuíveis de jogos podem voltar a ser necessários para reparações.",
+  "reviewNote": "Verifica estas regras novamente e abre uma nova revisão do Cleaner. Você escolhe o que remover. Os caches podem ser recriados e algumas regras podem redefinir o estado da aplicação.",
   "manageApp": "Gerenciar aplicativo instalado",
   "scanError": "Não foi possível analisar o espaço dos aplicativos. Tente novamente.",
   "reviewError": "Não foi possível preparar uma nova revisão de limpeza. Tente atualizar a análise.",

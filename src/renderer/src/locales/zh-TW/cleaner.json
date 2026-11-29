@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "還有更多符合條件的檔案。數量和大小僅涵蓋已列出的檔案。清理後請再次掃描以找出其餘檔案。",
   "windowsRollbackWarning": "刪除 Windows.old 會永久移除先前的 Windows 安裝，以及回復到該版本的能力。只有在您不再需要 Windows 回復功能時，才選取此群組。",
   "maintenanceSizeUnknown": "可釋放空間因情況而異",
   "maintenanceOptional": "選用維護",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI 工具",
   "categoryAiToolsDescription": "AI 應用程式的快取與記錄",
   "categoryGaming": "遊戲",
-  "categoryGamingDescription": "啟動器快取、可轉散發套件",
+  "categoryGamingDescription": "啟動器和著色器快取",
   "categoryRecycleBin": "資源回收筒",
   "categoryRecycleBinDescription": "已刪除的檔案",
   "categoryShortcuts": "捷徑",

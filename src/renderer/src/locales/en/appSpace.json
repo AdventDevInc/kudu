@@ -39,7 +39,7 @@
   "personalNote": "Your documents, projects, saves and personal app data are not measured here. Cleaner-source rows may represent shared tools, game installers or apps no longer installed.",
   "review": "Review files",
   "preparing": "Preparing review...",
-  "reviewNote": "Checks these rules again and opens a fresh Cleaner review. You choose what to remove. Cache may rebuild, some rules may reset app state, and game redistributable installers may be needed again for repairs.",
+  "reviewNote": "Checks these rules again and opens a fresh Cleaner review. You choose what to remove. Caches may rebuild and some rules may reset app state.",
   "manageApp": "Manage installed app",
   "scanError": "App space could not be analyzed. Try again.",
   "reviewError": "Could not prepare a fresh cleanup review. Try refreshing the analysis.",

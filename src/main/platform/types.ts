@@ -27,6 +27,8 @@ export interface CleanTarget {
   childSubdir?: string
   /** Inspect descendant timestamps and revalidate them immediately before deletion. */
   deepRecencyCheck?: boolean
+  excludeChildren?: string[]
+  eventLogArchivesOnly?: boolean
 }
 
 export interface BrowserPathConfig {
@@ -110,9 +112,7 @@ export interface RecursivePathMatch {
   maxDepth?: number
 }
 
-export interface DirectFileMatch {
-  /** Exact file names to offer for cleanup. */
-  names: string[]
+export type DirectFileMatch = ({ names: string[]; format?: never } | { format: 'godot-preview'; names?: never }) & {
   /** If set, inspect only immediate child directories ending with this suffix. */
   childDirSuffix?: string
   /** Files newer than this age are never offered. */
@@ -177,11 +177,8 @@ export interface PlatformPaths {
   /** Directories to scan for uninstall leftovers */
   uninstallLeftoverDirs(): UninstallLeftoverDir[]
 
-  /** Steam library locations for redistributable scanning */
+  /** Steam library roots containing a steamapps directory */
   steamLibraries(): string[]
-
-  /** Known redistributable folder patterns (platform-independent but kept here for consistency) */
-  steamRedistPatterns(): string[]
 
   /** Trash / Recycle Bin path (for CLI scan/clean) */
   trashPath(): string | null

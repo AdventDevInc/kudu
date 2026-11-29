@@ -39,6 +39,7 @@ const REASON_CODES = new Set([
   'permission-denied',
   'in-use',
   'recently-modified',
+  'path-changed',
   'local-selection-required',
   'native-maintenance-size-unknown',
   'partial-removal',

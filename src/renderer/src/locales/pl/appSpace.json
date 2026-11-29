@@ -39,7 +39,7 @@
   "personalNote": "Twoje dokumenty, projekty, zapisy i osobiste dane aplikacji nie są tutaj mierzone. Wiersze źródeł czyszczenia mogą oznaczać współdzielone narzędzia, instalatory gier lub aplikacje, które nie są już zainstalowane.",
   "review": "Przejrzyj pliki",
   "preparing": "Przygotowywanie przeglądu...",
-  "reviewNote": "Sprawdza ponownie te reguły i otwiera nowy przegląd modułu Cleaner. To Ty decydujesz, co usunąć. Pamięć podręczna może zostać odbudowana, niektóre reguły mogą zresetować stan aplikacji, a instalatory składników redystrybucyjnych gier mogą być ponownie potrzebne do napraw.",
+  "reviewNote": "Ponownie sprawdza te reguły i otwiera nowy przegląd w Cleaner. Ty decydujesz, co usunąć. Pamięć podręczna może zostać odbudowana, a niektóre reguły mogą zresetować stan aplikacji.",
   "manageApp": "Zarządzaj zainstalowaną aplikacją",
   "scanError": "Nie można było przeanalizować miejsca zajmowanego przez aplikacje. Spróbuj ponownie.",
   "reviewError": "Nie można było przygotować nowego przeglądu czyszczenia. Spróbuj odświeżyć analizę.",

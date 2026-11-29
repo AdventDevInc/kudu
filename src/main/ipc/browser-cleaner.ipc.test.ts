@@ -332,30 +332,16 @@ describe('BROWSER_CLEAN handler', () => {
     mockBrowserPaths.mockReturnValue(makeBrowserPaths())
   })
 
-  it('returns empty result for invalid input (non-array)', async () => {
+  it('rejects invalid input (non-array)', async () => {
     registerBrowserCleanerIpc(() => null)
     const handler = getHandler('cleaner:browser:clean')
-    const result = await handler({}, 'not-an-array')
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, 'not-an-array')).rejects.toThrow('Invalid cleaner item IDs')
   })
 
-  it('returns empty result for array with non-string elements', async () => {
+  it('rejects array with non-string elements', async () => {
     registerBrowserCleanerIpc(() => null)
     const handler = getHandler('cleaner:browser:clean')
-    const result = await handler({}, [123, null])
-    expect(result).toEqual({
-      totalCleaned: 0,
-      filesDeleted: 0,
-      filesSkipped: 0,
-      errors: [],
-      needsElevation: false
-    })
+    await expect(handler({}, [123, null])).rejects.toThrow('Invalid cleaner item IDs')
   })
 
   it('calls cleanItems with valid string array', async () => {

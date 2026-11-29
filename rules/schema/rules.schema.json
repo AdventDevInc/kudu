@@ -29,6 +29,8 @@
         "subcategory": { "type": "string", "minLength": 1, "description": "Display label for this target group" },
         "needsAdmin": { "type": "boolean", "description": "If true, this target requires elevated privileges" },
         "childSubdir": { "type": "string", "description": "If set, scan path/*/childSubdir instead of path directly (e.g. 'cache' for Flatpak)" },
+        "excludeChildren": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Direct entries owned by narrower rules" },
+        "eventLogArchivesOnly": { "const": true, "description": "Scan only direct, timestamped Event Log archive files" },
         "deepRecencyCheck": { "type": "boolean", "description": "Inspect descendant timestamps and revalidate settled items immediately before recursive deletion" },
         "description": { "type": "string", "description": "Optional explanation of what this target cleans and why it's safe" }
       }
@@ -75,9 +77,11 @@
 
     "DirectFileMatch": {
       "type": "object",
-      "required": ["names", "minAgeDays"],
+      "required": ["minAgeDays"],
+      "oneOf": [{ "required": ["names"] }, { "required": ["format"] }],
       "additionalProperties": false,
       "properties": {
+        "format": { "enum": ["godot-preview"], "description": "A built-in direct filename format with a fixed, bounded grammar" },
         "names": {
           "type": "array",
           "items": { "type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$" },
@@ -351,7 +355,7 @@
 
     "SteamRules": {
       "type": "object",
-      "required": ["type", "libraries", "redistPatterns"],
+      "required": ["type", "libraries"],
       "additionalProperties": false,
       "properties": {
         "$schema": { "type": "string" },
@@ -359,11 +363,6 @@
         "libraries": {
           "type": "array",
           "items": { "$ref": "#/definitions/TemplatePath" }
-        },
-        "redistPatterns": {
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 },
-          "description": "Known redistributable folder name patterns"
         }
       }
     },

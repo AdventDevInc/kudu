@@ -16,6 +16,7 @@ import type {
   DirectFileMatch,
   RecursivePathMatch,
 } from '../platform/types'
+import { isNuGetDefaultCache } from './nuget-defaults.mjs'
 
 // ─── JSON type shapes (match the schema) ──────────────────────
 
@@ -27,6 +28,8 @@ export interface SystemRulesJson {
     needsAdmin?: boolean
     childSubdir?: string
     deepRecencyCheck?: boolean
+    excludeChildren?: string[]
+    eventLogArchivesOnly?: boolean
     cacheReset?: boolean
     cleanupAction?: ManagedCleanupAction
   }>
@@ -64,7 +67,6 @@ export interface AppRulesJson {
 export interface SteamRulesJson {
   type: 'steam'
   libraries: string[]
-  redistPatterns: string[]
 }
 
 export interface DatabaseRulesJson {
@@ -107,7 +109,6 @@ export interface CleanerPaths {
   gamingPaths(): AppCacheDef[]
   gpuCachePaths(): AppCacheDef[]
   steamLibraries(): string[]
-  steamRedistPatterns(): string[]
   trashPath(): string | null
   databaseOptimizeTargets(): DatabaseTarget[]
 }
@@ -200,6 +201,8 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
         if (t.cleanupAction) target.cleanupAction = t.cleanupAction
         if (t.needsAdmin) target.needsAdmin = true
         if (t.childSubdir) target.childSubdir = t.childSubdir
+        if (t.excludeChildren) target.excludeChildren = t.excludeChildren
+        if (t.eventLogArchivesOnly) target.eventLogArchivesOnly = true
         if (t.deepRecencyCheck) target.deepRecencyCheck = true
         return target
       }).filter((target) => {
@@ -280,10 +283,13 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
     appPaths(): AppCacheDef[] {
       return json.apps.apps.map((a) => {
+        const paths = resolvePathArray(a.paths, vars, platform)
         const def: AppCacheDef = {
           id: a.id,
           name: a.name,
-          paths: resolvePathArray(a.paths, vars, platform),
+          paths: a.id === 'nuget'
+            ? paths.filter((p) => isNuGetDefaultCache(p, platform, vars.HOME, process.env))
+            : paths,
         }
         if (a.childSubdir) def.childSubdir = a.childSubdir
         if (a.group) def.group = a.group
@@ -334,14 +340,6 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
     steamLibraries(): string[] {
       return resolvePathArray(json.steam.libraries, vars, platform)
-    },
-
-    steamRedistPatterns(): string[] {
-      // Redist patterns may contain backslash-separated paths on win32
-      return json.steam.redistPatterns.map((p) => {
-        if (platform === 'win32') return p.replace(/\//g, '\\')
-        return p
-      })
     },
 
     trashPath(): string | null {

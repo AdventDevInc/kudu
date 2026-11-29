@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Có thêm tệp đủ điều kiện. Số lượng và kích thước chỉ áp dụng cho các tệp được liệt kê. Hãy quét lại sau khi dọn dẹp để tìm phần còn lại.",
   "windowsRollbackWarning": "Việc xóa Windows.old sẽ xóa vĩnh viễn bản cài đặt Windows trước đó và khả năng quay lại bản đó. Chỉ chọn nhóm này nếu bạn không còn cần khôi phục về phiên bản Windows trước.",
   "maintenanceSizeUnknown": "Dung lượng giải phóng có thể khác nhau",
   "maintenanceOptional": "Bảo trì tùy chọn",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Công cụ AI",
   "categoryAiToolsDescription": "Bộ nhớ đệm và nhật ký từ các ứng dụng AI",
   "categoryGaming": "Trò chơi",
-  "categoryGamingDescription": "Bộ nhớ đệm trình khởi chạy, gói phân phối lại",
+  "categoryGamingDescription": "Bộ nhớ đệm của trình khởi chạy và shader",
   "categoryRecycleBin": "Thùng rác",
   "categoryRecycleBinDescription": "Các tệp đã xóa",
   "categoryShortcuts": "Lối tắt",

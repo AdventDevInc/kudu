@@ -39,7 +39,7 @@
   "personalNote": "Dokumentene, prosjektene, lagringsfilene og personlige appdataene dine måles ikke her. Rader med kilder for opprydding kan representere delte verktøy, spillinstallasjonsprogrammer eller apper som ikke lenger er installert.",
   "review": "Gjennomgå filer",
   "preparing": "Forbereder gjennomgang...",
-  "reviewNote": "Kontrollerer disse reglene på nytt og åpner en ny gjennomgang i Cleaner. Du velger selv hva som skal fjernes. Hurtigbuffer kan bygges opp på nytt, noen regler kan tilbakestille appstatus, og redistribuerbare installasjonsprogrammer for spill kan bli nødvendige igjen ved reparasjon.",
+  "reviewNote": "Kontrollerer disse reglene på nytt og åpner en ny gjennomgang i Cleaner. Du velger hva som skal fjernes. Buffere kan bygges opp på nytt, og enkelte regler kan tilbakestille appens tilstand.",
   "manageApp": "Administrer installert app",
   "scanError": "Appplass kunne ikke analyseres. Prøv igjen.",
   "reviewError": "Kunne ikke forberede en ny oppryddingsgjennomgang. Prøv å oppdatere analysen.",

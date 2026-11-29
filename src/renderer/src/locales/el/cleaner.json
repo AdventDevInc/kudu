@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Περισσότερα αρχεία πληρούν τα κριτήρια. Ο αριθμός και το μέγεθος καλύπτουν τα αρχεία που εμφανίζονται στη λίστα. Σαρώστε ξανά μετά τον καθαρισμό για να βρείτε τα υπόλοιπα.",
   "windowsRollbackWarning": "Η διαγραφή του Windows.old καταργεί οριστικά την προηγούμενη εγκατάσταση των Windows και τη δυνατότητα επαναφοράς σε αυτήν. Επιλέξτε αυτήν την ομάδα μόνο αν δεν χρειάζεστε πλέον την επαναφορά των Windows.",
   "maintenanceSizeUnknown": "Η εξοικονόμηση ποικίλλει",
   "maintenanceOptional": "Προαιρετική συντήρηση",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Εργαλεία AI",
   "categoryAiToolsDescription": "Μνήμες cache και αρχεία καταγραφής από εφαρμογές AI",
   "categoryGaming": "Παιχνίδια",
-  "categoryGamingDescription": "Μνήμες cache εκκινητών, αναδιανεμόμενα πακέτα",
+  "categoryGamingDescription": "Εκκινητής και κρυφές μνήμες shader",
   "categoryRecycleBin": "Κάδος Ανακύκλωσης",
   "categoryRecycleBinDescription": "Διαγραμμένα αρχεία",
   "categoryShortcuts": "Συντομεύσεις",

@@ -99,6 +99,15 @@ describe('rules schema validation', () => {
     })).toBe(false)
   })
 
+  it.each([
+    { format: 'resthumb-*' }, { names: ['preview.png'], format: 'godot-preview' }, {}
+  ])('rejects unbounded or ambiguous direct filename formats', (selector) => {
+    expect(validate({
+      type: 'apps',
+      apps: [{ id: 'invalid', name: 'Invalid', paths: ['${HOME}/cache'], fileMatch: { minAgeDays: 7, ...selector } }]
+    })).toBe(false)
+  })
+
   for (const platform of PLATFORMS) {
     describe(platform, () => {
       const platformDir = path.join(RULES_DIR, platform)

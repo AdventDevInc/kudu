@@ -39,7 +39,7 @@
   "personalNote": "Az Ön dokumentumai, projektjei, mentései és személyes alkalmazásadatai itt nincsenek mérve. A tisztítóforrás-sorok megosztott eszközöket, játéktelepítőket vagy már nem telepített alkalmazásokat is jelölhetnek.",
   "review": "Fájlok ellenőrzése",
   "preparing": "Ellenőrzés előkészítése...",
-  "reviewNote": "Újra ellenőrzi ezeket a szabályokat, és megnyit egy friss Tisztító-ellenőrzést. Ön választja ki, mit távolít el. A gyorsítótár újraépülhet, egyes szabályok visszaállíthatják az alkalmazás állapotát, és a játékok redisztribuálható telepítőire ismét szükség lehet a javításokhoz.",
+  "reviewNote": "Ismét ellenőrzi ezeket a szabályokat, és megnyit egy új Cleaner-ellenőrzést. Ön választhatja ki, mit távolít el. A gyorsítótárak újraépülhetnek, és egyes szabályok visszaállíthatják az alkalmazás állapotát.",
   "manageApp": "Telepített alkalmazás kezelése",
   "scanError": "Az alkalmazásterület elemzése nem sikerült. Próbálja újra.",
   "reviewError": "Nem sikerült előkészíteni egy friss tisztítási ellenőrzést. Próbálja meg frissíteni az elemzést.",

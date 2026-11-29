@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "該当するファイルはさらにあります。件数とサイズは一覧に表示されているファイルのみを対象としています。クリーンアップ後に再度スキャンして、残りを見つけてください。",
   "windowsRollbackWarning": "Windows.old を削除すると、以前の Windows インストールと、そこにロールバックする機能が完全に削除されます。Windows のロールバックが不要になった場合にのみ、このグループを選択してください。",
   "maintenanceSizeUnknown": "削減容量は状況により異なります",
   "maintenanceOptional": "オプションのメンテナンス",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI ツール",
   "categoryAiToolsDescription": "AI アプリのキャッシュとログ",
   "categoryGaming": "ゲーム",
-  "categoryGamingDescription": "ランチャーのキャッシュ、再頒布可能パッケージ",
+  "categoryGamingDescription": "ランチャーとシェーダー キャッシュ",
   "categoryRecycleBin": "ごみ箱",
   "categoryRecycleBinDescription": "削除済みファイル",
   "categoryShortcuts": "ショートカット",

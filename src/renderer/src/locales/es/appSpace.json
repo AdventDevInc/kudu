@@ -39,7 +39,7 @@
   "personalNote": "Sus documentos, proyectos, partidas guardadas y datos personales de aplicaciones no se miden aquí. Las filas de origen de limpieza pueden representar herramientas compartidas, instaladores de juegos o aplicaciones que ya no están instaladas.",
   "review": "Revisar archivos",
   "preparing": "Preparando revisión...",
-  "reviewNote": "Vuelve a comprobar estas reglas y abre una nueva revisión del limpiador. Usted elige qué quitar. La caché puede volver a generarse, algunas reglas pueden restablecer el estado de la aplicación y es posible que los instaladores redistribuibles de juegos vuelvan a ser necesarios para las reparaciones.",
+  "reviewNote": "Vuelve a comprobar estas reglas y abre una nueva revisión del Cleaner. Usted elige qué eliminar. Es posible que las cachés se vuelvan a generar y que algunas reglas restablezcan el estado de la aplicación.",
   "manageApp": "Administrar aplicación instalada",
   "scanError": "No se pudo analizar el espacio de aplicaciones. Inténtelo de nuevo.",
   "reviewError": "No se pudo preparar una nueva revisión de limpieza. Intente actualizar el análisis.",

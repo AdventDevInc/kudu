@@ -82,6 +82,19 @@ describe('scan-store', () => {
     expect(useScanStore.getState().selectedItems.has('second')).toBe(false)
   })
 
+  it('requires fresh explicit selection of Steam shader resets after every scan', () => {
+    const reset = makeResult('gaming', 'Game — Shader Cache', [{ id: 'reset', size: 100 }])
+    Object.assign(reset.items[0], { selected: false, cacheReset: true })
+    const store = useScanStore.getState()
+    store.setResults([reset])
+    store.selectAll('gaming')
+    expect(useScanStore.getState().getSelectedIds()).toEqual([])
+    store.toggleSubcategory(reset)
+    expect(useScanStore.getState().getSelectedIds()).toEqual(['reset'])
+    store.setResults([reset])
+    expect(useScanStore.getState().getSelectedIds()).toEqual([])
+  })
+
   it('setResults populates results and auto-selects items', () => {
     const results = [
       makeResult('system', 'temp', [
@@ -259,4 +272,24 @@ it('requires a group opt-in for rollback after bulk selection and every rescan',
   expect(useScanStore.getState().selectedItems.has('old')).toBe(true)
   store.setResults([rollback])
   expect(useScanStore.getState().selectedItems.has('old')).toBe(false)
+})
+
+it('keeps bulk actions on ordinary files and preserves explicit optional selections', () => {
+  const ordinary = makeResult('system', 'Temp', [{ id: 'temp', size: 1 }])
+  const reset = makeResult('system', 'Prefetch', [{ id: 'reset', size: 1 }])
+  reset.items[0].selected = false
+  reset.items[0].cacheReset = true
+  const native = makeResult('system', 'Maintenance', [{ id: 'native', size: 0 }])
+  native.items[0].selected = false
+  native.items[0].cleanupAction = 'windows-components'
+  const store = useScanStore.getState()
+  store.setResults([ordinary, reset, native])
+  store.deselectAll('system')
+  store.toggleCategory('system')
+  expect(store.getSelectedIds()).toEqual(['temp'])
+  store.toggleCategory('system')
+  expect(store.getSelectedIds()).toEqual([])
+  store.toggleSubcategory(native)
+  store.selectAll('system')
+  expect(store.getSelectedIds().sort()).toEqual(['native', 'temp'])
 })

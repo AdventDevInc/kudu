@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Lebih banyak file memenuhi syarat. Jumlah dan ukuran mencakup file yang tercantum. Pindai lagi setelah pembersihan untuk menemukan sisanya.",
   "windowsRollbackWarning": "Menghapus Windows.old akan menghapus instalasi Windows sebelumnya secara permanen beserta kemampuan untuk melakukan rollback ke instalasi tersebut. Pilih grup ini hanya jika Anda tidak lagi memerlukan rollback Windows.",
   "maintenanceSizeUnknown": "Penghematan bervariasi",
   "maintenanceOptional": "Pemeliharaan opsional",
@@ -22,7 +23,7 @@
   "categoryAiTools": "Alat AI",
   "categoryAiToolsDescription": "Cache dan log dari aplikasi AI",
   "categoryGaming": "Game",
-  "categoryGamingDescription": "Cache launcher, redistributable",
+  "categoryGamingDescription": "Peluncur dan cache shader",
   "categoryRecycleBin": "Recycle Bin",
   "categoryRecycleBinDescription": "File yang dihapus",
   "categoryShortcuts": "Pintasan",

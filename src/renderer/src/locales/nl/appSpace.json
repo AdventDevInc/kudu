@@ -39,7 +39,7 @@
   "personalNote": "Uw documenten, projecten, opgeslagen spelgegevens en persoonlijke app-gegevens worden hier niet gemeten. Rijen met opschoningsbronnen kunnen gedeelde hulpprogramma's, game-installatieprogramma's of apps vertegenwoordigen die niet langer zijn geïnstalleerd.",
   "review": "Bestanden controleren",
   "preparing": "Controle voorbereiden...",
-  "reviewNote": "Controleert deze regels opnieuw en opent een nieuwe Cleaner-controle. U kiest wat u wilt verwijderen. Cache kan opnieuw worden opgebouwd, sommige regels kunnen de app-status resetten en installatieprogramma's voor game-redistributables kunnen opnieuw nodig zijn voor herstel.",
+  "reviewNote": "Controleert deze regels opnieuw en opent een nieuwe Cleaner-beoordeling. U kiest wat u wilt verwijderen. Caches kunnen opnieuw worden opgebouwd en sommige regels kunnen de appstatus resetten.",
   "manageApp": "Geïnstalleerde app beheren",
   "scanError": "Appruimte kon niet worden geanalyseerd. Probeer het opnieuw.",
   "reviewError": "Er kon geen nieuwe opschooncontrole worden voorbereid. Vernieuw de analyse en probeer het opnieuw.",

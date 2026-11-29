@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "K vyčištění je vhodných více souborů. Počet a velikost se vztahují na uvedené soubory. Po vyčištění spusťte kontrolu znovu, abyste našli i ostatní.",
   "windowsRollbackWarning": "Odstraněním složky Windows.old trvale odstraníte předchozí instalaci Windows a možnost vrátit se k ní. Tuto skupinu vyberte pouze v případě, že již nepotřebujete návrat k předchozí verzi Windows.",
   "maintenanceSizeUnknown": "Úspora se liší",
   "maintenanceOptional": "Volitelná údržba",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI nástroje",
   "categoryAiToolsDescription": "Mezipaměti a protokoly z AI aplikací",
   "categoryGaming": "Hraní",
-  "categoryGamingDescription": "Mezipaměti launcherů, redistribuovatelné balíčky",
+  "categoryGamingDescription": "Mezipaměti launcherů a shaderů",
   "categoryRecycleBin": "Koš",
   "categoryRecycleBinDescription": "Odstraněné soubory",
   "categoryShortcuts": "Zástupci",

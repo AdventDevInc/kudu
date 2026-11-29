@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "További fájlok is megfelelnek a feltételeknek. A darabszám és a méret a felsorolt fájlokra vonatkozik. A többi megtalálásához a tisztítás után futtassa újra a vizsgálatot.",
   "windowsRollbackWarning": "A Windows.old törlése véglegesen eltávolítja az előző Windows-telepítést, valamint a visszaállás lehetőségét. Csak akkor válassza ezt a csoportot, ha már nincs szüksége a Windows visszaállítására.",
   "maintenanceSizeUnknown": "A megtakarítás mértéke változó",
   "maintenanceOptional": "Opcionális karbantartás",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI-eszközök",
   "categoryAiToolsDescription": "AI-alkalmazások gyorsítótárai és naplói",
   "categoryGaming": "Játékok",
-  "categoryGamingDescription": "Indítóprogramok gyorsítótárai, újraterjeszthető összetevők",
+  "categoryGamingDescription": "Indítóprogram- és shader-gyorsítótárak",
   "categoryRecycleBin": "Lomtár",
   "categoryRecycleBinDescription": "Törölt fájlok",
   "categoryShortcuts": "Parancsikonok",

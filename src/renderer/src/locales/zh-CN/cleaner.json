@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "还有更多符合条件的文件。数量和大小仅涵盖已列出的文件。清理后请再次扫描以查找其余文件。",
   "windowsRollbackWarning": "删除 Windows.old 将永久移除之前的 Windows 安装以及回退到该版本的能力。仅当您不再需要 Windows 回退时，才选择此组。",
   "maintenanceSizeUnknown": "节省空间因情况而异",
   "maintenanceOptional": "可选维护",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI 工具",
   "categoryAiToolsDescription": "AI 应用的缓存和日志",
   "categoryGaming": "游戏",
-  "categoryGamingDescription": "启动器缓存、运行库",
+  "categoryGamingDescription": "启动器和着色器缓存",
   "categoryRecycleBin": "回收站",
   "categoryRecycleBinDescription": "已删除的文件",
   "categoryShortcuts": "快捷方式",

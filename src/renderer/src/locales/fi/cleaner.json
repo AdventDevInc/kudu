@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Useampia tiedostoja täyttää ehdot. Määrä ja koko koskevat lueteltuja tiedostoja. Etsi loput suorittamalla tarkistus uudelleen puhdistuksen jälkeen.",
   "windowsRollbackWarning": "Windows.old-kansion poistaminen poistaa pysyvästi aiemman Windows-asennuksen ja mahdollisuuden palauttaa siihen. Valitse tämä ryhmä vain, jos et enää tarvitse Windowsin palautusmahdollisuutta.",
   "maintenanceSizeUnknown": "Säästetty tila vaihtelee",
   "maintenanceOptional": "Valinnainen ylläpito",
@@ -22,7 +23,7 @@
   "categoryAiTools": "AI-työkalut",
   "categoryAiToolsDescription": "AI-sovellusten välimuistit ja lokit",
   "categoryGaming": "Pelaaminen",
-  "categoryGamingDescription": "Käynnistysohjelmien välimuistit, uudelleenjaettavat paketit",
+  "categoryGamingDescription": "Käynnistinohjelmien ja shader-välimuistit",
   "categoryRecycleBin": "Roskakori",
   "categoryRecycleBinDescription": "Poistetut tiedostot",
   "categoryShortcuts": "Pikakuvakkeet",
