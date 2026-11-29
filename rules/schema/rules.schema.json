@@ -77,9 +77,11 @@
 
     "DirectFileMatch": {
       "type": "object",
-      "required": ["names", "minAgeDays"],
+      "required": ["minAgeDays"],
+      "oneOf": [{ "required": ["names"] }, { "required": ["format"] }],
       "additionalProperties": false,
       "properties": {
+        "format": { "enum": ["godot-preview"], "description": "A built-in direct filename format with a fixed, bounded grammar" },
         "names": {
           "type": "array",
           "items": { "type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$" },

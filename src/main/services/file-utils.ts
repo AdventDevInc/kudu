@@ -1,3 +1,4 @@
+import { findDirectFiles } from '../rules/direct-files.mjs'
 import { isWindowsRollback } from '../../shared/rollback-policy'
 import { applyCacheResetPolicy } from './cache-reset-policy'
 import { chmod, rm, rmdir, stat, lstat, readdir, open, realpath } from 'fs/promises'
@@ -1079,76 +1080,27 @@ export async function scanMatchingFiles(
   category: string,
   subcategory: string
 ): Promise<ScanResult> {
-  const items: ScanItem[] = []
-  let totalSize = 0
-  const cutoff = Date.now() - match.minAgeDays * 24 * 60 * 60 * 1000
   const exclusions = getSettings().exclusions
-  const normalize =
-    process.platform === 'win32'
-      ? (name: string): string => name.toLowerCase()
-      : (name: string): string => name
-  const names = new Set(match.names.map(normalize))
-  const blockers = new Set((match.skipIfChildExists || []).map(normalize))
-  const suffix = match.childDirSuffix ? normalize(match.childDirSuffix) : undefined
-  const candidateDirs = new Set<string>()
-
-  for (const basePath of basePaths) {
-    if (match.childDirSuffix) {
-      try {
-        const children = await readdir(basePath, { withFileTypes: true })
-        for (const child of children) {
-          if (!child.isDirectory() || child.isSymbolicLink()) continue
-          if (normalize(child.name).endsWith(suffix!)) candidateDirs.add(join(basePath, child.name))
-        }
-      } catch {
-        // Missing or inaccessible base path.
-      }
-    } else {
-      candidateDirs.add(basePath)
-    }
+  const { files, cutoff, hasMore } = await findDirectFiles(basePaths, match, (path) =>
+    isExcluded(path, exclusions)
+  )
+  const items = files.map((file) => ({
+    ...file,
+    regularFileOnly: true,
+    id: randomUUID(),
+    category,
+    subcategory,
+    selected: true,
+    recencyCutoff: cutoff
+  }))
+  return {
+    category,
+    subcategory,
+    items,
+    itemCount: items.length,
+    totalSize: items.reduce((sum, item) => sum + item.size, 0),
+    ...(hasMore && { hasMore: true, descriptionKey: 'directFileLimitNote' })
   }
-
-  for (const candidateDir of candidateDirs) {
-    if (items.length >= 5000 || isExcluded(candidateDir, exclusions)) continue
-
-    try {
-      const rootStats = await lstat(candidateDir)
-      if (!rootStats.isDirectory() || rootStats.isSymbolicLink()) continue
-
-      const entries = await readdir(candidateDir, { withFileTypes: true })
-      if (entries.some((entry) => blockers.has(normalize(entry.name)))) continue
-
-      for (const entry of entries) {
-        if (items.length >= 5000) break
-        if (!entry.isFile() || entry.isSymbolicLink() || !names.has(normalize(entry.name))) continue
-
-        const filePath = join(candidateDir, entry.name)
-        if (isExcluded(filePath, exclusions)) continue
-
-        try {
-          const stats = await stat(filePath)
-          if (!stats.isFile() || stats.mtimeMs > cutoff) continue
-          items.push({
-            id: randomUUID(),
-            path: filePath,
-            size: stats.size,
-            category,
-            subcategory,
-            lastModified: stats.mtimeMs,
-            selected: true,
-            recencyCutoff: cutoff
-          })
-          totalSize += stats.size
-        } catch {
-          // File changed or became inaccessible during the scan.
-        }
-      }
-    } catch {
-      // Missing or inaccessible candidate directory.
-    }
-  }
-
-  return { category, subcategory, items, totalSize, itemCount: items.length }
 }
 
 /** Scan one declarative app rule with all of its safety options applied. */

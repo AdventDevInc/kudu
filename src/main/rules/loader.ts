@@ -17,6 +17,7 @@ import type {
   DirectFileMatch,
   RecursivePathMatch,
 } from '../platform/types'
+import { isNuGetDefaultCache } from './nuget-defaults.mjs'
 
 // ─── JSON type shapes (match the schema) ──────────────────────
 
@@ -286,10 +287,13 @@ export function buildCleanerPaths(json: RulesJsonSet, platform: 'win32' | 'darwi
 
     appPaths(): AppCacheDef[] {
       return json.apps.apps.map((a) => {
+        const paths = resolvePathArray(a.paths, vars, platform)
         const def: AppCacheDef = {
           id: a.id,
           name: a.name,
-          paths: resolvePathArray(a.paths, vars, platform),
+          paths: a.id === 'nuget'
+            ? paths.filter((p) => isNuGetDefaultCache(p, platform, vars.HOME, process.env))
+            : paths,
         }
         if (a.childSubdir) def.childSubdir = a.childSubdir
         if (a.group) def.group = a.group

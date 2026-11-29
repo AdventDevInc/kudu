@@ -1,4 +1,5 @@
 {
+  "directFileLimitNote": "Hay más archivos que cumplen los criterios. La cantidad y el tamaño corresponden a los archivos mostrados. Vuelva a analizar después de la limpieza para encontrar el resto.",
   "windowsRollbackWarning": "Eliminar Windows.old quita permanentemente la instalación anterior de Windows y la posibilidad de volver a ella. Seleccione este grupo solo si ya no necesita la reversión de Windows.",
   "maintenanceSizeUnknown": "El ahorro varía",
   "maintenanceOptional": "Mantenimiento opcional",
