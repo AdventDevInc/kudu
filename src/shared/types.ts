@@ -821,6 +821,8 @@ export interface KuduSettings {
   dashboardView?: 'simple' | 'advanced'
   language: string
   minimizeToTray: boolean
+  /** Hide the first window only when Kudu is launched automatically at login. */
+  startMinimizedToTray: boolean
   showNotificationOnComplete: boolean
   showThreatNotifications: boolean
   runAtStartup: boolean

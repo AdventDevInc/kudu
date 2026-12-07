@@ -44,6 +44,11 @@ import { createWindowsTrayIcon } from './tray-icon'
 import { isAdmin } from './services/elevation'
 import { skipPortableStartup } from './services/portable'
 import { relaunchForHeadlessLinux } from './services/headless-linux'
+import {
+  isStartupLaunch,
+  shouldRestoreForSecondInstance,
+  shouldStartHidden
+} from './services/startup-window'
 
 // ─── Headless Linux ozone platform selection ─────────────────
 // Chromium selects its native Ozone display platform during early C++
@@ -521,9 +526,11 @@ function initGui(): void {
     const settings = getSettings()
     // Detect startup launch: --startup flag (Windows Task Scheduler / Linux),
     // or macOS wasOpenedAtLogin (since macOS 13+ drops argv from login items).
-    const isStartupLaunch =
-      process.argv.includes('--startup') ||
-      (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin)
+    const launchedAtStartup = isStartupLaunch(
+      process.argv,
+      process.platform,
+      process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin
+    )
 
     attachRendererDiagnostics(mainWindow, webPreferences)
     attachCopyContextMenu(mainWindow)
@@ -531,7 +538,13 @@ function initGui(): void {
     mainWindow.on('ready-to-show', () => {
       // If launched at startup with minimize-to-tray, stay hidden — only when a
       // tray exists to restore the window (elevated Linux skips the tray, #383).
-      if (isStartupLaunch && settings.minimizeToTray && tray) {
+      if (
+        shouldStartHidden({
+          isStartupLaunch: launchedAtStartup,
+          startMinimizedToTray: settings.startMinimizedToTray,
+          hasTray: tray !== null
+        })
+      ) {
         // Don't show — just sit in tray
       } else {
         mainWindow?.show()
@@ -596,7 +609,8 @@ function initGui(): void {
     }
   }
 
-  app.on('second-instance', () => {
+  app.on('second-instance', (_event, commandLine) => {
+    if (!shouldRestoreForSecondInstance(commandLine)) return
     if (mainWindow) {
       if (mainWindow.isMinimized()) mainWindow.restore()
       if (!mainWindow.isVisible()) mainWindow.show()
@@ -642,7 +656,11 @@ function initGui(): void {
     })
 
     // Create tray if minimize-to-tray is enabled or any schedule is active
-    if (settings.minimizeToTray || settings.schedules.some((s) => s.enabled)) {
+    if (
+      settings.minimizeToTray ||
+      settings.startMinimizedToTray ||
+      settings.schedules.some((s) => s.enabled)
+    ) {
       createTray()
     }
 
@@ -739,7 +757,10 @@ function initGui(): void {
     // Stay alive for schedules even without a tray (elevated Linux skips tray).
     // Minimize-to-tray alone must not keep a headless process when tray is missing.
     const trayActive = tray != null
-    if ((trayActive && settings.minimizeToTray) || settings.schedules.some((s) => s.enabled)) {
+    if (
+      (trayActive && (settings.minimizeToTray || settings.startMinimizedToTray)) ||
+      settings.schedules.some((s) => s.enabled)
+    ) {
       // Stay alive for tray and/or background schedules
       return
     }

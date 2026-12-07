@@ -48,6 +48,7 @@ const defaults: StoreData = {
     dashboardView: 'simple',
     language: 'en',
     minimizeToTray: false,
+    startMinimizedToTray: false,
     showNotificationOnComplete: true,
     showThreatNotifications: true,
     runAtStartup: false,

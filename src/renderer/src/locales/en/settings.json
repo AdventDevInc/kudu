@@ -10,6 +10,8 @@
   "portableManual": "Manual launch",
   "portableUpdatesDesc": "Portable builds use manual updates. Close Kudu and replace the app files with the latest portable download. Your settings are retained.",
   "portableDownload": "Download latest portable build",
+  "startMinimizedToTrayLabel": "Start minimized to tray",
+  "startMinimizedToTrayDesc": "When launched at login, keep Kudu hidden and available from the system tray",
   "minimizeToTrayLabel": "Minimize to tray",
   "minimizeToTrayDesc": "Keep running in system tray when closed",
   "showNotificationsLabel": "Show notifications",

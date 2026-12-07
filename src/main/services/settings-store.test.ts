@@ -75,6 +75,7 @@ describe('deepMerge', () => {
   it('handles settings-shaped data correctly', () => {
     const defaults = {
       minimizeToTray: false,
+      startMinimizedToTray: false,
       showNotificationOnComplete: true,
       cleaner: {
         skipRecentMinutes: 60,
