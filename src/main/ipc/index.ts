@@ -59,6 +59,7 @@ import {
 } from '../services/settings-store'
 import { getBackupDir } from '../services/backup-dir'
 import { isAdmin } from '../services/elevation'
+import { relaunchWindowsAsAdmin } from '../services/windows-elevation'
 import { getHistory, addHistoryEntry, clearHistory } from '../services/history-store'
 import { getCloudHistory, clearCloudHistory } from '../services/cloud-history-store'
 import {
@@ -220,22 +221,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
     const userDataDir = app.getPath('userData')
 
     if (process.platform === 'win32') {
-      // Use execFile so we wait for PowerShell to finish (including the UAC
-      // prompt).  Start-Process -Verb RunAs blocks until the user accepts or
-      // declines UAC, then returns.  If the user declines, PowerShell exits
-      // with an error and we don't quit.
-      const psScript = `Start-Process -FilePath '${exePath.replace(/'/g, "''")}' -Verb RunAs`
-      execFile(
-        'powershell.exe',
-        ['-NoProfile', '-Command', psUtf8(psScript)],
-        { windowsHide: true },
-        (err) => {
-          if (!err) {
-            app.releaseSingleInstanceLock()
-            app.exit(0)
-          }
-        }
-      )
+      relaunchWindowsAsAdmin(exePath)
     } else if (process.platform === 'linux') {
       // pkexec strips the environment for security.  We forward display
       // variables (for GUI) and HOME (so Chromium resolves cache/config
