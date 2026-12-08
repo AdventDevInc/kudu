@@ -1,3 +1,30 @@
+# [3.16.0](https://github.com/adventdevinc/kudu/compare/v3.15.0...v3.16.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **browser:** preserve offline site data and clean Chrome channel caches ([#630](https://github.com/adventdevinc/kudu/issues/630)) ([2ce4cab](https://github.com/adventdevinc/kudu/commit/2ce4cab7f22200e6dfdf7b7ab1d30ea7ffc671ea))
+* **cleaner:** honor cleanup opt-ins and record actual outcomes ([#632](https://github.com/adventdevinc/kudu/issues/632)) ([ac6f49f](https://github.com/adventdevinc/kudu/commit/ac6f49f7f97a9cb028e1d46e4d93dcd6902fefae))
+* **cleaner:** honor Linux XDG roots in scans and previews ([#631](https://github.com/adventdevinc/kudu/issues/631)) ([d9f7a24](https://github.com/adventdevinc/kudu/commit/d9f7a24a360d2ba75a8789ce53bcb87d0241428a))
+* **cleaner:** protect Steam runtimes and scope shader resets ([#635](https://github.com/adventdevinc/kudu/issues/635)) ([7a3d706](https://github.com/adventdevinc/kudu/commit/7a3d706d778820b69a49f8f7af47033ffefd7eb0))
+* **cleaner:** protect system logs, patch baselines and special files ([#629](https://github.com/adventdevinc/kudu/issues/629)) ([1e6765c](https://github.com/adventdevinc/kudu/commit/1e6765c7e06abd6ea045157ee1e1b75e6001ba30))
+* **cleaner:** restrict application cleanup to audited cache targets ([#633](https://github.com/adventdevinc/kudu/issues/633)) ([12f3807](https://github.com/adventdevinc/kudu/commit/12f3807a0bcc58b57d395ff381ad34ea45fe7e24))
+* **macos:** use native terminology in shared tools ([#628](https://github.com/adventdevinc/kudu/issues/628)) ([d61f6ea](https://github.com/adventdevinc/kudu/commit/d61f6ea38344bcfbfb359675a570c4706c63bdc2))
+* **malware:** accept larger aggregated YARA rule files ([#650](https://github.com/adventdevinc/kudu/issues/650)) ([af6dd39](https://github.com/adventdevinc/kudu/commit/af6dd391d331c6dea04cad627a4851e4f82dc00a))
+* **release:** recover redundant ARM job x64 archives ([086de7c](https://github.com/adventdevinc/kudu/commit/086de7c72238a411a059b6cfd51158e7222dedf5))
+* **release:** select only ARM64 Windows targets ([af98291](https://github.com/adventdevinc/kudu/commit/af98291b66d344a3c2b56179391f178b7e91ff42))
+* **updater:** diagnose WinGet installer failures before retrying ([#627](https://github.com/adventdevinc/kudu/issues/627)) ([edd7296](https://github.com/adventdevinc/kudu/commit/edd7296d84c703e92b8c0efdb1751ecd7b986114))
+* **windows:** release instance lock before elevation relaunch ([#651](https://github.com/adventdevinc/kudu/issues/651)) ([6d50232](https://github.com/adventdevinc/kudu/commit/6d502328c481e6b65ff81b11823c82745e2ced67))
+
+
+### Features
+
+* **cleaner:** collect unused pre-commit environments on request ([#634](https://github.com/adventdevinc/kudu/issues/634)) ([d99ec83](https://github.com/adventdevinc/kudu/commit/d99ec8342caded6acbc12c975f652a58e73a1f7a))
+
+
+### Performance Improvements
+
+* **monitor:** sample Windows disk counters outside fast snapshots ([#649](https://github.com/adventdevinc/kudu/issues/649)) ([b0ce541](https://github.com/adventdevinc/kudu/commit/b0ce54172f2d828ccb7bd4cec26e3dfe2a36ed1b))
 # [3.15.0](https://github.com/adventdevinc/kudu/compare/v3.14.0...v3.15.0) (2026-11-26)
 
 
