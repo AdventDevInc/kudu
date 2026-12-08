@@ -5,11 +5,12 @@ const mocks = vi.hoisted(() => ({
   processes: vi.fn(),
   memory: vi.fn(),
   temperatures: vi.fn(),
+  disk: vi.fn(),
   diskLayout: vi.fn()
 }))
 vi.mock('./perf-temperatures', () => ({ collectTemperatures: mocks.temperatures }))
 vi.mock('./perf-disk', () => ({
-  collectDiskThroughput: async () => ({ readBytesPerSec: 1024, writeBytesPerSec: 2048 })
+  collectDiskThroughput: mocks.disk
 }))
 vi.mock('systeminformation', () => ({
   diskLayout: mocks.diskLayout,
@@ -88,6 +89,7 @@ describe('monitor process collection lifecycle', () => {
     service = new PerfMonitorService()
     mocks.processes.mockResolvedValue(data)
     mocks.memory.mockResolvedValue(null)
+    mocks.disk.mockResolvedValue({ readBytesPerSec: 1024, writeBytesPerSec: 2048 })
     mocks.temperatures.mockResolvedValue({
       sampledAt: Date.now(),
       cpuCelsius: 55,
@@ -100,6 +102,63 @@ describe('monitor process collection lifecycle', () => {
     vi.restoreAllMocks()
     vi.useRealTimers()
   })
+  it('samples Windows disk counters every five seconds while sending one-second snapshots', async () => {
+    vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
+    const target = sender()
+    await service.startMonitoring(target as unknown as Electron.WebContents)
+    await vi.advanceTimersByTimeAsync(12000)
+    expect(mocks.disk).toHaveBeenCalledTimes(3)
+    const snapshots = target.send.mock.calls.filter(([channel]) => channel === IPC.PERF_SNAPSHOT)
+    expect(snapshots).toHaveLength(13)
+    expect(snapshots.at(-1)![1].disk).toEqual({ readBytesPerSec: 1024, writeBytesPerSec: 2048 })
+    service.stopMonitoring()
+    await vi.advanceTimersByTimeAsync(10000)
+    expect(mocks.disk).toHaveBeenCalledTimes(3)
+  })
+
+  it('expires a hung Windows disk sample without blocking snapshots or overlapping polls', async () => {
+    vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
+    const target = sender()
+    await service.startMonitoring(target as unknown as Electron.WebContents)
+    await vi.advanceTimersByTimeAsync(1000)
+    mocks.disk.mockReturnValue(new Promise(() => {}))
+    await vi.advanceTimersByTimeAsync(20000)
+    expect(mocks.disk).toHaveBeenCalledTimes(2)
+    const snapshots = target.send.mock.calls.filter(([channel]) => channel === IPC.PERF_SNAPSHOT)
+    expect(snapshots.length).toBeGreaterThan(20)
+    expect(snapshots.at(-1)![1].disk).toEqual({ readBytesPerSec: 0, writeBytesPerSec: 0 })
+  })
+
+  it('ignores old disk queries after restarting and polls the new session immediately', async () => {
+    vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
+    let resolveOld!: (value: { readBytesPerSec: number; writeBytesPerSec: number }) => void
+    mocks.disk.mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveOld = resolve
+      })
+    )
+    await service.startMonitoring(sender() as unknown as Electron.WebContents)
+    service.stopMonitoring()
+    const target = sender()
+    await service.startMonitoring(target as unknown as Electron.WebContents)
+    await vi.advanceTimersByTimeAsync(1000)
+    resolveOld({ readBytesPerSec: 999, writeBytesPerSec: 999 })
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(mocks.disk).toHaveBeenCalledTimes(2)
+    const snapshots = target.send.mock.calls.filter(([channel]) => channel === IPC.PERF_SNAPSHOT)
+    expect(snapshots.at(-1)![1].disk).toEqual({ readBytesPerSec: 1024, writeBytesPerSec: 2048 })
+  })
+
+  it.each(['linux', 'darwin'] as const)(
+    'keeps disk samples on the fast cadence on %s',
+    async (platform) => {
+      vi.spyOn(process, 'platform', 'get').mockReturnValue(platform)
+      await service.startMonitoring(sender() as unknown as Electron.WebContents)
+      await vi.advanceTimersByTimeAsync(3000)
+      expect(mocks.disk).toHaveBeenCalledTimes(4)
+    }
+  )
+
   it('polls sensors every five seconds without blocking snapshots and expires hung readings', async () => {
     const target = sender()
     await service.startMonitoring(target as unknown as Electron.WebContents)
