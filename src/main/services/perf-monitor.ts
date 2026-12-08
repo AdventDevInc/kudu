@@ -29,6 +29,10 @@ export class PerfMonitorService {
   private fastTimer: ReturnType<typeof setInterval> | null = null
   private slowTimer: ReturnType<typeof setInterval> | null = null
   private temperatureTimer: ReturnType<typeof setInterval> | null = null
+  private diskTimer: ReturnType<typeof setInterval> | null = null
+  private diskGeneration: number | null = null
+  private cachedDisk = { readBytesPerSec: 0, writeBytesPerSec: 0 }
+  private diskSampledAt = 0
   private temperatureGeneration: number | null = null
   private cachedTemperatures: PerfTemperatures | undefined
   private sender: Electron.WebContents | null = null
@@ -89,6 +93,13 @@ export class PerfMonitorService {
       }
     }
 
+    // Windows disk counters require PowerShell/CIM startup. Sample separately
+    // every five seconds so they neither spawn on every tick nor delay CPU/RAM.
+    if (process.platform === 'win32') {
+      this.diskTimer = setInterval(() => this.collectWindowsDiskSample(), 5000)
+      this.collectWindowsDiskSample()
+    }
+
     // Fast interval: system metrics every 1s
     this.fastTimer = setInterval(() => this.collectSnapshot(), 1000)
     // Collect immediately
@@ -104,6 +115,12 @@ export class PerfMonitorService {
 
   stopMonitoring(): void {
     this.generation++
+    if (this.diskTimer) {
+      clearInterval(this.diskTimer)
+      this.diskTimer = null
+    }
+    this.cachedDisk = { readBytesPerSec: 0, writeBytesPerSec: 0 }
+    this.diskSampledAt = 0
     if (this.temperatureTimer) {
       clearInterval(this.temperatureTimer)
       this.temperatureTimer = null
@@ -291,6 +308,23 @@ export class PerfMonitorService {
     return map
   }
 
+  private async collectWindowsDiskSample(): Promise<void> {
+    if (this.diskGeneration === this.generation || !this.sender || this.sender.isDestroyed()) return
+    const generation = this.generation
+    this.diskGeneration = generation
+    try {
+      const disk = await collectDiskThroughput()
+      if (generation === this.generation) {
+        this.cachedDisk = disk
+        this.diskSampledAt = Date.now()
+      }
+    } catch {
+      // Leave the last sample until it expires if a provider fails.
+    } finally {
+      if (this.diskGeneration === generation) this.diskGeneration = null
+    }
+  }
+
   private async collectTemperatureSample(): Promise<void> {
     if (this.temperatureGeneration === this.generation || !this.sender || this.sender.isDestroyed())
       return
@@ -330,7 +364,13 @@ export class PerfMonitorService {
 
       const [load, disk, net, mem] = await Promise.all([
         si.currentLoad(),
-        collectDiskThroughput(),
+        isWindows
+          ? Promise.resolve(
+              now - this.diskSampledAt <= 15000
+                ? this.cachedDisk
+                : { readBytesPerSec: 0, writeBytesPerSec: 0 }
+            )
+          : collectDiskThroughput(),
         needsNetworkPoll ? si.networkStats() : Promise.resolve(null),
         isWindows ? Promise.resolve(null) : si.mem()
       ])
