@@ -1,68 +1,20 @@
-import { describe, it, expect } from 'vitest'
-import { createHash } from 'crypto'
+import { describe, it, expect, vi, afterAll, afterEach, beforeAll } from 'vitest'
+import {
+  validateRuleBundle,
+  computeBundleHash,
+  fetchAndCacheRules,
+  getRulesMetadata,
+  getCachedRulePaths,
+  type YaraRuleFile
+} from './yara-rules-store'
+import { mkdtempSync, readFileSync, rmSync } from 'fs'
+import { tmpdir } from 'os'
+import { join } from 'path'
 
-// ─── Replicate pure validation logic to avoid Electron imports ───
+const paths = vi.hoisted(() => ({ userData: '' }))
+vi.mock('electron', () => ({ app: { isPackaged: true, getPath: () => paths.userData } }))
 
-const MAX_RULE_CONTENT_BYTES = 1 * 1024 * 1024
-const MAX_RULE_COUNT = 10_000
-
-interface YaraRuleFile {
-  filename: string
-  content: string
-}
-
-interface YaraRuleBundle {
-  version: string
-  updatedAt: string
-  sha256: string
-  rules: YaraRuleFile[]
-}
-
-function validateRuleBundle(raw: unknown): YaraRuleBundle | null {
-  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null
-
-  const obj = raw as Record<string, unknown>
-  if (typeof obj.version !== 'string' || obj.version.length === 0 || obj.version.length > 100)
-    return null
-  if (typeof obj.updatedAt !== 'string' || obj.updatedAt.length === 0 || obj.updatedAt.length > 100)
-    return null
-  if (typeof obj.sha256 !== 'string' || obj.sha256.length === 0 || obj.sha256.length > 128)
-    return null
-
-  if (!Array.isArray(obj.rules) || obj.rules.length === 0 || obj.rules.length > MAX_RULE_COUNT)
-    return null
-
-  const rules: YaraRuleFile[] = []
-  for (const item of obj.rules) {
-    if (typeof item !== 'object' || item === null) return null
-    const entry = item as Record<string, unknown>
-    if (typeof entry.filename !== 'string' || !entry.filename.endsWith('.yar')) return null
-    if (typeof entry.content !== 'string' || entry.content.length === 0) return null
-    if (entry.content.length > MAX_RULE_CONTENT_BYTES) return null
-    if (
-      entry.filename.includes('/') ||
-      entry.filename.includes('\\') ||
-      entry.filename.includes('..')
-    )
-      return null
-    rules.push({ filename: entry.filename, content: entry.content })
-  }
-
-  return {
-    version: obj.version,
-    updatedAt: obj.updatedAt,
-    sha256: obj.sha256,
-    rules
-  }
-}
-
-function computeBundleHash(rules: YaraRuleFile[]): string {
-  const sorted = [...rules].sort((a, b) => a.filename.localeCompare(b.filename))
-  const combined = sorted.map((r) => r.content).join('')
-  return createHash('sha256').update(combined).digest('hex')
-}
-
-// ─── validateRuleBundle ──────────────────────────────────────
+const MAX_RULE_CONTENT_BYTES = 5 * 1024 * 1024
 
 describe('validateRuleBundle', () => {
   const validBundle = {
@@ -173,6 +125,29 @@ describe('validateRuleBundle', () => {
     ).toBeNull()
   })
 
+  it('accepts the 1.3 MB aggregated driver-signature file size from the cloud feed', () => {
+    expect(
+      validateRuleBundle({
+        ...validBundle,
+        rules: [
+          {
+            filename: 'sig_base_yara-rules_vuln_drivers_strict.yar',
+            content: 'x'.repeat(1_305_834)
+          }
+        ]
+      })
+    ).not.toBeNull()
+  })
+
+  it('enforces the content limit in UTF-8 bytes', () => {
+    expect(
+      validateRuleBundle({
+        ...validBundle,
+        rules: [{ filename: 'big.yar', content: '\u00e9'.repeat(MAX_RULE_CONTENT_BYTES / 2 + 1) }]
+      })
+    ).toBeNull()
+  })
+
   it('accepts rules at the content size limit', () => {
     expect(
       validateRuleBundle({
@@ -249,6 +224,58 @@ describe('bundle integrity verification', () => {
       { filename: 'test.yar', content: 'rule Malicious { condition: true }' }
     ]
     expect(computeBundleHash(tamperedRules)).not.toBe(sha256)
+  })
+})
+
+describe('caching large cloud rule files', () => {
+  beforeAll(() => {
+    paths.userData = mkdtempSync(join(tmpdir(), 'kudu-yara-642-'))
+  })
+  afterEach(() => vi.unstubAllGlobals())
+  afterAll(() => rmSync(paths.userData, { recursive: true, force: true }))
+
+  it('downloads, verifies, and caches a rule larger than the former 1 MB limit', async () => {
+    const content = '// ' + 'x'.repeat(1_305_834) + '\nrule DriverSignature { condition: false }'
+    const rules = [{ filename: 'drivers.yar', content }]
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            version: '1.2.34',
+            updatedAt: '2026-12-08T00:00:00Z',
+            sha256: computeBundleHash(rules),
+            rules
+          })
+        )
+      )
+    )
+    expect(await fetchAndCacheRules('https://cloud.example/api/yara-rules')).toEqual({
+      success: true,
+      stats: { rulesCount: 1, version: '1.2.34' }
+    })
+    expect(getRulesMetadata()?.rulesCount).toBe(1)
+    expect(readFileSync(getCachedRulePaths()[0], 'utf8')).toBe(content)
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            version: '1.2.35',
+            updatedAt: '2026-12-08T00:00:00Z',
+            sha256: '0'.repeat(64),
+            rules
+          })
+        )
+      )
+    )
+    expect(await fetchAndCacheRules('https://cloud.example/api/yara-rules')).toEqual({
+      success: false,
+      error: 'Integrity check failed: SHA-256 mismatch'
+    })
+    expect(getRulesMetadata()?.version).toBe('1.2.34')
+    expect(readFileSync(getCachedRulePaths()[0], 'utf8')).toBe(content)
   })
 })
 

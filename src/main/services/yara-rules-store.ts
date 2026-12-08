@@ -15,7 +15,9 @@ import { app } from 'electron'
 // ─── Constants ───────────────────────────────────────────────
 
 const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024 // 50 MB
-const MAX_RULE_CONTENT_BYTES = 1 * 1024 * 1024 // 1 MB per rule file
+// Aggregated upstream rule files can exceed 1 MB (for example the vulnerable
+// driver signatures). Keep a per-file bound within the 50 MB bundle limit.
+const MAX_RULE_CONTENT_BYTES = 5 * 1024 * 1024 // 5 MB per rule file
 const MAX_RULE_COUNT = 10_000
 const DOWNLOAD_TIMEOUT_MS = 60_000
 const DEFAULT_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000 // 6 hours
@@ -142,7 +144,7 @@ export function validateRuleBundle(raw: unknown): YaraRuleBundle | null {
     const entry = item as Record<string, unknown>
     if (typeof entry.filename !== 'string' || !entry.filename.endsWith('.yar')) return null
     if (typeof entry.content !== 'string' || entry.content.length === 0) return null
-    if (entry.content.length > MAX_RULE_CONTENT_BYTES) return null
+    if (Buffer.byteLength(entry.content, 'utf8') > MAX_RULE_CONTENT_BYTES) return null
     if (
       entry.filename.includes('/') ||
       entry.filename.includes('\\') ||
