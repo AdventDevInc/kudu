@@ -8,7 +8,7 @@ vi.mock('electron', () => ({
   }
 }))
 
-import { deepMerge } from './settings-store'
+import { deepMerge, migrateStartMinimizedToTray } from './settings-store'
 
 describe('deepMerge', () => {
   it('merges flat properties', () => {
@@ -75,6 +75,7 @@ describe('deepMerge', () => {
   it('handles settings-shaped data correctly', () => {
     const defaults = {
       minimizeToTray: false,
+      startMinimizedToTray: false,
       showNotificationOnComplete: true,
       cleaner: {
         skipRecentMinutes: 60,
@@ -104,5 +105,23 @@ describe('deepMerge', () => {
     expect(result.schedule.frequency).toBe('weekly')
     expect(result.schedule.day).toBe(1)
     expect(result.exclusions).toEqual([])
+  })
+})
+
+describe('startup tray preference migration', () => {
+  it('inherits the legacy minimize-to-tray preference when the new key is absent', () => {
+    const merged = { minimizeToTray: false, startMinimizedToTray: false } as any
+
+    expect(migrateStartMinimizedToTray({ minimizeToTray: true }, merged)).toBe(true)
+    expect(merged.startMinimizedToTray).toBe(true)
+  })
+
+  it('does not overwrite an explicitly persisted new preference', () => {
+    const merged = { minimizeToTray: true, startMinimizedToTray: false } as any
+
+    expect(
+      migrateStartMinimizedToTray({ minimizeToTray: true, startMinimizedToTray: false }, merged)
+    ).toBe(false)
+    expect(merged.startMinimizedToTray).toBe(false)
   })
 })

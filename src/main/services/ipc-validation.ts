@@ -19,6 +19,7 @@ export function validateSettingsPartial(input: unknown): Record<string, unknown>
     'dashboardView',
     'language',
     'minimizeToTray',
+    'startMinimizedToTray',
     'showNotificationOnComplete',
     'showThreatNotifications',
     'runAtStartup',
@@ -68,6 +69,7 @@ export function validateSettingsPartial(input: unknown): Record<string, unknown>
   // Validate boolean fields have correct types
   const boolKeys = [
     'minimizeToTray',
+    'startMinimizedToTray',
     'showNotificationOnComplete',
     'showThreatNotifications',
     'runAtStartup',

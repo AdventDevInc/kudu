@@ -171,6 +171,19 @@ describe('window geometry persistence (issue #270)', () => {
   })
 })
 
+describe('startup tray preference persistence', () => {
+  it('defaults off and survives a simulated restart', async () => {
+    const initial = getSettings()
+    expect(initial.startMinimizedToTray).toBe(false)
+
+    await setSettings({ startMinimizedToTray: true })
+    expect(getSettings().startMinimizedToTray).toBe(true)
+
+    const persisted = JSON.parse(readFileSync(join(TEST_DIR, 'Kudu-Dev', 'config.json'), 'utf8'))
+    expect(persisted.settings.startMinimizedToTray).toBe(true)
+  })
+})
+
 describe('cloud remote command defaults (opt-in)', () => {
   afterAll(() => {
     if (existsSync(TEST_DIR)) rmSync(TEST_DIR, { recursive: true, force: true })

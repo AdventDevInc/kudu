@@ -44,6 +44,11 @@ import { createWindowsTrayIcon } from './tray-icon'
 import { isAdmin } from './services/elevation'
 import { skipPortableStartup } from './services/portable'
 import { relaunchForHeadlessLinux } from './services/headless-linux'
+import {
+  isStartupLaunch,
+  shouldRestoreForSecondInstance,
+  shouldStartHidden
+} from './services/startup-window'
 
 // ─── Headless Linux ozone platform selection ─────────────────
 // Chromium selects its native Ozone display platform during early C++
@@ -458,7 +463,7 @@ function initGui(): void {
     }
   }
 
-  function createWindow(): void {
+  function createWindow(startHidden = false): void {
     const { width: screenWidth, height: screenHeight } = screen.getPrimaryDisplay().workAreaSize
     const defaultWidth = Math.round(screenWidth * 0.75)
     const defaultHeight = Math.round(screenHeight * 0.8)
@@ -518,20 +523,13 @@ function initGui(): void {
 
     trackWindowState(mainWindow)
 
-    const settings = getSettings()
-    // Detect startup launch: --startup flag (Windows Task Scheduler / Linux),
-    // or macOS wasOpenedAtLogin (since macOS 13+ drops argv from login items).
-    const isStartupLaunch =
-      process.argv.includes('--startup') ||
-      (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin)
-
     attachRendererDiagnostics(mainWindow, webPreferences)
     attachCopyContextMenu(mainWindow)
 
     mainWindow.on('ready-to-show', () => {
       // If launched at startup with minimize-to-tray, stay hidden — only when a
       // tray exists to restore the window (elevated Linux skips the tray, #383).
-      if (isStartupLaunch && settings.minimizeToTray && tray) {
+      if (startHidden) {
         // Don't show — just sit in tray
       } else {
         mainWindow?.show()
@@ -596,8 +594,11 @@ function initGui(): void {
     }
   }
 
-  app.on('second-instance', () => {
-    if (mainWindow) {
+  app.on('second-instance', (_event, commandLine) => {
+    if (!shouldRestoreForSecondInstance(commandLine)) return
+    if (!mainWindow || mainWindow.isDestroyed()) {
+      createWindow()
+    } else {
       if (mainWindow.isMinimized()) mainWindow.restore()
       if (!mainWindow.isVisible()) mainWindow.show()
       mainWindow.focus()
@@ -642,11 +643,25 @@ function initGui(): void {
     })
 
     // Create tray if minimize-to-tray is enabled or any schedule is active
-    if (settings.minimizeToTray || settings.schedules.some((s) => s.enabled)) {
+    if (
+      settings.minimizeToTray ||
+      settings.startMinimizedToTray ||
+      settings.schedules.some((s) => s.enabled)
+    ) {
       createTray()
     }
 
-    createWindow()
+    const initialWindowHidden = shouldStartHidden({
+      isInitialWindow: true,
+      isStartupLaunch: isStartupLaunch(
+        process.argv,
+        process.platform,
+        process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin
+      ),
+      startMinimizedToTray: settings.startMinimizedToTray,
+      hasTray: tray !== null
+    })
+    createWindow(initialWindowHidden)
 
     // Initialize auto-updater
     initAutoUpdater()
