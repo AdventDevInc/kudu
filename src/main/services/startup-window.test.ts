@@ -18,13 +18,36 @@ describe('startup window behavior', () => {
 
   it('hides only when the startup preference and tray are both available', () => {
     expect(
-      shouldStartHidden({ isStartupLaunch: true, startMinimizedToTray: true, hasTray: true })
+      shouldStartHidden({
+        isInitialWindow: true,
+        isStartupLaunch: true,
+        startMinimizedToTray: true,
+        hasTray: true
+      })
     ).toBe(true)
     expect(
-      shouldStartHidden({ isStartupLaunch: false, startMinimizedToTray: true, hasTray: true })
+      shouldStartHidden({
+        isInitialWindow: false,
+        isStartupLaunch: true,
+        startMinimizedToTray: true,
+        hasTray: true
+      })
     ).toBe(false)
     expect(
-      shouldStartHidden({ isStartupLaunch: true, startMinimizedToTray: true, hasTray: false })
+      shouldStartHidden({
+        isInitialWindow: true,
+        isStartupLaunch: false,
+        startMinimizedToTray: true,
+        hasTray: true
+      })
+    ).toBe(false)
+    expect(
+      shouldStartHidden({
+        isInitialWindow: true,
+        isStartupLaunch: true,
+        startMinimizedToTray: true,
+        hasTray: false
+      })
     ).toBe(false)
   })
 

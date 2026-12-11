@@ -1,4 +1,5 @@
 export interface StartupWindowContext {
+  isInitialWindow: boolean
   isStartupLaunch: boolean
   startMinimizedToTray: boolean
   hasTray: boolean
@@ -15,7 +16,12 @@ export function isStartupLaunch(
 
 /** Only an automatic launch with a usable tray should suppress the first window. */
 export function shouldStartHidden(context: StartupWindowContext): boolean {
-  return context.isStartupLaunch && context.startMinimizedToTray && context.hasTray
+  return (
+    context.isInitialWindow &&
+    context.isStartupLaunch &&
+    context.startMinimizedToTray &&
+    context.hasTray
+  )
 }
 
 /** A duplicate automatic launch must not turn a silent startup into a visible window. */

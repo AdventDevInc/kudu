@@ -115,6 +115,19 @@ const defaults: StoreData = {
   }
 }
 
+/**
+ * Preserve the old hidden-at-start behavior for installs that predate the
+ * separate startup-tray preference. New installs keep the new preference off.
+ */
+export function migrateStartMinimizedToTray(
+  persistedSettings: Partial<KuduSettings> | undefined,
+  mergedSettings: KuduSettings
+): boolean {
+  if (!persistedSettings || persistedSettings.startMinimizedToTray !== undefined) return false
+  mergedSettings.startMinimizedToTray = persistedSettings.minimizeToTray === true
+  return true
+}
+
 function ensureDir(): void {
   if (!existsSync(getDataDir())) {
     mkdirSync(getDataDir(), { recursive: true })
@@ -228,6 +241,13 @@ function readStore(): StoreData {
       // Decrypt API key if stored encrypted
       if (merged.settings.cloud.apiKey) {
         merged.settings.cloud.apiKey = decryptApiKey(merged.settings.cloud.apiKey)
+      }
+      if (migrateStartMinimizedToTray(parsed?.settings, merged.settings)) {
+        try {
+          writeStore(merged)
+        } catch (err) {
+          logError('Startup tray preference migration write failed', err)
+        }
       }
       // Migrate legacy single-manager preference → aggregation list. Existing
       // installs kept exactly one manager (winget or choco); preserve that as
