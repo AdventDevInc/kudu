@@ -1,7 +1,7 @@
 import { describe, it, expect, afterAll, vi } from 'vitest'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { rmSync, existsSync, readFileSync, mkdirSync } from 'fs'
+import { rmSync, existsSync, readFileSync, mkdirSync, writeFileSync } from 'fs'
 import { randomUUID } from 'crypto'
 
 const TEST_DIR = join(tmpdir(), `kudu-test-${randomUUID()}`)
@@ -181,6 +181,23 @@ describe('startup tray preference persistence', () => {
 
     const persisted = JSON.parse(readFileSync(join(TEST_DIR, 'Kudu-Dev', 'config.json'), 'utf8'))
     expect(persisted.settings.startMinimizedToTray).toBe(true)
+  })
+
+  it('does not overwrite an encrypted API key when the keyring is unavailable', () => {
+    const configPath = join(TEST_DIR, 'Kudu-Dev', 'config.json')
+    const persisted = JSON.parse(readFileSync(configPath, 'utf8'))
+    persisted.settings.minimizeToTray = true
+    delete persisted.settings.startMinimizedToTray
+    persisted.settings.cloud.apiKey = 'v1:enc:preserve-this-ciphertext'
+    writeFileSync(configPath, JSON.stringify(persisted, null, 2), 'utf8')
+
+    const settings = getSettings()
+
+    expect(settings.startMinimizedToTray).toBe(true)
+    expect(settings.cloud.apiKey).toBe('')
+    expect(JSON.parse(readFileSync(configPath, 'utf8')).settings.cloud.apiKey).toBe(
+      'v1:enc:preserve-this-ciphertext'
+    )
   })
 })
 

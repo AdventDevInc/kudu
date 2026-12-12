@@ -242,13 +242,7 @@ function readStore(): StoreData {
       if (merged.settings.cloud.apiKey) {
         merged.settings.cloud.apiKey = decryptApiKey(merged.settings.cloud.apiKey)
       }
-      if (migrateStartMinimizedToTray(parsed?.settings, merged.settings)) {
-        try {
-          writeStore(merged)
-        } catch (err) {
-          logError('Startup tray preference migration write failed', err)
-        }
-      }
+      migrateStartMinimizedToTray(parsed?.settings, merged.settings)
       // Migrate legacy single-manager preference → aggregation list. Existing
       // installs kept exactly one manager (winget or choco); preserve that as
       // their scanned set so an upgrade doesn't silently start scanning every
