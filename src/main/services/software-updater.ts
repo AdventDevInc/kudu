@@ -819,8 +819,17 @@ export function wingetRemedies(appId: string, code?: number, cause?: InstallerCa
   if (!isValidAppIdForSource(appId, 'winget')) return []
   const id = `"${appId}"`
   switch (code === undefined ? 0 : code >>> 0) {
-    case WINGET_SHELLEXEC_FAILED:
-    case WINGET_MSI_FAILED: {
+    case WINGET_MSI_FAILED:
+      // A dual-purpose MSI (ALLUSERS=2, MSIINSTALLPERUSER=1) resolves per-user
+      // unless told otherwise, and `--scope machine` alone does not tell it:
+      // winget passes no ALLUSERS for it (#653, microsoft/winget-cli#6681).
+      // `--custom` appends the property to winget's default MSI switches
+      // (quiet/passive, norestart, log); `--override` would replace them all
+      // and run the full UI without a log.
+      if (cause?.kind === 'machine-scope')
+        return [`winget upgrade --id ${id} --exact --scope machine --custom "ALLUSERS=1"`]
+      return [`winget upgrade --id ${id} --exact --interactive`]
+    case WINGET_SHELLEXEC_FAILED: {
       const scope = cause?.kind === 'machine-scope' ? ' --scope machine' : ''
       return [`winget upgrade --id ${id} --exact --interactive${scope}`]
     }
@@ -849,6 +858,9 @@ async function reportInstallerFailure(appId: string, code: number, output: strin
   if (cause?.kind === 'busy') {
     const programs = cause.processes.length ? cause.processes.join(', ') : 'programs using the app'
     advice = `Save your work and close ${programs}, then retry the update.`
+  } else if (cause?.kind === 'machine-scope' && code === WINGET_MSI_FAILED) {
+    advice =
+      'This app is installed for everyone, but its installer defaulted to a per-user install. Run the command below to update the existing copy for everyone.'
   } else if (cause?.kind === 'machine-scope') {
     advice =
       'This app is installed for everyone. Choose Everyone in the interactive installer to update the existing copy.'
