@@ -11,6 +11,7 @@ import {
   measurement
 } from './diagnostics-recorder'
 import { PerformanceDiagnostics } from './performance-diagnostics'
+import { isAppBusy } from './app-activity'
 import { CloudRejectedError } from './diagnostics-cloud'
 import {
   diagnosticStats,
@@ -224,7 +225,10 @@ describe('recording lifecycle and consent', () => {
     const r = new DiagnosticsRecorder(store, async () => true)
     const id = await r.start(120, false)
     await vi.advanceTimersByTimeAsync(2500)
+    // The whole recording holds off an app-update restart, not just the start request (#661).
+    expect(isAppBusy(0)).toBe(true)
     await r.stop()
+    expect(isAppBusy(0)).toBe(false)
     const s = await store.get(id)
     expect(s.state).toBe('saved')
     expect(s.recording.samples.length).toBeGreaterThanOrEqual(2)

@@ -11,6 +11,7 @@ import {
 } from './storage-history-store'
 import { measureStorageScope, validateStorageRoot } from './storage-scan'
 import { logError } from './logger'
+import { trackActivity } from './app-activity'
 import type { StorageScope, StorageSnapshot } from '../../shared/storage-history'
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
@@ -96,7 +97,16 @@ export function storageCaptureStatus() {
 export function cancelStorageCapture() {
   active?.controller.abort()
 }
-export async function captureStorageScope(id: unknown) {
+/**
+ * Captures one tracked folder. Held as app activity for its whole lifetime, covering both
+ * renderer requests and the daily background capture, so an app-update restart can't
+ * abandon the walk and leave an interrupted placeholder snapshot behind (#661).
+ */
+export function captureStorageScope(id: unknown): ReturnType<typeof captureStorageScopeNow> {
+  return trackActivity(() => captureStorageScopeNow(id))
+}
+
+async function captureStorageScopeNow(id: unknown) {
   if (active) throw new Error('A storage snapshot is already running')
   const scope = (await getStorageIndex()).scopes.find((s) => s.id === id)
   if (!scope) throw new Error('Tracked folder not found')

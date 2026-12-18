@@ -23,12 +23,13 @@ describe('settings localization fallback', () => {
         }
       })
 
-      expect(instance.t('settings:startMinimizedToTrayLabel')).toBe(
-        english.startMinimizedToTrayLabel
-      )
-      expect(instance.t('settings:startMinimizedToTrayDesc')).toBe(
-        english.startMinimizedToTrayDesc
-      )
+      // Each language resolves its own translation once the translation bot has
+      // added one, and falls back to English until then — never the raw key.
+      const own = readSettings(code)
+      for (const key of ['startMinimizedToTrayLabel', 'startMinimizedToTrayDesc']) {
+        expect(english[key]).toBeTruthy()
+        expect(instance.t(`settings:${key}`)).toBe(own[key] || english[key])
+      }
     }
   })
 })

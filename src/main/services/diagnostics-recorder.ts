@@ -8,6 +8,7 @@ import type {
   DiagnosticSample
 } from '../../shared/performance-diagnostics'
 import type { DiagnosticsStore } from './diagnostics-store'
+import { beginActivity } from './app-activity'
 
 export const measurement = (value: unknown, max = 2 ** 50): number | null =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max ? value : null
@@ -72,6 +73,8 @@ export class DiagnosticsRecorder {
   private diskBusy = false
   private diskAt = -5000
   private disk: { read: number | null; write: number | null; t: number } | null = null
+  /** Holds off an app-update restart for the whole recording, not just the start request (#661). */
+  private endActivity: (() => void) | null = null
   constructor(
     private store: DiagnosticsStore,
     private authorize: () => Promise<boolean>
@@ -118,6 +121,8 @@ export class DiagnosticsRecorder {
       this.processAt = -10000
       this.diskAt = -5000
       this.disk = null
+      this.releaseActivity()
+      this.endActivity = beginActivity()
       this.active = s
       await this.tick(includeProcesses)
       if (this.active === s)
@@ -223,9 +228,14 @@ export class DiagnosticsRecorder {
       if (this.timer) clearInterval(this.timer)
       this.timer = null
       this.active = null
+      this.releaseActivity()
     } finally {
       this.tickBusy = false
     }
+  }
+  private releaseActivity(): void {
+    this.endActivity?.()
+    this.endActivity = null
   }
   async stop(): Promise<void> {
     const s = this.active
@@ -235,6 +245,10 @@ export class DiagnosticsRecorder {
     this.timer = null
     s.state = 'saved'
     s.recording.durationMs = Math.min(this.duration, Math.floor(performance.now() - this.startTime))
-    await this.store.save(s)
+    try {
+      await this.store.save(s)
+    } finally {
+      this.releaseActivity()
+    }
   }
 }

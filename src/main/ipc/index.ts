@@ -84,10 +84,15 @@ import {
 } from '../services/auto-updater'
 import { buildLinuxElevationCommand, getLinuxRelaunchExecutable } from '../platform/linux/elevation'
 import { findCleanerBlockers, closeCleanerApps } from '../services/cleaner-blockers'
+import { registerWithActivityTracking } from './activity-tracking'
 
 export type WindowGetter = () => BrowserWindow | null
 
 export function registerCleanerIpc(getWindow: WindowGetter): void {
+  registerWithActivityTracking(() => registerAllIpc(getWindow))
+}
+
+function registerAllIpc(getWindow: WindowGetter): void {
   registerCustomFoldersIpc(getWindow)
   registerDownloadsReviewIpc()
   registerAppSpaceIpc()

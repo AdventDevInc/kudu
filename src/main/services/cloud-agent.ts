@@ -57,6 +57,7 @@ import { fetchAndCacheRules } from './yara-rules-store'
 import { assertPublicUrl } from './url-safety'
 import { resetYaraEngine } from '../ipc/malware-scanner.ipc'
 import { threatMonitor } from './threat-monitor'
+import { beginActivity } from './app-activity'
 import { isLikelyFalsePositive, deduplicateCves, summarizeCveSeverities } from './cve-filter'
 
 const DEFAULT_SERVER_URL = 'https://cloud.usekudu.com'
@@ -1816,6 +1817,24 @@ class CloudAgentService {
     'get-threat-status'
   ])
 
+  /**
+   * Parallel-safe reads that still take long enough that an app-update restart would cut
+   * them off before their result is posted (#661). Cheap status reads stay untracked so a
+   * polling dashboard can't hold a restart off indefinitely.
+   */
+  private static readonly LONG_RUNNING_READS: ReadonlySet<string> = new Set([
+    'scan',
+    'get-health-report',
+    'software-update-check',
+    'windows-update-check',
+    'driver-update-scan',
+    'disk-health',
+    'privacy-scan',
+    'debloater-scan',
+    'service-scan',
+    'registry-scan'
+  ])
+
   private async executeCommand(cmd: CloudCommand): Promise<void> {
     const isParallelSafe = CloudAgentService.PARALLEL_SAFE.has(cmd.type)
 
@@ -1896,6 +1915,10 @@ class CloudAgentService {
 
     if (!isParallelSafe) this.commandRunning = true
     this.runningCommands++
+    // Remote mutations and long scans hold off an automatic app-update restart until they
+    // finish (#661).
+    const endActivity =
+      !isParallelSafe || CloudAgentService.LONG_RUNNING_READS.has(cmd.type) ? beginActivity() : null
     let timedOut = false
     const startedAt = Date.now()
 
@@ -2110,6 +2133,7 @@ class CloudAgentService {
       // so it comes back when the operation settles, timed out or not.
       if (!isParallelSafe) this.commandRunning = false
       this.runningCommands = Math.max(0, this.runningCommands - 1)
+      endActivity?.()
       this.lastCommandFinishedAt = Date.now()
     }
   }
