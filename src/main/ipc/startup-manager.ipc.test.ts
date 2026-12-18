@@ -155,10 +155,27 @@ function makeStableId(name: string, source: string): string {
 }
 
 /** Collect all reg calls made during a test */
-function collectRegCalls(): Array<{ cmd: string; args: string[] }> {
+/** Command `reg query <Run> /v <name>` reports for a value, unless overridden. */
+const registryCommandFor = (name: string): string => `"C:\\Registry\\${name}.exe"`
+
+function regValueOutput(location: string, name: string, command: string): string {
+  return `\r\n${location}\r\n    ${name}    REG_SZ    ${command}\r\n\r\n`
+}
+
+function collectRegCalls(
+  runValues: Record<string, string | null> = {}
+): Array<{ cmd: string; args: string[] }> {
   const calls: Array<{ cmd: string; args: string[] }> = []
   mockExecFile.mockImplementation((cmd: string, args: string[], _opts: any, cb: Function) => {
     calls.push({ cmd, args })
+    if (cmd === 'reg' && args[0] === 'query' && args[2] === '/v') {
+      const name = args[3]
+      const value = name in runValues ? runValues[name] : registryCommandFor(name)
+      if (value === null)
+        cb(new Error('ERROR: The system was unable to find the specified'), '', '')
+      else cb(null, regValueOutput(args[1], name, value), '')
+      return
+    }
     cb(null, '', '')
   })
   return calls
@@ -1123,6 +1140,45 @@ describe('toggleStartupItem', () => {
       expect(mockWriteFileSync).toHaveBeenCalled()
     })
 
+    it('persists the registry command, not the caller-supplied one', async () => {
+      collectRegCalls({ Discord: '"C:\\Discord\\Discord.exe" --start-minimized' })
+
+      const result = await toggleStartupItem(
+        'Discord',
+        HKCU_RUN,
+        '"C:\\Malicious\\evil.exe"',
+        'registry-hkcu',
+        false
+      )
+      expect(result).toBe(true)
+
+      const lastWriteCall = mockWriteFileSync.mock.calls[mockWriteFileSync.mock.calls.length - 1]
+      const writtenData = JSON.parse(lastWriteCall[1] as string)
+      expect(writtenData).toEqual([
+        {
+          name: 'Discord',
+          command: '"C:\\Discord\\Discord.exe" --start-minimized',
+          location: HKCU_RUN,
+          source: 'registry-hkcu'
+        }
+      ])
+    })
+
+    it('refuses to disable an item with no Run value (prevents planting autoruns)', async () => {
+      const regCalls = collectRegCalls({ EvilApp: null })
+
+      const result = await toggleStartupItem(
+        'EvilApp',
+        HKCU_RUN,
+        '"C:\\evil.exe"',
+        'registry-hkcu',
+        false
+      )
+      expect(result).toBe(false)
+      expect(regCalls.some((c) => c.args[0] === 'add' || c.args[0] === 'delete')).toBe(false)
+      expect(mockWriteFileSync).not.toHaveBeenCalled()
+    })
+
     it('does not duplicate entries in disabled file', async () => {
       const existing = [
         {
@@ -1804,6 +1860,8 @@ describe('error resilience', () => {
       callCount++
       if (args[0] === 'add' && JSON.stringify(args).includes('StartupApproved')) {
         cb(new Error('access denied'), '', '')
+      } else if (args[0] === 'query') {
+        cb(null, regValueOutput(HKCU_RUN, 'App', '"C:\\app.exe"'), '')
       } else {
         cb(null, '', '')
       }

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 
 vi.mock('electron', () => ({
   app: {
@@ -7,7 +7,7 @@ vi.mock('electron', () => ({
   }
 }))
 
-import { validateBlacklist } from './threat-blacklist-store'
+import { validateBlacklist, downloadAndUpdateBlacklist } from './threat-blacklist-store'
 
 describe('validateBlacklist', () => {
   const validBlacklist = {
@@ -93,5 +93,34 @@ describe('validateBlacklist', () => {
   it('rejects arrays exceeding 500,000 entries', () => {
     const huge = Array(500_001).fill('x')
     expect(validateBlacklist({ ...validBlacklist, domains: huge })).toBeNull()
+  })
+})
+
+describe('downloadAndUpdateBlacklist', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('refuses to follow redirects (SSRF via 30x to loopback/metadata)', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('fetch failed'))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await downloadAndUpdateBlacklist('https://cdn.example.com/blacklist.json')
+
+    expect(result.success).toBe(false)
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://cdn.example.com/blacklist.json',
+      expect.objectContaining({ redirect: 'error' })
+    )
+  })
+
+  it('rejects non-http(s) URLs before fetching', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await downloadAndUpdateBlacklist('file:///etc/passwd')
+
+    expect(result).toEqual({ success: false, error: 'Only HTTP(S) URLs allowed' })
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })

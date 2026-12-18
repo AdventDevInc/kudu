@@ -8,7 +8,6 @@ import { existsSync, readFileSync, readdirSync, statSync, openSync, readSync, cl
 import { readdir } from 'fs/promises'
 import { randomUUID } from 'crypto'
 import { join } from 'path'
-import { lookup } from 'dns/promises'
 import PusherImport from 'pusher-js'
 // pusher-js v8.5+ exports the constructor as a named export (`module.exports.Pusher`),
 // while older versions exported it as default. Pick whichever the installed version provides.
@@ -17,11 +16,7 @@ const Pusher = ((PusherImport as unknown as { Pusher?: typeof PusherImport }).Pu
 type Pusher = PusherImport
 import { getSettings, setSettings, getMachineId } from './settings-store'
 import { recordNativeCleanup } from './cleanup-receipts'
-import {
-  scanAppRule,
-  scanDirectory,
-  cleanItems
-} from './file-utils'
+import { scanAppRule, scanDirectory, cleanItems } from './file-utils'
 import { cacheItems, clearCachedCategory } from './scan-cache'
 import { BROWSER_CACHE_RECENCY, chromiumBrowsers, chromiumCacheTargets } from './chromium-cache'
 import { queryRecycleBinStats } from './recycle-bin-stats'
@@ -59,6 +54,7 @@ import type { ScanResult, CloudActionEntry, StartupSafetyResult } from '../../sh
 import { addCloudHistoryEntry } from './cloud-history-store'
 import { downloadAndUpdateBlacklist, loadBlacklist } from './threat-blacklist-store'
 import { fetchAndCacheRules } from './yara-rules-store'
+import { assertPublicUrl } from './url-safety'
 import { resetYaraEngine } from '../ipc/malware-scanner.ipc'
 import { threatMonitor } from './threat-monitor'
 import { isLikelyFalsePositive, deduplicateCves, summarizeCveSeverities } from './cve-filter'
@@ -136,40 +132,12 @@ function isAllowedMalwarePath(filePath: string): boolean {
 }
 
 /**
- * Resolve a URL's hostname and reject if it resolves to a private/loopback IP.
- * Prevents DNS rebinding attacks where a domain initially resolves to a public
- * IP at settings-save time but later rebinds to 127.0.0.1 or a LAN address.
+ * Reject a URL whose host is, or resolves to, a private/loopback address.
+ * Guards against DNS rebinding where a domain later rebinds to 127.0.0.1 or a LAN address.
  */
 async function assertPublicResolution(urlStr: string): Promise<void> {
   if (!app.isPackaged) return // skip in dev builds
-
-  const host = new URL(urlStr).hostname
-  // Skip for IP literals — already validated at settings-save time
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(host) || host.startsWith('[')) return
-
-  try {
-    const { address } = await lookup(host)
-    if (
-      address === '127.0.0.1' ||
-      address === '::1' ||
-      address === '0.0.0.0' ||
-      address.startsWith('10.') ||
-      address.startsWith('192.168.') ||
-      address.startsWith('169.254.') ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(address) ||
-      address.startsWith('fc') ||
-      address.startsWith('fd') ||
-      address.startsWith('fe8') ||
-      address.startsWith('fe9') ||
-      address.startsWith('fea') ||
-      address.startsWith('feb')
-    ) {
-      throw new Error(`DNS rebinding blocked: ${host} resolved to private address ${address}`)
-    }
-  } catch (err) {
-    if (err instanceof Error && err.message.startsWith('DNS rebinding')) throw err
-    // DNS lookup failures are non-fatal — the fetch itself will fail if unreachable
-  }
+  await assertPublicUrl(urlStr)
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
@@ -3721,117 +3689,8 @@ class CloudAgentService {
       return
     }
 
-    // SSRF validation: only allow http(s), block private/loopback ranges
-    try {
-      const parsed = new URL(url)
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        await this.postCommandResult(requestId, false, undefined, 'Only HTTP(S) URLs allowed')
-        return
-      }
-      if (app.isPackaged) {
-        const host = parsed.hostname.toLowerCase()
-        if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1') {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (host.startsWith('10.') || host.startsWith('192.168.') || host.startsWith('169.254.')) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (host === '0.0.0.0') {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        const bare = host.replace(/^\[|\]$/g, '')
-        if (bare.startsWith('fc') || bare.startsWith('fd')) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (
-          bare.startsWith('fe8') ||
-          bare.startsWith('fe9') ||
-          bare.startsWith('fea') ||
-          bare.startsWith('feb')
-        ) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (
-          bare.startsWith('::ffff:127.') ||
-          bare.startsWith('::ffff:10.') ||
-          bare.startsWith('::ffff:192.168.') ||
-          bare.startsWith('::ffff:169.254.')
-        ) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (/^::ffff:172\.(1[6-9]|2\d|3[01])\./.test(bare)) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-      }
-    } catch {
-      await this.postCommandResult(requestId, false, undefined, 'Invalid URL format')
-      return
-    }
-
-    // DNS rebinding protection: verify the domain doesn't resolve to a private IP
-    try {
-      await assertPublicResolution(url)
-    } catch (err) {
-      await this.postCommandResult(
-        requestId,
-        false,
-        undefined,
-        err instanceof Error ? err.message : 'DNS rebinding check failed'
-      )
-      return
-    }
-
+    // SSRF validation (scheme, private/loopback ranges, DNS rebinding) happens
+    // inside downloadAndUpdateBlacklist so every caller is covered.
     cloudLog('INFO', `Updating threat blacklist from ${url}`)
     const result = await downloadAndUpdateBlacklist(url)
 
@@ -3863,83 +3722,20 @@ class CloudAgentService {
     // SSRF validation: require HTTPS in packaged builds (HTTP is MitM-able and
     // the SHA-256 hash doesn't help since both payload and hash come from the same response)
     try {
-      const parsed = new URL(url)
-      if (app.isPackaged && parsed.protocol !== 'https:') {
-        await this.postCommandResult(requestId, false, undefined, 'Only HTTPS URLs allowed')
-        return
-      }
-      if (!app.isPackaged && parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        await this.postCommandResult(requestId, false, undefined, 'Only HTTP(S) URLs allowed')
-        return
-      }
       if (app.isPackaged) {
-        const host = parsed.hostname.toLowerCase()
-        // IPv4 loopback and private ranges
-        if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0') {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (host.startsWith('10.') || host.startsWith('192.168.') || host.startsWith('169.254.')) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
-        }
-        // IPv6 loopback, private, and link-local ranges
-        const bare = host.replace(/^\[|\]$/g, '')
-        if (
-          bare === '::1' ||
-          bare.startsWith('fc') ||
-          bare.startsWith('fd') ||
-          bare.startsWith('fe8') ||
-          bare.startsWith('fe9') ||
-          bare.startsWith('fea') ||
-          bare.startsWith('feb') ||
-          bare.startsWith('::ffff:127.') ||
-          bare.startsWith('::ffff:10.') ||
-          bare.startsWith('::ffff:192.168.') ||
-          bare.startsWith('::ffff:169.254.') ||
-          /^::ffff:172\.(1[6-9]|2\d|3[01])\./.test(bare)
-        ) {
-          await this.postCommandResult(
-            requestId,
-            false,
-            undefined,
-            'Private/loopback URLs not allowed'
-          )
-          return
+        await assertPublicUrl(url, { requireHttps: true })
+      } else {
+        const parsed = new URL(url)
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          throw new Error('Only HTTP(S) URLs allowed')
         }
       }
-    } catch {
-      await this.postCommandResult(requestId, false, undefined, 'Invalid URL format')
-      return
-    }
-
-    try {
-      await assertPublicResolution(url)
     } catch (err) {
       await this.postCommandResult(
         requestId,
         false,
         undefined,
-        err instanceof Error ? err.message : 'DNS rebinding check failed'
+        err instanceof Error ? err.message : 'Invalid URL'
       )
       return
     }

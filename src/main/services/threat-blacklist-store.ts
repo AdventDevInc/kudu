@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from '
 import { join } from 'path'
 import { app } from 'electron'
 import type { ThreatBlacklist } from './cloud-agent-types'
+import { assertPublicUrl } from './url-safety'
 
 const MAX_ENTRIES_PER_ARRAY = 500_000
 const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024 // 50 MB
@@ -75,15 +76,29 @@ export async function downloadAndUpdateBlacklist(url: string): Promise<{
   error?: string
   stats?: { domains: number; ips: number; cidrs: number }
 }> {
+  // SSRF guard: the URL comes from the cloud channel. Packaged builds require
+  // HTTPS to a public host; dev builds allow any http(s) URL for local servers.
+  try {
+    if (app.isPackaged) {
+      await assertPublicUrl(url, { requireHttps: true })
+    } else if (!/^https?:\/\//i.test(url)) {
+      throw new Error('Only HTTP(S) URLs allowed')
+    }
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Invalid URL' }
+  }
+
   try {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS)
 
     let response: Response
     try {
+      // Disable redirects so a public URL can't 30x to loopback/private/metadata hosts
       response = await fetch(url, {
         signal: controller.signal,
-        headers: { Accept: 'application/json' }
+        headers: { Accept: 'application/json' },
+        redirect: 'error'
       })
     } finally {
       clearTimeout(timeout)
