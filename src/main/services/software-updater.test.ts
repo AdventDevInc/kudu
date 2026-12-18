@@ -972,6 +972,32 @@ describe('wingetRemedies', () => {
     ])
   })
 
+  it('passes ALLUSERS=1 only for an MSI that hit the machine-scope conflict (#653)', () => {
+    const machine = { kind: 'machine-scope' } as const
+    expect(wingetRemedies('ArtCraft.PhotoCraft', 0x8a150049, machine)).toEqual([
+      'winget upgrade --id "ArtCraft.PhotoCraft" --exact --scope machine --custom "ALLUSERS=1"'
+    ])
+    // Signed exit code as Node reports it
+    expect(wingetRemedies('ArtCraft.PhotoCraft', 0x8a150049 | 0, machine)).toEqual([
+      'winget upgrade --id "ArtCraft.PhotoCraft" --exact --scope machine --custom "ALLUSERS=1"'
+    ])
+    // Not an MSI: an MSI property means nothing to it
+    expect(wingetRemedies('Some.App', 0x8a150006, machine)).toEqual([
+      'winget upgrade --id "Some.App" --exact --interactive --scope machine'
+    ])
+    // MSI failures with another or no known cause keep the interactive diagnosis
+    expect(wingetRemedies('Some.App', 0x8a150049)).toEqual([
+      'winget upgrade --id "Some.App" --exact --interactive'
+    ])
+    expect(wingetRemedies('Some.App', 0x8a150049, { kind: 'busy', processes: [] })).toEqual([
+      'winget upgrade --id "Some.App" --exact --interactive'
+    ])
+    // The cause never adds the property outside the installer-failure codes
+    expect(wingetRemedies('Some.App', 1603, machine)).toEqual([
+      'winget upgrade --id "Some.App" --exact'
+    ])
+  })
+
   it('runs the same upgrade by hand when there is no mapped remedy', () => {
     // Kudu runs winget silently, so the same command interactively is what
     // finally shows winget's output.

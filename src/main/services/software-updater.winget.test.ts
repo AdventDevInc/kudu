@@ -422,12 +422,24 @@ describe('runUpdates (winget)', () => {
         { error: { code: 0x8a150049, stderr: `Installationsprotokoll: ${path}` } }
       ])
       const result = await update('ArtCraft.WordCraft')
-      expect(result.errors[0].reason).toContain('Choose Everyone')
+      expect(result.errors[0].reason).toContain('installed for everyone')
+      // --scope machine alone still runs the MSI per-user (#653)
       expect(result.errors[0].suggestedCommands).toEqual([
-        'winget upgrade --id "ArtCraft.WordCraft" --exact --interactive --scope machine'
+        'winget upgrade --id "ArtCraft.WordCraft" --exact --scope machine --custom "ALLUSERS=1"'
       ])
       expect(upgradeCalls(calls)).toHaveLength(1)
       expect(elevated(calls)).toBe(false)
+    })
+
+    it('keeps the interactive remedy for a scope conflict reported by a non-MSI installer', async () => {
+      const path = join(logs, 'ArtCraft.PhotoCraft.0.24.1-26-12-01-10-00-00.log')
+      await writeFile(path, scopeMessage + '\r\nAction ended: LaunchConditions. Return value 3.')
+      scriptUpgrade([{ stdout: path, error: { code: 0x8a150006 } }])
+      const result = await update('ArtCraft.PhotoCraft')
+      expect(result.errors[0].reason).toContain('Choose Everyone')
+      expect(result.errors[0].suggestedCommands).toEqual([
+        'winget upgrade --id "ArtCraft.PhotoCraft" --exact --interactive --scope machine'
+      ])
     })
 
     it('offers interactive diagnosis when a property alone gives no cause', async () => {
