@@ -228,6 +228,18 @@ describe('update install while tasks are running (#661)', () => {
     expect(quitAndInstall).not.toHaveBeenCalled()
   })
 
+  it('drops a parked automatic restart when auto-restart is turned off meanwhile', async () => {
+    const { updater, activity, quitAndInstall, downloaded } = await setup()
+    const end = activity.beginActivity()
+    downloaded({ version: '9.9.9' })
+    expect(updater.getUpdateStatus()).toMatchObject({ installPending: true })
+    settings.autoRestart = false
+    end()
+    await vi.advanceTimersByTimeAsync(60 * 60_000)
+    expect(quitAndInstall).not.toHaveBeenCalled()
+    expect(updater.getUpdateStatus()).toMatchObject({ state: 'downloaded', installPending: false })
+  })
+
   it('makes an explicit Restart & Install wait for the task, without the quiet period', async () => {
     settings.autoRestart = false
     const { updater, activity, quitAndInstall } = await setup()

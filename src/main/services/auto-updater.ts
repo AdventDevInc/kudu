@@ -10,7 +10,12 @@ import type { UpdateStatus } from '../../shared/types'
 let status: UpdateStatus = { state: 'idle' }
 let daemonMode = false
 let checkInterval: ReturnType<typeof setInterval> | null = null
-let pendingInstall: { timer: ReturnType<typeof setInterval>; quietMs: number } | null = null
+let pendingInstall: {
+  timer: ReturnType<typeof setInterval>
+  quietMs: number
+  /** The user clicked Restart & Install, so the autoRestart setting no longer applies. */
+  explicit: boolean
+} | null = null
 
 /** How often a deferred install re-checks whether the app has gone idle. */
 export const INSTALL_IDLE_POLL_MS = 5_000
@@ -31,10 +36,11 @@ function log(message: string): void {
  * install is parked and re-checked on a timer; autoInstallOnAppQuit still applies it if the
  * user quits first. `quietMs` additionally requires that long since the last task ended.
  */
-function installWhenIdle(quietMs: number): void {
+function installWhenIdle(quietMs: number, explicit: boolean): void {
   if (pendingInstall) {
     // An explicit request upgrades a parked automatic one to "as soon as the task ends".
     pendingInstall.quietMs = Math.min(pendingInstall.quietMs, quietMs)
+    pendingInstall.explicit ||= explicit
     return
   }
   if (!isAppBusy(quietMs)) {
@@ -43,13 +49,23 @@ function installWhenIdle(quietMs: number): void {
   }
   log('Update ready; waiting for running tasks to finish before restarting')
   const timer = setInterval(() => {
-    if (!pendingInstall || isAppBusy(pendingInstall.quietMs)) return
+    if (!pendingInstall) return
+    // The user may turn off auto-restart while an automatic install is parked; honor that
+    // (the update still installs on quit). Daemon mode always restarts.
+    if (!pendingInstall.explicit && !daemonMode && !getSettings().autoRestart) {
+      clearInterval(pendingInstall.timer)
+      pendingInstall = null
+      log('Auto-restart was turned off; the update will install when Kudu quits')
+      broadcast({ ...status, installPending: false })
+      return
+    }
+    if (isAppBusy(pendingInstall.quietMs)) return
     clearInterval(pendingInstall.timer)
     pendingInstall = null
     log('Tasks finished; installing update and restarting')
     autoUpdater.quitAndInstall(true, true)
   }, INSTALL_IDLE_POLL_MS)
-  pendingInstall = { timer, quietMs }
+  pendingInstall = { timer, quietMs, explicit }
   broadcast({ ...status, installPending: true })
 }
 
@@ -136,7 +152,7 @@ export function initAutoUpdater(opts: InitOptions = {}): void {
     // Daemon always restarts; GUI mode only if the user opted in. Either way, never mid-task.
     if (daemonMode || getSettings().autoRestart) {
       log(`Installing v${info.version} and restarting once idle...`)
-      installWhenIdle(AUTO_INSTALL_QUIET_MS)
+      installWhenIdle(AUTO_INSTALL_QUIET_MS, false)
     }
   })
 
@@ -218,7 +234,7 @@ export function downloadUpdate(): Promise<void> {
 export function installUpdate(): void {
   if (!app.isPackaged || shouldSkipUpdater()) return
   // The user asked for it, so skip the quiet period, but still let a running task finish.
-  installWhenIdle(0)
+  installWhenIdle(0, true)
 }
 
 export function getUpdateStatus(): UpdateStatus {
