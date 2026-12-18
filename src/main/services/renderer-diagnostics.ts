@@ -4,6 +4,16 @@ import { join } from 'path'
 import { t } from '../i18n'
 import { logError, logInfo } from './logger'
 
+export interface RendererDiagnosticsOptions {
+  /** Why the OS sandbox is disabled this launch (shown in the failure dialog). */
+  sandboxFallback?: string | null
+  /**
+   * Called when the renderer is gone before it ever loaded. Returning true
+   * means recovery (e.g. a relaunch) is under way and no dialog is shown.
+   */
+  recoverStartupFailure?: (details: { reason: string; exitCode: number }) => boolean
+}
+
 /**
  * Attaches listeners that record renderer-side failures to the log file.
  *
@@ -20,7 +30,8 @@ import { logError, logInfo } from './logger'
  */
 export function attachRendererDiagnostics(
   win: BrowserWindow,
-  preferences: Electron.WebPreferences
+  preferences: Electron.WebPreferences,
+  options: RendererDiagnosticsOptions = {}
 ): void {
   const wc = win.webContents
   let loaded = false
@@ -36,7 +47,7 @@ export function attachRendererDiagnostics(
       cause,
       `Kudu=${app.getVersion()} Electron=${process.versions.electron}`,
       `OS=${process.platform} ${release()} arch=${process.arch}`,
-      `sandbox=${preferences.sandbox} contextIsolation=${preferences.contextIsolation} nodeIntegration=${preferences.nodeIntegration}`,
+      `sandbox=${preferences.sandbox}${options.sandboxFallback ? ` (OS sandbox disabled: ${options.sandboxFallback})` : ''} contextIsolation=${preferences.contextIsolation} nodeIntegration=${preferences.nodeIntegration}`,
       `log=${join(app.getPath('userData'), 'logs', 'kudu.log')}`
     ].join('\n')
     logError(`Renderer startup failure:\n${detail}`)
@@ -61,6 +72,12 @@ export function attachRendererDiagnostics(
     // so 0xC000042C (STATUS_ELEVATION_REQUIRED, #549) is recognizable in reports.
     const cause = `Renderer process gone: reason=${details.reason} exitCode=${details.exitCode} (0x${(details.exitCode >>> 0).toString(16).toUpperCase().padStart(8, '0')})`
     logError(cause)
+    if (!loaded && !failureReported && options.recoverStartupFailure?.(details)) {
+      // Suppress the dialog (and any repeat launch-failed events) while the
+      // replacement process starts.
+      failureReported = true
+      return
+    }
     if (
       details.reason === 'launch-failed' ||
       (!loaded && details.reason !== 'clean-exit' && details.reason !== 'killed')
