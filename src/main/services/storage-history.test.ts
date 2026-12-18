@@ -47,6 +47,7 @@ import {
   storageCaptureStatus
 } from './storage-history'
 import { powerMonitor } from 'electron'
+import { isAppBusy } from './app-activity'
 const path = join(tmpdir(), 'tracked-folder'),
   mount = parse(path).root
 beforeEach(async () => {
@@ -137,6 +138,19 @@ it('records a replacement drive as unavailable without scanning it', async () =>
   ])
   expect((await captureStorageScope(mocks.scopes[0].id)).status).toBe('unavailable')
   expect(mocks.measure).not.toHaveBeenCalled()
+})
+it('counts as app activity for the whole capture (#661)', async () => {
+  let finish!: () => void
+  mocks.measure.mockImplementationOnce(async () => {
+    await new Promise<void>((resolve) => (finish = resolve))
+    return { rows: [], totalBytes: 0, files: 0, errors: 0, skipped: 0 }
+  })
+  const capture = captureStorageScope(mocks.scopes[0].id)
+  await vi.waitFor(() => expect(mocks.measure).toHaveBeenCalled())
+  expect(isAppBusy(0)).toBe(true)
+  finish()
+  await capture
+  expect(isAppBusy(0)).toBe(false)
 })
 it('only admits one concurrent capture', async () => {
   const results = await Promise.allSettled([
