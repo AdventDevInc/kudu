@@ -18,6 +18,10 @@ updates:
     ignore:
       - dependency-name: typescript
         versions: [">=7 <8"]
+      # Deliberate hoisting pin: conventional-changelog's preset loader needs v8 at the
+      # top of node_modules (see CLAUDE.md). commitlint keeps its own nested v9.
+      - dependency-name: conventional-changelog-angular
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
