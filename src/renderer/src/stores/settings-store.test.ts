@@ -12,6 +12,7 @@ describe('settings-store', () => {
         theme: 'dark',
         language: 'en',
         minimizeToTray: false,
+        startMinimizedToTray: false,
         showNotificationOnComplete: true,
         showThreatNotifications: true,
         runAtStartup: false,

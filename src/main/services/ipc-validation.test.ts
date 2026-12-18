@@ -18,7 +18,7 @@ describe('validateSettingsPartial', () => {
     }
   })
   it('accepts valid boolean settings', () => {
-    const input = { minimizeToTray: true, autoUpdate: false }
+    const input = { minimizeToTray: true, startMinimizedToTray: true, autoUpdate: false }
     expect(validateSettingsPartial(input)).toEqual(input)
   })
 
