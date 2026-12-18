@@ -737,6 +737,8 @@ export interface UpdateStatus {
   version?: string
   progress?: number
   error?: string
+  /** Downloaded update is waiting for running tasks to finish before it restarts the app. */
+  installPending?: boolean
 }
 
 // ─── Program Uninstaller ────────────────────────────────────

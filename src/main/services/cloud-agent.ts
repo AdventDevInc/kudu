@@ -57,6 +57,7 @@ import { fetchAndCacheRules } from './yara-rules-store'
 import { assertPublicUrl } from './url-safety'
 import { resetYaraEngine } from '../ipc/malware-scanner.ipc'
 import { threatMonitor } from './threat-monitor'
+import { beginActivity } from './app-activity'
 import { isLikelyFalsePositive, deduplicateCves, summarizeCveSeverities } from './cve-filter'
 
 const DEFAULT_SERVER_URL = 'https://cloud.usekudu.com'
@@ -1896,6 +1897,8 @@ class CloudAgentService {
 
     if (!isParallelSafe) this.commandRunning = true
     this.runningCommands++
+    // Remote mutations hold off an automatic app-update restart until they finish (#661).
+    const endActivity = isParallelSafe ? null : beginActivity()
     let timedOut = false
     const startedAt = Date.now()
 
@@ -2110,6 +2113,7 @@ class CloudAgentService {
       // so it comes back when the operation settles, timed out or not.
       if (!isParallelSafe) this.commandRunning = false
       this.runningCommands = Math.max(0, this.runningCommands - 1)
+      endActivity?.()
       this.lastCommandFinishedAt = Date.now()
     }
   }

@@ -85,6 +85,7 @@
   "download": "Download",
   "downloading": "Downloading... {{progress}}%",
   "restartAndInstall": "Restart & Install v{{version}}",
+  "installAfterTasks": "v{{version}} will install when the current task finishes",
   "retry": "Retry",
   "github": "GitHub",
   "reportBug": "Report Bug",
