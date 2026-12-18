@@ -620,6 +620,26 @@ export async function listStartupItems(): Promise<StartupItem[]> {
   return items
 }
 
+/**
+ * Read a REG_SZ value from a Run key. Returns null when the value doesn't exist
+ * (or isn't a plain string), so callers can fail closed.
+ */
+async function readRunValue(location: string, name: string): Promise<string | null> {
+  try {
+    const { stdout } = await execNativeUtf8('reg', ['query', location, '/v', name], {
+      timeout: 10000
+    })
+    const prefix = `${name}    REG_SZ    `
+    for (const line of stdout.split(/\r?\n/)) {
+      const trimmed = line.replace(/^\s+/, '')
+      if (trimmed.startsWith(prefix)) return trimmed.slice(prefix.length).trim()
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
 export async function toggleStartupItem(
   name: string,
   location: string,
@@ -656,6 +676,13 @@ export async function toggleStartupItem(
   const approvedKey = approvedKeyFor(source)
 
   if (!enabled) {
+    // Never trust the caller-supplied command: it is persisted to the disabled
+    // entries file and later written back into the Run key on re-enable. Read
+    // the authoritative value from the registry and fail closed if it is absent,
+    // so a compromised renderer or cloud channel can't plant arbitrary autoruns.
+    const registryCommand = await readRunValue(location, name)
+    if (registryCommand === null) return false
+
     // Write a "disabled by user" marker (first byte 03) to StartupApproved.
     // This is the authoritative signal Windows checks — even if the Run value
     // is re-created by the app, Windows will skip it while the marker is 03.
@@ -696,7 +723,7 @@ export async function toggleStartupItem(
     await withDisabledFileLock(() => {
       const disabled = readDisabledEntries()
       if (!disabled.some((e) => e.name === name && e.source === source)) {
-        disabled.push({ name, command, location, source })
+        disabled.push({ name, command: registryCommand, location, source })
       }
       writeDisabledEntries(disabled)
     })
