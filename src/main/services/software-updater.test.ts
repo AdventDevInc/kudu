@@ -24,6 +24,7 @@ import {
   isValidAppIdForSource,
   classifyScoopUpdate,
   comparePackageVersions,
+  reconcileWingetUpgrades,
   displayWidth,
   groupWindowsUpdateItems,
   wingetRemedies,
@@ -440,6 +441,81 @@ describe('parseWingetListOutput', () => {
     const apps = parseWingetListOutput(output)
     expect(apps.map((a) => a.id)).toEqual(['Google.Chrome', 'OpenJS.NodeJS'])
     expect(apps[1]).toMatchObject({ version: '20.10.0', source: 'winget' })
+  })
+})
+
+// ─── reconcileWingetUpgrades ────────────────────────────────
+
+describe('reconcileWingetUpgrades', () => {
+  // #617: GIGABYTE Control Center's "Sidekick 26.10.21.01" and Sidekick for
+  // Path of Exile 2026.10.1 both correlate to Sidekick-Poe.Sidekick. Output as
+  // the reporter's French winget printed it.
+  const SIDEKICK_UPGRADE = [
+    'Nom                  ID                    Version     Disponible Source',
+    '------------------------------------------------------------------------',
+    'Sidekick 26.10.21.01 Sidekick-Poe.Sidekick 26.10.21.01 2026.10.1  winget',
+    'GitHub CLI           GitHub.cli            2.100.0     2.101.0    winget',
+    '2 mises à niveau disponibles.'
+  ].join('\r\n')
+  const SIDEKICK_LIST = [
+    'Nom                  ID                    Version',
+    '------------------------------------------------------',
+    'Sidekick             Sidekick-Poe.Sidekick 2026.10.1',
+    'Sidekick 26.10.21.01 Sidekick-Poe.Sidekick 26.10.21.01',
+    'GitHub CLI           GitHub.cli            2.100.0'
+  ].join('\r\n')
+
+  it('drops an upgrade another installed entry with the same id already satisfies', () => {
+    const { apps, upToDate } = reconcileWingetUpgrades(
+      parseWingetUpgradeOutput(SIDEKICK_UPGRADE),
+      parseWingetListOutput(SIDEKICK_LIST)
+    )
+    expect(apps.map((a) => a.id)).toEqual(['GitHub.cli'])
+    // One up-to-date row per id: the installed package, not the stray entry.
+    expect(upToDate).toEqual([
+      { id: 'Sidekick-Poe.Sidekick', name: 'Sidekick', version: '2026.10.1', source: 'winget' }
+    ])
+  })
+
+  it('keeps an upgrade when every installed entry is older than the available version', () => {
+    const list = [
+      'Name    Id        Version',
+      '--------------------------',
+      'App 1.0 Some.App  1.0',
+      'App 1.5 Some.App  1.5'
+    ].join('\n')
+    const upgrade = [
+      'Name    Id        Version  Available  Source',
+      '---------------------------------------------',
+      'App 1.0 Some.App  1.0      2.0        winget'
+    ].join('\n')
+    const { apps, upToDate } = reconcileWingetUpgrades(
+      parseWingetUpgradeOutput(upgrade),
+      parseWingetListOutput(list)
+    )
+    expect(apps.map((a) => a.id)).toEqual(['Some.App'])
+    expect(upToDate).toEqual([])
+  })
+
+  it('keeps an upgrade when the list only has the row being upgraded', () => {
+    const upgrade = parseWingetUpgradeOutput(SIDEKICK_UPGRADE)
+    const { apps } = reconcileWingetUpgrades(upgrade, [
+      { id: 'Sidekick-Poe.Sidekick', name: 'Sidekick', version: '26.10.21.01', source: 'winget' }
+    ])
+    expect(apps.map((a) => a.id)).toEqual(['Sidekick-Poe.Sidekick', 'GitHub.cli'])
+  })
+
+  it('does not guess at versions it cannot compare', () => {
+    const upgrade = parseWingetUpgradeOutput(SIDEKICK_UPGRADE)
+    const { apps } = reconcileWingetUpgrades(upgrade, [
+      { id: 'Sidekick-Poe.Sidekick', name: 'Sidekick', version: '2026.10.1-beta', source: 'winget' }
+    ])
+    expect(apps.map((a) => a.id)).toContain('Sidekick-Poe.Sidekick')
+  })
+
+  it('keeps every upgrade when the list is empty (#462)', () => {
+    const upgrade = parseWingetUpgradeOutput(SIDEKICK_UPGRADE)
+    expect(reconcileWingetUpgrades(upgrade, []).apps).toEqual(upgrade)
   })
 })
 
