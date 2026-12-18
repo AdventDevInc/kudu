@@ -1,3 +1,19 @@
+# [3.17.0](https://github.com/adventdevinc/kudu/compare/v3.16.0...v3.17.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** harden startup toggle and cloud URL fetch guards ([#662](https://github.com/adventdevinc/kudu/issues/662)) ([19da285](https://github.com/adventdevinc/kudu/commit/19da28512bd58f1c3b46d7caf57df3bd769234ed))
+* **updater:** defer app update install while tasks are running ([#669](https://github.com/adventdevinc/kudu/issues/669)) ([b8aeafc](https://github.com/adventdevinc/kudu/commit/b8aeafc45bbaaaa849b7f9ef5d629c0b0ebb150a))
+* **updater:** pass ALLUSERS=1 for machine-wide MSI scope conflicts ([#666](https://github.com/adventdevinc/kudu/issues/666)) ([2e4947b](https://github.com/adventdevinc/kudu/commit/2e4947b1c212d049a4ecdf92611470cc7d24ebec))
+* **updater:** skip winget upgrades an installed entry with the same id already satisfies ([#668](https://github.com/adventdevinc/kudu/issues/668)) ([2285262](https://github.com/adventdevinc/kudu/commit/2285262af3c3f5a1ab499c3c2caf79db63b32b53))
+* **windows:** detect elevation without relying on PowerShell ([#665](https://github.com/adventdevinc/kudu/issues/665)) ([b1ec1a9](https://github.com/adventdevinc/kudu/commit/b1ec1a9312745a4a483f384001c42b98931143c5))
+* **windows:** fall back to unsandboxed renderer when sandboxed launch fails ([#667](https://github.com/adventdevinc/kudu/issues/667)) ([62f14df](https://github.com/adventdevinc/kudu/commit/62f14df77a476950ca034cbd4039d2651f6ca6a6))
+
+
+### Features
+
+* **startup:** add opt-in minimized tray launch ([#654](https://github.com/adventdevinc/kudu/issues/654)) ([0e92e4b](https://github.com/adventdevinc/kudu/commit/0e92e4b2db9ffa676a42e3769f218c69b4015bbc))
 # [3.16.0](https://github.com/adventdevinc/kudu/compare/v3.15.0...v3.16.0) (2026-12-08)
 
 
