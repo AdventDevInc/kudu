@@ -403,6 +403,57 @@ export function parseWingetListOutput(stdout: string): UpToDateApp[] {
   return apps
 }
 
+const DOTTED_NUMERIC_VERSION = /^\d+(\.\d+)*$/
+
+/** True when `installed` is the same as, or provably newer than, `available`. */
+function satisfiesAvailable(installed: string, available: string): boolean {
+  if (installed === available) return true
+  return (
+    DOTTED_NUMERIC_VERSION.test(installed) &&
+    DOTTED_NUMERIC_VERSION.test(available) &&
+    comparePackageVersions(installed, available) >= 0
+  )
+}
+
+/**
+ * Cross-check `winget upgrade` rows against `winget list`.
+ *
+ * winget correlates installed programs to packages by name, so two unrelated
+ * programs can land on one id: GIGABYTE's "Sidekick 26.10.21.01" and the real
+ * Sidekick 2026.10.1 both list as `Sidekick-Poe.Sidekick` (#617). Depending on
+ * the context winget runs in, the upgrade scan can then offer the manifest's
+ * version for the stray entry even though the package itself is already
+ * installed at that version, and `winget upgrade --id` reports "No applicable
+ * upgrade found". An upgrade is dropped only when another installed entry with
+ * the same id already has the available version (or a provably newer one), so
+ * a genuinely outdated package is never hidden (#462).
+ *
+ * The up-to-date list keeps one row per id (the newest), so duplicate
+ * installed entries do not show up twice.
+ */
+export function reconcileWingetUpgrades(
+  apps: UpdatableApp[],
+  installed: UpToDateApp[]
+): { apps: UpdatableApp[]; upToDate: UpToDateApp[] } {
+  const outdated = apps.filter(
+    (app) =>
+      !installed.some(
+        (row) =>
+          row.id === app.id &&
+          row.version !== app.currentVersion &&
+          satisfiesAvailable(row.version, app.availableVersion)
+      )
+  )
+  const outdatedIds = new Set(outdated.map((a) => a.id))
+  const newest = new Map<string, UpToDateApp>()
+  for (const row of installed) {
+    if (outdatedIds.has(row.id)) continue
+    const seen = newest.get(row.id)
+    if (!seen || comparePackageVersions(row.version, seen.version) > 0) newest.set(row.id, row)
+  }
+  return { apps: outdated, upToDate: [...newest.values()] }
+}
+
 /** Version component of an MSIX package folder (`Name_1.22.10_x64__hash`). */
 function packageVersion(folder: string): string {
   return folder.split('_')[1] ?? ''
@@ -536,7 +587,7 @@ async function checkForUpdatesWinget(): Promise<UpdateCheckResult> {
     }
   }
 
-  const apps = parseWingetUpgradeOutput(stdout)
+  let apps = parseWingetUpgradeOutput(stdout)
 
   // Also get the full list of winget-tracked apps to show "up to date" ones
   let upToDate: UpToDateApp[] = []
@@ -553,9 +604,9 @@ async function checkForUpdatesWinget(): Promise<UpdateCheckResult> {
       if (err?.stdout) listStdout = err.stdout
     }
     if (listStdout) {
-      const allApps = parseWingetListOutput(listStdout)
-      const outdatedIds = new Set(apps.map((a) => a.id))
-      upToDate = allApps.filter((a) => !outdatedIds.has(a.id))
+      const reconciled = reconcileWingetUpgrades(apps, parseWingetListOutput(listStdout))
+      apps = reconciled.apps
+      upToDate = reconciled.upToDate
     }
   } catch {
     // Non-critical — just skip the up-to-date list

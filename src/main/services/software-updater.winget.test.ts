@@ -218,6 +218,37 @@ describe('checkForUpdates (winget)', () => {
     expect(result.managers[0].error).toBeDefined()
   })
 
+  it('does not offer an update for a stray entry sharing an installed id (#617)', async () => {
+    scriptWinget({
+      '--version': { stdout: 'v1.29.380' },
+      upgrade: {
+        stdout: [
+          'Nom                  ID                    Version     Disponible Source',
+          '------------------------------------------------------------------------',
+          'Sidekick 26.10.21.01 Sidekick-Poe.Sidekick 26.10.21.01 2026.10.1  winget',
+          '1 mises à niveau disponibles.',
+          ''
+        ].join('\r\n')
+      },
+      list: {
+        stdout: [
+          'Nom                  ID                    Version',
+          '------------------------------------------------------',
+          'Sidekick             Sidekick-Poe.Sidekick 2026.10.1',
+          'Sidekick 26.10.21.01 Sidekick-Poe.Sidekick 26.10.21.01',
+          ''
+        ].join('\r\n')
+      }
+    })
+
+    const result = await checkForUpdates()
+    expect(result.apps).toEqual([])
+    expect(result.upToDate.map((a) => [a.id, a.version])).toEqual([
+      ['Sidekick-Poe.Sidekick', '2026.10.1']
+    ])
+    expect(result.managers[0]).toEqual({ name: 'winget', available: true, outdatedCount: 0 })
+  })
+
   it('still parses the table when winget exits non-zero after printing it', async () => {
     scriptWinget({
       '--version': { stdout: 'v1.9.0' },
