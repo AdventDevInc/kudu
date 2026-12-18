@@ -153,6 +153,12 @@ export function SettingsPage() {
               <Toggle checked={settings.runAtStartup} onChange={saveStartup} />
             </Row>
           )}
+          <Row label={t('startMinimizedToTrayLabel')} desc={t('startMinimizedToTrayDesc')}>
+            <Toggle
+              checked={settings.startMinimizedToTray}
+              onChange={(enabled) => save({ startMinimizedToTray: enabled })}
+            />
+          </Row>
           <Row label={t('minimizeToTrayLabel')} desc={t('minimizeToTrayDesc')}>
             <Toggle checked={settings.minimizeToTray} onChange={saveTray} />
           </Row>

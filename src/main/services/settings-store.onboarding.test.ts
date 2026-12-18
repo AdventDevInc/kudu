@@ -55,6 +55,7 @@ describe('onboarding completion persistence (issue #269)', () => {
     setSettings({
       runAtStartup: true,
       minimizeToTray: true,
+      startMinimizedToTray: false,
       schedule: { enabled: true, frequency: 'weekly', day: 1, hour: 9 }
     })
     await flushSettings()

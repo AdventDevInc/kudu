@@ -13,6 +13,7 @@ export const defaultSettings: KuduSettings = {
   dashboardView: 'simple',
   language: 'en',
   minimizeToTray: false,
+  startMinimizedToTray: false,
   showNotificationOnComplete: true,
   showThreatNotifications: true,
   runAtStartup: false,

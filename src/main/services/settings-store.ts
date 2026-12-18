@@ -48,6 +48,7 @@ const defaults: StoreData = {
     dashboardView: 'simple',
     language: 'en',
     minimizeToTray: false,
+    startMinimizedToTray: false,
     showNotificationOnComplete: true,
     showThreatNotifications: true,
     runAtStartup: false,
@@ -112,6 +113,19 @@ const defaults: StoreData = {
     registryIgnoredTweaks: [],
     malwareAllowlist: []
   }
+}
+
+/**
+ * Preserve the old hidden-at-start behavior for installs that predate the
+ * separate startup-tray preference. New installs keep the new preference off.
+ */
+export function migrateStartMinimizedToTray(
+  persistedSettings: Partial<KuduSettings> | undefined,
+  mergedSettings: KuduSettings
+): boolean {
+  if (!persistedSettings || persistedSettings.startMinimizedToTray !== undefined) return false
+  mergedSettings.startMinimizedToTray = persistedSettings.minimizeToTray === true
+  return true
 }
 
 function ensureDir(): void {
@@ -228,6 +242,7 @@ function readStore(): StoreData {
       if (merged.settings.cloud.apiKey) {
         merged.settings.cloud.apiKey = decryptApiKey(merged.settings.cloud.apiKey)
       }
+      migrateStartMinimizedToTray(parsed?.settings, merged.settings)
       // Migrate legacy single-manager preference → aggregation list. Existing
       // installs kept exactly one manager (winget or choco); preserve that as
       // their scanned set so an upgrade doesn't silently start scanning every
