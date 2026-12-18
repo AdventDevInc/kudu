@@ -38,6 +38,12 @@ import {
   applyGpuFallbackSwitches,
   registerGpuCrashRecovery
 } from './services/gpu-fallback'
+import {
+  resolveSandboxFallback,
+  applySandboxFallbackSwitches,
+  getSandboxFallbackReason,
+  recoverFromSandboxLaunchFailure
+} from './services/sandbox-fallback'
 import { runCli } from './cli'
 import { runDaemon } from './daemon'
 import { createWindowsTrayIcon } from './tray-icon'
@@ -97,6 +103,17 @@ if (shouldDisableGpu()) {
   applyGpuFallbackSwitches()
 } else {
   registerGpuCrashRecovery()
+}
+
+// ─── Renderer sandbox fallback (Windows) ────────────────────
+// The elevated (requireAdministrator) browser process cannot start a
+// sandboxed renderer on some Windows machines (#603).  A previous launch that
+// hit this, --no-sandbox or KUDU_DISABLE_SANDBOX disables the sandbox up
+// front; otherwise the main window recovers by relaunching once.  GUI only:
+// CLI/daemon mode already runs without the sandbox.
+if (!process.argv.includes('--cli') && !process.argv.includes('--daemon')) {
+  const sandboxFallback = resolveSandboxFallback()
+  if (sandboxFallback) applySandboxFallbackSwitches(sandboxFallback)
 }
 
 // ─── Root detection (macOS + Linux) ─────────────────────────
@@ -525,7 +542,10 @@ function initGui(): void {
       process.argv.includes('--startup') ||
       (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin)
 
-    attachRendererDiagnostics(mainWindow, webPreferences)
+    attachRendererDiagnostics(mainWindow, webPreferences, {
+      sandboxFallback: getSandboxFallbackReason(),
+      recoverStartupFailure: recoverFromSandboxLaunchFailure
+    })
     attachCopyContextMenu(mainWindow)
 
     mainWindow.on('ready-to-show', () => {

@@ -2,6 +2,7 @@ import { EventEmitter } from 'events'
 import { join } from 'path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { BrowserWindow } from 'electron'
+import type { RendererDiagnosticsOptions } from './renderer-diagnostics'
 
 const mocks = vi.hoisted(() => ({
   app: {
@@ -20,7 +21,7 @@ vi.mock('../i18n', () => ({ t: (key: string) => key }))
 
 import { attachRendererDiagnostics } from './renderer-diagnostics'
 
-function windowFixture() {
+function windowFixture(options?: RendererDiagnosticsOptions) {
   const wc = Object.assign(new EventEmitter(), {
     isDestroyed: vi.fn(() => false),
     isDevToolsOpened: () => false,
@@ -30,11 +31,15 @@ function windowFixture() {
     webContents: wc,
     isDestroyed: vi.fn(() => false)
   })
-  attachRendererDiagnostics(win as unknown as BrowserWindow, {
-    sandbox: true,
-    contextIsolation: true,
-    nodeIntegration: false
-  })
+  attachRendererDiagnostics(
+    win as unknown as BrowserWindow,
+    {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false
+    },
+    options
+  )
   return { wc, win }
 }
 
@@ -121,5 +126,33 @@ describe('renderer startup diagnostics', () => {
       'Could not show renderer startup failure dialog:',
       expect.any(Error)
     )
+  })
+  it('skips the dialog while a startup recovery relaunch is under way', () => {
+    const recoverStartupFailure = vi.fn(() => true)
+    const { wc } = windowFixture({ recoverStartupFailure })
+    wc.emit('render-process-gone', {}, { reason: 'launch-failed', exitCode: 18 })
+    wc.emit('render-process-gone', {}, { reason: 'launch-failed', exitCode: 18 })
+    expect(recoverStartupFailure).toHaveBeenCalledTimes(1)
+    expect(recoverStartupFailure).toHaveBeenCalledWith({ reason: 'launch-failed', exitCode: 18 })
+    expect(mocks.showMessageBox).not.toHaveBeenCalled()
+  })
+
+  it('shows the dialog with the sandbox fallback when recovery declines', () => {
+    const recoverStartupFailure = vi.fn(() => false)
+    const { wc } = windowFixture({ recoverStartupFailure, sandboxFallback: 'marker' })
+    wc.emit('render-process-gone', {}, { reason: 'launch-failed', exitCode: 18 })
+    expect(recoverStartupFailure).toHaveBeenCalledTimes(1)
+    expect(mocks.showMessageBox).toHaveBeenCalledTimes(1)
+    expect(mocks.showMessageBox.mock.calls[0][0].detail).toContain(
+      'sandbox=true (OS sandbox disabled: marker) contextIsolation=true nodeIntegration=false'
+    )
+  })
+
+  it('does not attempt startup recovery after the renderer loaded', () => {
+    const recoverStartupFailure = vi.fn(() => true)
+    const { wc } = windowFixture({ recoverStartupFailure })
+    wc.emit('did-finish-load')
+    wc.emit('render-process-gone', {}, { reason: 'crashed', exitCode: 1 })
+    expect(recoverStartupFailure).not.toHaveBeenCalled()
   })
 })
