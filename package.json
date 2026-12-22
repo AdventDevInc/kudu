@@ -109,7 +109,7 @@
     "react-router-dom": "^7.18.7",
     "recharts": "^3.10.1",
     "sonner": "^2.0.8",
-    "systeminformation": "^5.33.18",
+    "systeminformation": "^6.0.2",
     "tailwind-merge": "^3.7.0",
     "zustand": "^5.0.16"
   }
