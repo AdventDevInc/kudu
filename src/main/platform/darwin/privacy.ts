@@ -79,10 +79,13 @@ async function runAuthorization(script: string, commandBudget = 10_000): Promise
   } catch (error) {
     const details = errorText(error)
     if (/\(-128\)/.test(details)) {
-      throw new Error(
+      const cancelled = new Error(
         'Administrator authorization was cancelled. Try the setting again and approve the macOS password dialog with administrator credentials.',
         { cause: error }
       )
+      // Lets a batch apply stop asking for further passwords
+      cancelled.name = 'AuthorizationCancelledError'
+      throw cancelled
     }
     if ((error as { killed?: boolean })?.killed) {
       throw new Error(

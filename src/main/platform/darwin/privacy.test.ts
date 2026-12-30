@@ -330,6 +330,10 @@ describe('darwin privacy checks run unprivileged', () => {
       await expect(find('macos-remote-login').apply()).rejects.toThrow(
         /Try the setting again and approve the macOS password dialog/
       )
+      await expect(find('macos-remote-login').apply()).rejects.toHaveProperty(
+        'name',
+        'AuthorizationCancelledError'
+      )
     })
 
     it('preserves the actual command error when authorization was not cancelled', async () => {

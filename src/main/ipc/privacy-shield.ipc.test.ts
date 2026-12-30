@@ -831,6 +831,27 @@ describe('applyPrivacySettings', () => {
     expect(result.errors).toHaveLength(0)
   })
 
+  it('stops asking for a password once the administrator prompt is cancelled', async () => {
+    const [first, second] = PRIVACY_SETTINGS.filter((s) => s.requiresAdmin)
+    const userSetting = PRIVACY_SETTINGS.find((s) => !s.requiresAdmin)!
+    const cancelled = new Error('Administrator authorization was cancelled.')
+    cancelled.name = 'AuthorizationCancelledError'
+    vi.spyOn(first, 'apply').mockRejectedValue(cancelled)
+    const prompt = vi.spyOn(second, 'apply').mockResolvedValue()
+    vi.spyOn(userSetting, 'apply').mockResolvedValue()
+
+    const result = await applyPrivacySettings([first.id, second.id, userSetting.id])
+
+    expect(prompt).not.toHaveBeenCalled()
+    expect(result.succeeded).toBe(1)
+    expect(result.failed).toBe(2)
+    expect(result.errors[1]).toEqual({
+      id: second.id,
+      label: second.label,
+      reason: 'Not attempted: administrator authorization was cancelled'
+    })
+  })
+
   it('handles non-Error thrown objects gracefully', async () => {
     execFileAsyncMock.mockRejectedValue('string error')
 
