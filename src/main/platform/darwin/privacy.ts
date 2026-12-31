@@ -79,10 +79,13 @@ async function runAuthorization(script: string, commandBudget = 10_000): Promise
   } catch (error) {
     const details = errorText(error)
     if (/\(-128\)/.test(details)) {
-      throw new Error(
+      const cancelled = new Error(
         'Administrator authorization was cancelled. Try the setting again and approve the macOS password dialog with administrator credentials.',
         { cause: error }
       )
+      // Lets a batch apply stop asking for further passwords
+      cancelled.name = 'AuthorizationCancelledError'
+      throw cancelled
     }
     if ((error as { killed?: boolean })?.killed) {
       throw new Error(
@@ -453,6 +456,8 @@ async function captureState(
     try {
       current = await part.read()
     } catch (error) {
+      // the caller stops further admin prompts on this name
+      if (error instanceof Error && error.name === 'AuthorizationCancelledError') throw error
       throw new Error(
         `Kudu couldn't record the current state, so nothing was changed: ${error instanceof Error ? error.message : error}`,
         { cause: error }

@@ -330,6 +330,10 @@ describe('darwin privacy checks run unprivileged', () => {
       await expect(find('macos-remote-login').apply()).rejects.toThrow(
         /Try the setting again and approve the macOS password dialog/
       )
+      await expect(find('macos-remote-login').apply()).rejects.toHaveProperty(
+        'name',
+        'AuthorizationCancelledError'
+      )
     })
 
     it('preserves the actual command error when authorization was not cancelled', async () => {
@@ -1397,6 +1401,20 @@ describe('darwin privacy revert', () => {
       execFileMock.mockClear()
       elevatedCalls.length = 0
     }
+
+    it('keeps the cancelled name when the capture prompt is cancelled', async () => {
+      files.set(`${CHROME_POLICY}.plist`, 'plist')
+      rootOnly.add(`${CHROME_POLICY}.plist`)
+      execFileMock.mockImplementation(async (cmd: string, args: string[]) => {
+        if (cmd === '/usr/bin/osascript') throw new Error('User canceled. (-128)')
+        return { stdout: run(cmd, args), stderr: '' }
+      })
+
+      await expect(find('macos-chrome-safe-browsing').apply()).rejects.toHaveProperty(
+        'name',
+        'AuthorizationCancelledError'
+      )
+    })
 
     it('reverts several of them behind one password prompt', async () => {
       await applyWithRootOnlyPlists()

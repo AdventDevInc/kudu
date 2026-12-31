@@ -1535,15 +1535,30 @@ export async function applyPrivacySettings(ids: string[]): Promise<PrivacyApplyR
   let succeeded = 0
   let failed = 0
   const errors: PrivacyApplyResult['errors'] = []
+  let authorizationCancelled = false
 
   for (const id of ids) {
     const def = settingDefs.find((s) => s.id === id)
     if (!def) continue
 
+    // Cancelling one password dialog must not open the next one
+    if (authorizationCancelled && def.requiresAdmin) {
+      failed++
+      errors.push({
+        id: def.id,
+        label: def.label,
+        reason: 'Not attempted: administrator authorization was cancelled'
+      })
+      continue
+    }
+
     try {
       await def.apply()
       succeeded++
     } catch (err) {
+      if (err instanceof Error && err.name === 'AuthorizationCancelledError') {
+        authorizationCancelled = true
+      }
       failed++
       errors.push({
         id: def.id,
