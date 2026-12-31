@@ -456,6 +456,8 @@ async function captureState(
     try {
       current = await part.read()
     } catch (error) {
+      // the caller stops further admin prompts on this name
+      if (error instanceof Error && error.name === 'AuthorizationCancelledError') throw error
       throw new Error(
         `Kudu couldn't record the current state, so nothing was changed: ${error instanceof Error ? error.message : error}`,
         { cause: error }

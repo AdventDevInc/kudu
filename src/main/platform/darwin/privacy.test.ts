@@ -1402,6 +1402,20 @@ describe('darwin privacy revert', () => {
       elevatedCalls.length = 0
     }
 
+    it('keeps the cancelled name when the capture prompt is cancelled', async () => {
+      files.set(`${CHROME_POLICY}.plist`, 'plist')
+      rootOnly.add(`${CHROME_POLICY}.plist`)
+      execFileMock.mockImplementation(async (cmd: string, args: string[]) => {
+        if (cmd === '/usr/bin/osascript') throw new Error('User canceled. (-128)')
+        return { stdout: run(cmd, args), stderr: '' }
+      })
+
+      await expect(find('macos-chrome-safe-browsing').apply()).rejects.toHaveProperty(
+        'name',
+        'AuthorizationCancelledError'
+      )
+    })
+
     it('reverts several of them behind one password prompt', async () => {
       await applyWithRootOnlyPlists()
       // Already gone: the unconditional delete must tolerate it
