@@ -11,6 +11,7 @@ import { validateStringArray } from '../services/ipc-validation'
 import { execNativeUtf8 } from '../services/exec-utf8'
 import { recordRecoveryChange } from '../services/recovery-store'
 import { readRecoveryTarget } from '../services/recovery'
+import { logError } from '../services/logger'
 
 const execFileAsync = promisify(execFile)
 
@@ -1530,6 +1531,19 @@ export async function scanPrivacy(
   return { settings, score, total, protected: protectedCount }
 }
 
+/** Leave a trace in kudu.log; the UI is the only other place the reason appears. */
+function logFailures(action: 'apply' | 'revert', errors: PrivacyApplyResult['errors']): void {
+  for (const { id, reason } of errors) {
+    // Node puts the whole command line in the message. It can hold a captured
+    // value such as the auto-login user name, so log only the error output.
+    const detail = reason
+      .replace(/Command failed: .*/g, 'Command failed:')
+      .replace(/\s+/g, ' ')
+      .trim()
+    logError(`Privacy Shield could not ${action} ${id}:`, detail)
+  }
+}
+
 export async function applyPrivacySettings(ids: string[]): Promise<PrivacyApplyResult> {
   const settingDefs = getSettingsForPlatform()
   let succeeded = 0
@@ -1553,13 +1567,18 @@ export async function applyPrivacySettings(ids: string[]): Promise<PrivacyApplyR
     }
   }
 
+  logFailures('apply', errors)
   return { succeeded, failed, errors }
 }
 
 export async function revertPrivacySettings(ids: string[]): Promise<PrivacyApplyResult> {
   // macOS reverts as a batch so several admin settings share one password prompt
   const platformPrivacy = process.platform === 'win32' ? undefined : getPlatform().privacy
-  if (platformPrivacy?.revertSettings) return platformPrivacy.revertSettings(ids)
+  if (platformPrivacy?.revertSettings) {
+    const result = await platformPrivacy.revertSettings(ids)
+    logFailures('revert', result.errors)
+    return result
+  }
 
   const settingDefs = getSettingsForPlatform()
   let succeeded = 0
@@ -1587,6 +1606,7 @@ export async function revertPrivacySettings(ids: string[]): Promise<PrivacyApply
     }
   }
 
+  logFailures('revert', errors)
   return { succeeded, failed, errors }
 }
 
