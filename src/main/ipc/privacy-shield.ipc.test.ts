@@ -88,6 +88,9 @@ vi.mock('../services/ipc-validation', () => ({
   })
 }))
 
+const logErrorMock = vi.hoisted(() => vi.fn())
+vi.mock('../services/logger', () => ({ logError: logErrorMock }))
+
 // ─── Helpers ─────────────────────────────────────────────────────
 
 function setupExecFile(
@@ -857,6 +860,37 @@ describe('applyPrivacySettings', () => {
     const result = await applyPrivacySettings(['telemetry-level', 'telemetry-level'])
     expect(result.succeeded).toBe(2)
   })
+
+  it('logs one line per failed setting and none for the others', async () => {
+    const [first, second, third] = PRIVACY_SETTINGS
+    vi.spyOn(first, 'apply').mockRejectedValue(new Error('Access denied'))
+    vi.spyOn(second, 'apply').mockResolvedValue()
+    vi.spyOn(third, 'apply').mockRejectedValue('string error')
+
+    await applyPrivacySettings([first.id, second.id, third.id])
+
+    expect(logErrorMock.mock.calls).toEqual([
+      [`Privacy Shield could not apply ${first.id}:`, 'Access denied'],
+      [`Privacy Shield could not apply ${third.id}:`, 'Unknown error']
+    ])
+  })
+
+  it('logs the error output on one line without the command that failed', async () => {
+    const [setting] = PRIVACY_SETTINGS
+    const reason =
+      "Nothing was changed: Command failed: defaults write autoLoginUser 'jane'\nerror: denied\r\n(-60007)\n"
+    vi.spyOn(setting, 'apply').mockRejectedValue(new Error(reason))
+
+    const result = await applyPrivacySettings([setting.id])
+
+    expect(logErrorMock.mock.calls).toEqual([
+      [
+        `Privacy Shield could not apply ${setting.id}:`,
+        'Nothing was changed: Command failed: error: denied (-60007)'
+      ]
+    ])
+    expect(result.errors[0].reason).toBe(reason)
+  })
 })
 
 // ═══════════════════════════════════════════════════════════════════
@@ -914,6 +948,22 @@ describe('revertPrivacySettings', () => {
     const result = await revertPrivacySettings(['telemetry-level', 'advertising-id'])
     expect(result.succeeded + result.failed).toBe(2)
   })
+
+  it('logs one line per failed setting', async () => {
+    const [failing, working] = PRIVACY_SETTINGS.filter((s) => s.revert)
+    vi.spyOn(failing, 'revert').mockRejectedValue(new Error('Access denied'))
+    vi.spyOn(working, 'revert').mockResolvedValue()
+
+    await revertPrivacySettings([failing.id, working.id, 'nonexistent-setting'])
+
+    expect(logErrorMock.mock.calls).toEqual([
+      [`Privacy Shield could not revert ${failing.id}:`, 'Access denied'],
+      [
+        'Privacy Shield could not revert nonexistent-setting:',
+        'Revert not supported for this setting'
+      ]
+    ])
+  })
 })
 
 describe('macOS settings', () => {
@@ -959,6 +1009,22 @@ describe('macOS settings', () => {
 
     expect(batch).toHaveBeenCalledWith(['macos-a', 'macos-b'])
     expect(result).toEqual({ succeeded: 2, failed: 0, errors: [] })
+  })
+
+  it('logs the settings a platform batch revert could not restore', async () => {
+    const batchResult = {
+      succeeded: 1,
+      failed: 1,
+      errors: [{ id: 'macos-b', label: 'B', reason: 'Administrator authorization was cancelled.' }]
+    }
+    platformPrivacy.revertSettings = async () => batchResult
+
+    const result = await revertPrivacySettings(['macos-a', 'macos-b'])
+
+    expect(result).toEqual(batchResult)
+    expect(logErrorMock.mock.calls).toEqual([
+      ['Privacy Shield could not revert macos-b:', 'Administrator authorization was cancelled.']
+    ])
   })
 })
 
